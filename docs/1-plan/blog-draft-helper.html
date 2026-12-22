@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 말투 일상 블로그 초안 도우미</title>
+<style>
+:root{--sky:#dce7ee;--paper:#fff;--ink:#1d3150;--soft:#50627a;--line:#a9bfce;--umbrella:#ffc72c;--focus:#1769c2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:430px;margin:0 auto}
+h1,h2,h3,p,ul{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* 기획서 */
+.plan{padding:28px 20px 32px}
+.plan h1{font-size:24px;line-height:1.35;letter-spacing:-.02em;margin-bottom:16px}
+.plan table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.plan th,.plan td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:15px}
+.plan th{width:88px;padding-right:12px;line-height:1.45}
+.plan ul,.plan ol{margin:0;padding-left:18px}
+.caption{padding:0 20px 10px;font-size:18px}
+
+/* 첫 화면 시안 */
+.screen{background:var(--paper);padding:12px 20px 28px}
+.bar{display:flex;justify-content:flex-end}
+.voice{min-height:44px;padding:0 4px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ask{font-size:28px;line-height:1.3;letter-spacing:-.03em}
+.how{margin:6px 0 16px;color:var(--soft)}
+.rows{list-style:none;padding:0}
+.row{display:grid;grid-template-columns:84px 1fr 44px;gap:14px;align-items:center;padding:6px 0}
+.pic{width:84px;height:84px;border-radius:4px;overflow:hidden;background:var(--sky)}
+.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.memo{display:block;width:100%;height:58px;padding:0;border:0;resize:none;border-radius:0;font-size:17px;line-height:28px;
+ background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px)}
+.memo::placeholder{color:var(--soft)}
+.del{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--soft)}
+.add{display:flex;align-items:center;justify-content:center;min-height:52px;margin:10px 0 12px;border:2px dashed var(--soft);border-radius:8px;font-weight:700;cursor:pointer}
+.add:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.add.full{opacity:.55;cursor:default}
+.make{width:100%;min-height:56px;border:0;border-radius:8px;background:var(--umbrella);font-size:18px;font-weight:800}
+.make:active{transform:translateY(1px)}
+.msg{min-height:24px;margin-top:8px;font-size:15px;color:var(--soft)}
+.draft{margin-top:12px;padding-top:20px;border-top:2px solid var(--ink)}
+.draft h3{font-size:21px;line-height:1.4;margin:4px 0 12px}
+.draft p+p{margin-top:12px}
+.draft .note{font-size:15px;color:var(--soft)}
+.slot{font-weight:700;color:var(--focus)}
+.copy{width:100%;min-height:50px;margin-top:20px;border:2px solid var(--ink);border-radius:8px;background:none;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section class="plan">
+  <h1>내 말투 일상 블로그 초안 도우미</h1>
+  <table>
+    <tr><th scope="row">누구의 어떤 문제</th><td>일상 블로그를 운영하는 대학생. 글로 풀기와 사진 배치가 오래 걸리고, AI 글은 내 말투 같지 않아 다시 고쳐야 한다.</td></tr>
+    <tr><th scope="row">핵심 기능</th><td><ol><li><b>사진과 한 줄 메모로 초안 쓰기</b></li><li>예전 글로 내 말투 분석</li><li>사진 자리 표시와 복사</li></ol></td></tr>
+    <tr><th scope="row">첫 화면에 보일 것</th><td>“오늘 어떤 하루였어요?”, 사진 올리기, 사진별 메모칸, 초안 만들기 버튼</td></tr>
+    <tr><th scope="row">하지 않을 것</th><td>자동 발행, 회원가입, 결제, 기기 간 동기화, 카톡 분석, 일상 외 주제, 지난 글 보관함</td></tr>
+  </table>
+</section>
+
+<h2 class="caption">첫 화면 시안</h2>
+<section class="screen" aria-label="첫 화면 시안">
+  <div class="bar"><button class="voice" type="button" id="voice">내 말투</button></div>
+  <h3 class="ask">오늘 어떤 하루였어요?</h3>
+  <p class="how">사진마다 한 줄만 적으면 내 말투로 글이 돼요.</p>
+
+  <ul class="rows" id="rows">
+    <li class="row"><div class="pic"><svg viewBox="0 0 84 84" role="img" aria-label="노란 우산 그림"><rect width="84" height="84" fill="#7f9db3"/><g stroke="#c9dae5" stroke-width="2" stroke-linecap="round"><path d="M12 8l-4 12M34 4l-3 9M62 6l-4 12M76 24l-4 12M10 48l-4 12M74 58l-4 12M24 66l-3 9"/></g><path d="M42 20v42a7 7 0 0 0 14 0" fill="none" stroke="#1d3150" stroke-width="4" stroke-linecap="round"/><path d="M14 46a28 28 0 0 1 56 0q-7-6-14 0-7-6-14 0-7-6-14 0-7-6-14 0z" fill="#ffc72c"/></svg></div><textarea class="memo" aria-label="사진 1 메모" maxlength="60">비 와서 우산 삼</textarea><button class="del" type="button">×</button></li>
+    <li class="row"><div class="pic"><svg viewBox="0 0 84 84" role="img" aria-label="떠나는 버스 그림"><rect width="84" height="84" fill="#34506e"/><rect y="62" width="84" height="22" fill="#22374f"/><rect x="22" y="22" width="74" height="42" rx="6" fill="#4fa07a"/><rect x="29" y="29" width="16" height="16" rx="2" fill="#ffe9a8"/><rect x="50" y="29" width="16" height="16" rx="2" fill="#ffe9a8"/><rect x="71" y="29" width="16" height="16" fill="#ffe9a8"/><circle cx="38" cy="65" r="8" fill="#101d2e"/><circle cx="38" cy="65" r="3" fill="#a9bfce"/><rect x="22" y="51" width="5" height="6" fill="#ff6b57"/><path d="M4 36h12M8 46h8M2 56h14" stroke="#a9bfce" stroke-width="2" stroke-linecap="round"/></svg></div><textarea class="memo" aria-label="사진 2 메모" maxlength="60">버스 놓침</textarea><button class="del" type="button">×</button></li>
+    <li class="row"><div class="pic"><svg viewBox="0 0 84 84" role="img" aria-label="붕어빵 그림"><rect width="84" height="84" fill="#f3e3c3"/><path d="M58 42l18-14v28z" fill="#b96f2c"/><ellipse cx="37" cy="42" rx="28" ry="19" fill="#d08a3e"/><path d="M26 27q8 15 0 30" fill="none" stroke="#8d4f1b" stroke-width="3"/><g fill="none" stroke="#8d4f1b" stroke-width="2.5" stroke-linecap="round"><path d="M36 33q5 4 0 9M46 33q5 4 0 9M36 45q5 4 0 9M46 45q5 4 0 9M66 38l6-4M66 46l6 4"/></g><circle cx="19" cy="38" r="3" fill="#3b210c"/></svg></div><textarea class="memo" aria-label="사진 3 메모" maxlength="60">그래도 붕어빵 먹어서 기분 좋음</textarea><button class="del" type="button">×</button></li>
+  </ul>
+
+  <label class="add" id="add"><input class="sr" type="file" id="file" accept="image/*" multiple><span id="addText"></span></label>
+  <button class="make" type="button" id="make">초안 만들기</button>
+  <p class="msg" id="msg" role="status"></p>
+
+  <article class="draft" id="draft" tabindex="-1" hidden>
+    <p class="note">예시 초안이에요. 아직 AI를 연결하지 않아서, 메모를 바꿔도 같은 글이 나와요.</p>
+    <div id="text">
+      <h3>비 오는 날의 붕어빵</h3>
+      <p><span class="slot">[사진 1]</span><br>비가 와서 우산을 샀다.</p>
+      <p><span class="slot">[사진 2]</span><br>버스도 놓쳤다.</p>
+      <p><span class="slot">[사진 3]</span><br>그래도 붕어빵을 먹었더니 기분이 좋아졌다.</p>
+    </div>
+    <button class="copy" type="button" id="copy">글 복사하기</button>
+  </article>
+</section>
+</main>
+
+<script>
+const MAX = 5, $ = id => document.getElementById(id);
+const rows = $('rows'), msg = $('msg');
+
+function refresh() {
+  const list = [...rows.children];
+  list.forEach((r, i) => {
+    r.querySelector('.memo').setAttribute('aria-label', `사진 ${i + 1} 메모`);
+    r.querySelector('.del').setAttribute('aria-label', `사진 ${i + 1} 빼기`);
+  });
+  const full = list.length >= MAX;
+  $('file').disabled = full;
+  $('add').classList.toggle('full', full);
+  $('addText').textContent = full ? `사진 ${MAX}장을 모두 올렸어요` : `사진 올리기 (${list.length}/${MAX})`;
+}
+
+$('file').addEventListener('change', e => {
+  const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+  const room = MAX - rows.children.length;
+  files.slice(0, room).forEach(f => {
+    const row = document.createElement('li');
+    row.className = 'row';
+    row.innerHTML = '<div class="pic"><img alt="올린 사진"></div><textarea class="memo" maxlength="60" placeholder="이때 무슨 일이 있었어요?"></textarea><button class="del" type="button">×</button>';
+    row.querySelector('img').src = URL.createObjectURL(f);
+    rows.append(row);
+  });
+  msg.textContent = files.length > room ? `사진은 ${MAX}장까지 올릴 수 있어서 ${room}장만 넣었어요.` : '';
+  e.target.value = '';
+  refresh();
+});
+
+rows.addEventListener('click', e => {
+  if (!e.target.matches('.del')) return;
+  const row = e.target.closest('.row'), img = row.querySelector('img');
+  if (img) URL.revokeObjectURL(img.src);
+  row.remove();
+  msg.textContent = '';
+  refresh();
+});
+
+$('make').addEventListener('click', () => {
+  if (!rows.children.length) { msg.textContent = '사진을 1장 이상 올려주세요.'; return; }
+  const empty = [...rows.querySelectorAll('.memo')].find(m => !m.value.trim());
+  if (empty) { msg.textContent = '비어 있는 메모를 한 줄 적어주세요.'; empty.focus(); return; }
+  msg.textContent = '';
+  $('draft').hidden = false;
+  $('draft').focus({ preventScroll: true });
+  $('draft').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+
+$('voice').addEventListener('click', () => { msg.textContent = '내 말투 화면은 다음 단계에서 만들어요.'; });
+
+$('copy').addEventListener('click', async e => {
+  const text = $('text').innerText.trim();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    const t = document.createElement('textarea');
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = 0;
+    document.body.append(t); t.select();
+    ok = document.execCommand('copy'); t.remove();
+  }
+  e.target.textContent = ok ? '복사했어요' : '복사하지 못했어요. 글을 길게 눌러 복사해 주세요.';
+  setTimeout(() => { e.target.textContent = '글 복사하기'; }, 2500);
+});
+
+refresh();
+</script>
+</body>
+</html>
