@@ -179,3 +179,34 @@ legend{padding:0;margin-bottom:8px}
 .agree input{accent-color:var(--point);width:16px;height:16px;margin:4px 0 0;flex:none}
 .own a{min-height:48px;display:inline-flex;align-items:center;color:var(--point);text-decoration:underline}
 .own:has(fieldset){display:block}
+
+/* 첫 화면 아래의 소개: 어떤 서비스인지, 미리 보기, 쓰는 방법 */
+.more{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:48px;margin-top:8px;color:var(--gray);text-decoration:underline;text-underline-offset:4px}
+.more:hover{color:var(--ink)}
+.land .band{border-top:1px solid #38201a;padding-block:48px;scroll-margin-top:0}
+.land .lead{max-width:640px;font-size:16px;line-height:24px}
+.land h2 .ex{vertical-align:middle;margin-left:8px;font-weight:400;letter-spacing:0}
+.feats{display:grid;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+@media(min-width:720px){.feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feats li{display:grid;gap:8px;align-content:start;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.feats b{font-size:16px;line-height:24px}
+.feats span{color:var(--gray)}
+.how{counter-reset:how}
+.how li{counter-increment:how}
+.how li::before{content:counter(how);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--point);color:var(--bg);font-weight:900}
+.demo{display:grid;gap:24px;margin-top:24px}
+@media(min-width:800px){.demo{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);align-items:start}}
+.mini{padding:16px;background:var(--card);border-radius:8px}
+.mini .screen{margin:0 16px 16px;height:32px;line-height:32px;font-size:14px}
+.grid{display:grid;gap:2px;max-width:520px;margin:auto}
+.dot{display:block;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:3px 3px 2px 2px;background:var(--bg)}
+.dot.on{cursor:pointer}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink);position:relative;z-index:1}
+.note{margin-top:16px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.picks .chip{cursor:pointer}
+.picks .chip[aria-pressed=false]{background:none}
+.picks .chip:hover{border-color:var(--ink)}
+.card{padding:16px;border:1px solid var(--line);border-radius:8px}
+.card .rev:last-child{padding-bottom:0}
+.end{margin-top:32px;text-align:center}
