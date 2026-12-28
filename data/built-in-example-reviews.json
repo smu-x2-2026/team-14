@@ -1,0 +1,527 @@
+[
+ {
+  "id": "ex-cgv-1G7",
+  "demo": 1,
+  "hall": "cgv-1",
+  "seat": "G7",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-1F6",
+  "demo": 1,
+  "hall": "cgv-1",
+  "seat": "F6",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cgv-1H6",
+  "demo": 1,
+  "hall": "cgv-1",
+  "seat": "H6",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-1A6",
+  "demo": 1,
+  "hall": "cgv-1",
+  "seat": "A6",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cgv-1G3",
+  "demo": 1,
+  "hall": "cgv-1",
+  "seat": "G3",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-2D7",
+  "demo": 1,
+  "hall": "cgv-2",
+  "seat": "D7",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-2C8",
+  "demo": 1,
+  "hall": "cgv-2",
+  "seat": "C8",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cgv-2E8",
+  "demo": 1,
+  "hall": "cgv-2",
+  "seat": "E8",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-2A6",
+  "demo": 1,
+  "hall": "cgv-2",
+  "seat": "A6",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cgv-2D1",
+  "demo": 1,
+  "hall": "cgv-2",
+  "seat": "D1",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-4F6",
+  "demo": 1,
+  "hall": "cgv-4",
+  "seat": "F6",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-4E5",
+  "demo": 1,
+  "hall": "cgv-4",
+  "seat": "E5",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cgv-4G5",
+  "demo": 1,
+  "hall": "cgv-4",
+  "seat": "G5",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-4A6",
+  "demo": 1,
+  "hall": "cgv-4",
+  "seat": "A6",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cgv-4F3",
+  "demo": 1,
+  "hall": "cgv-4",
+  "seat": "F3",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-5G7",
+  "demo": 1,
+  "hall": "cgv-5",
+  "seat": "G7",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-5F6",
+  "demo": 1,
+  "hall": "cgv-5",
+  "seat": "F6",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cgv-5H6",
+  "demo": 1,
+  "hall": "cgv-5",
+  "seat": "H6",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-5A6",
+  "demo": 1,
+  "hall": "cgv-5",
+  "seat": "A6",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cgv-5G3",
+  "demo": 1,
+  "hall": "cgv-5",
+  "seat": "G3",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-6D7",
+  "demo": 1,
+  "hall": "cgv-6",
+  "seat": "D7",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-6C8",
+  "demo": 1,
+  "hall": "cgv-6",
+  "seat": "C8",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cgv-6E8",
+  "demo": 1,
+  "hall": "cgv-6",
+  "seat": "E8",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cgv-6A6",
+  "demo": 1,
+  "hall": "cgv-6",
+  "seat": "A6",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cgv-6D1",
+  "demo": 1,
+  "hall": "cgv-6",
+  "seat": "D1",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cube-1G12",
+  "demo": 1,
+  "hall": "cube-1",
+  "seat": "G12",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cube-1F13",
+  "demo": 1,
+  "hall": "cube-1",
+  "seat": "F13",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cube-1H11",
+  "demo": 1,
+  "hall": "cube-1",
+  "seat": "H11",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cube-1A12",
+  "demo": 1,
+  "hall": "cube-1",
+  "seat": "A12",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cube-1G3",
+  "demo": 1,
+  "hall": "cube-1",
+  "seat": "G3",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cube-2D6",
+  "demo": 1,
+  "hall": "cube-2",
+  "seat": "D6",
+  "s": {
+   "view": 5,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "화면이 한눈에 들어오고 고개를 움직이지 않아도 됩니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cube-2C7",
+  "demo": 1,
+  "hall": "cube-2",
+  "seat": "C7",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 5
+  },
+  "text": "화면이 크게 느껴지고 자리도 편합니다.",
+  "tags": [
+   "화면이 꽉 차요"
+  ]
+ },
+ {
+  "id": "ex-cube-2E5",
+  "demo": 1,
+  "hall": "cube-2",
+  "seat": "E5",
+  "s": {
+   "view": 4,
+   "sound": 4,
+   "comfort": 4
+  },
+  "text": "조금 뒤지만 화면 전체가 잘 보입니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ },
+ {
+  "id": "ex-cube-2A6",
+  "demo": 1,
+  "hall": "cube-2",
+  "seat": "A6",
+  "s": {
+   "view": 2,
+   "sound": 3,
+   "comfort": 3
+  },
+  "text": "화면이 가까워 계속 올려다보게 됩니다.",
+  "tags": [
+   "올려다봐야 해요"
+  ]
+ },
+ {
+  "id": "ex-cube-2D1",
+  "demo": 1,
+  "hall": "cube-2",
+  "seat": "D1",
+  "s": {
+   "view": 3,
+   "sound": 3,
+   "comfort": 4
+  },
+  "text": "옆에서 보는 느낌이 있지만 화면은 가려지지 않습니다.",
+  "tags": [
+   "앞사람에 안 가려요"
+  ]
+ }
+]

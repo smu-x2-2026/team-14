@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 메가박스 좌석 배치도</title>
+<meta name="claude:search" content="서울 메가박스 15개 지점 115개 상영관의 좌석 배치도 뷰어. 지점과 상영관을 고르면 스크린, 좌석, 출입구 위치가 그려지고 좌석을 누르면 좌석 번호와 종류가 나온다. 검은 배경의 극장 좌석표.">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f3f1ee;--dim:#a5a2a0;--line:#333235;--hot:#ff5a4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:1240px;margin:auto;padding:28px 16px 40px}
+h1{font-size:32px;line-height:1.1;margin:0 0 20px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+label{font-size:14px;color:var(--dim);display:grid;gap:4px}
+select{font:16px/1 inherit;font-family:inherit;min-height:44px;width:100%;padding:0 12px;background:#1a1a1c;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin:24px 0 8px}
+h2{font-size:22px;margin:0}#info{color:var(--dim)}#info b{color:var(--hot)}
+#map{overflow-x:auto;padding:8px 0}#map svg{display:block;margin:auto}
+#map .s{cursor:pointer}#map .s:hover rect,#map .on rect{stroke:#fff;stroke-width:2}
+#map text{font-family:inherit;pointer-events:none}
+#key{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 0 0;margin:0;list-style:none;font-size:14px}
+#key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.note{color:var(--dim);font-size:14px;margin:20px 0 0;max-width:70ch}
+</style></head><body><main>
+<h1>서울 메가박스 좌석 배치도</h1>
+<div class="pick"><label>지점<select id="branch"></select></label><label>상영관<select id="hall"></select></label></div>
+<div class="head"><h2 id="name">불러오는 중</h2><span id="info" aria-live="polite"></span></div>
+<div id="map"></div><ul id="key"></ul>
+<p class="note">메가박스 예매 화면에서 2026년 12월 23일과 28일에 확인한 배치입니다. 공식 자료가 아니며, 실제 간격이나 단차는 나타내지 않습니다. 픽쳐하우스는 휴관이라 없습니다.</p>
+</main><script>{
+const C=['#77757a','#c98a5a','#b25f8d','#5f8fc0','#e8c93a','#ff5a4e'],N=['일반','리클라이너석','스위트석','스페셜석','장애인석','커플석'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D=[];
+const opts=a=>a.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
+const halls=()=>{$('hall').innerHTML=opts(D[$('branch').value][1].map(h=>`${h[0]} (${h[1]}석)`));draw()};
+const draw=()=>{
+ const b=D[$('branch').value],[name,n,S,E]=b[1][$('hall').value],U=28,P=64,T=84;
+ const mx=Math.max(...S.map(s=>s[1]+s[3])),my=Math.max(...S.map(s=>s[2]))+1,X=x=>P+x*U,Y=y=>T+y*U,W=mx*U+P*2,H=T+my*U+44;
+ const rows={};S.forEach(s=>rows[s[0][0]]=s[2]);
+ $('name').textContent=b[0]+' '+name;$('info').textContent=`총 ${n}석`;
+ $('map').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b[0]+' '+name)} 좌석 배치도"><path d="M${P} 34Q${W/2} 10 ${W-P} 34" fill="none" stroke="#f3f1ee" stroke-width="4" stroke-linecap="round"/><text x="${W/2}" y="46" fill="#a5a2a0" font-size="13" text-anchor="middle">스크린</text>`
+ +Object.entries(rows).map(([r,y])=>`<text x="14" y="${Y(y)+18}" fill="#a5a2a0" font-size="13">${esc(r)}</text>`).join('')
+ +S.map(s=>`<g class="s" data-i="${esc(s[0])}" data-t="${+s[4]}"><rect x="${X(s[1])+1}" y="${Y(s[2])+1}" width="${s[3]*U-2}" height="${U-3}" rx="5" fill="${C[s[4]]}"/><text x="${X(s[1]+s[3]/2)}" y="${Y(s[2])+18}" font-size="13" text-anchor="middle" fill="#0c0c0d">${esc(s[0].slice(1))}</text></g>`).join('')
+ +E.map(e=>`<text x="${Math.max(34,Math.min(W-16,X(e[0])+U/2))}" y="${Y(e[1])+18}" font-size="13" text-anchor="middle" fill="#6fd3a8">출입</text>`).join('')+'</svg>';
+ $('key').innerHTML=N.map((t,i)=>[t,i,S.filter(s=>s[4]===i).length]).filter(a=>a[2]).map(a=>`<li><i style="background:${C[a[1]]}"></i>${a[0]} ${a[2]}석</li>`).join('');
+};
+$('branch').onchange=halls;$('hall').onchange=draw;
+$('map').onclick=e=>{const g=e.target.closest('.s');if(!g)return;$('map').querySelector('.on')?.classList.remove('on');g.classList.add('on');$('info').innerHTML=`<b>${esc(g.dataset.i[0])}열 ${esc(g.dataset.i.slice(1))}번</b> ${N[g.dataset.t]}`};
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('branch').innerHTML=opts(d.map(b=>b[0]));halls()}).catch(()=>{$('name').textContent='배치 데이터를 불러오지 못했습니다'});
+}</script></body></html>
