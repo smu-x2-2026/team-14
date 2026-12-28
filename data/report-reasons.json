@@ -1,0 +1,6 @@
+[
+  { "id": "screening", "name": "영화가 상영 중인 화면 사진" },
+  { "id": "face", "name": "다른 사람 얼굴이 보임" },
+  { "id": "spam", "name": "광고나 욕설" },
+  { "id": "other", "name": "그 밖의 문제" }
+]

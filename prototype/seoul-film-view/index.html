@@ -25,58 +25,41 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 /* 첫 화면: 가운데 정렬. 제목은 곰의 가슴 위에 겹친다. --b는 곰 너비, --t는 제목 너비 */
-.hero{--b:min(460px,50svh,88vw);--t:min(860px,100%);min-height:min(100svh,960px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px max(4vw,16px) 40px}
+.hero{--b:min(400px,43svh,76vw);--t:min(860px,100%);min-height:min(100svh,960px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px max(4vw,16px) 40px}
 .stage{position:relative;width:100%;display:grid;justify-items:center}
 .eye{grid-area:1/1;width:var(--b);height:auto;margin-bottom:calc(var(--b)*-.12);-webkit-mask:linear-gradient(#000 78%,transparent 98%);mask:linear-gradient(#000 78%,transparent 98%)}
 .stage h1{grid-area:1/1;align-self:start;width:var(--t);margin-top:calc(var(--b)*.73);line-height:0;position:relative;z-index:1}
 .hero h1 button{display:block;color:var(--point);background:none;border:0;padding:0;width:100%}.hero h1 button:hover{color:var(--ink)}
 .word{display:block;width:100%;height:auto;overflow:visible}
 .say{position:relative;z-index:1;color:var(--gray);font-size:18px;line-height:28px;margin:16px 0 24px}
-.hfind{position:relative;z-index:2;width:min(648px,100%);display:flex;align-items:center;gap:12px;padding:3px 3px 3px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:left}.hfind:focus-within{border-color:var(--ink)}
-.hfind>svg{width:20px;height:20px;flex:none;color:var(--gray)}.hfind input{flex:1;min-height:48px;padding:0;border:0;background:none;font-size:16px;outline:0}.hfind input::placeholder{color:var(--gray);opacity:1}
-#begin{flex:none;min-height:48px;padding:8px 24px}
-#hhits{position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);max-height:320px;overflow:auto;margin:0;padding-bottom:8px;background:var(--bg)}
-.hcats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}.hcats button{min-height:48px;padding:8px 20px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:700}.hcats button:hover{border-color:var(--ink)}.hcats span{margin-left:8px;color:var(--gray);font-weight:400}
-@media(max-width:560px){.hero{min-height:min(100svh,760px)}.stage h1{margin-top:calc(var(--b)*.76)}.say{font-size:16px;line-height:24px}.hfind{padding-left:16px;gap:8px}.hcats{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+#begin{width:min(320px,100%);min-height:56px;font-size:16px}
+
+@media(max-width:560px){.hero{min-height:min(100svh,760px)}.stage h1{margin-top:calc(var(--b)*.76)}.say{font-size:16px;line-height:24px}}
 .do{display:grid;gap:8px}
 .top{border-bottom:1px solid #38201a;padding:12px max(4vw,16px)}.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{width:64px;padding:4px 0;border:0;background:none;color:var(--point)}.logo:hover{color:var(--ink)}
-.lead{margin:4px 0 16px}.sec{margin:48px 0 16px}#p-find h2:focus,#p-seat h2:focus{outline:none}
+.top .in{flex-wrap:wrap;gap:8px 16px}.steps{display:flex;gap:4px 24px;margin:0;padding:0;list-style:none}.steps button,.steps span{display:flex;align-items:center;min-height:48px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--gray)}.steps button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.steps [aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+@media(min-width:701px){.steps{order:1;margin-left:auto}#back{order:2}}@media(max-width:700px){.steps{width:100%;justify-content:space-between;gap:4px 8px}}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px;margin:0 0 32px;padding:0;list-style:none}.areas .chip{display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px 8px;width:100%;height:100%;padding:12px 16px;text-align:left;background:var(--card)}.areas .chip:hover{border-color:var(--ink)}.areas .chip b{font-size:16px}.areas .chip span{color:var(--gray)}.areas .chip .gus{grid-column:1/-1;font-weight:400}.areas .chip[aria-pressed=true]{background:var(--point)}.areas .chip[aria-pressed=true] span{color:var(--bg)}
+.cats button:disabled{opacity:.5;cursor:default}#anote:empty{display:none}#anote .btn{margin-top:8px}
+.lead{margin:4px 0 16px}.sec{margin:32px 0 16px;font-size:16px;line-height:24px}#p-area h2:focus,#p-brand h2:focus,#p-seat h2:focus{outline:none}
+
 .find{position:relative}.find .field{background:var(--card);padding-inline:24px}.find .field::placeholder{color:var(--gray);opacity:1}
-.hits{display:grid;gap:4px;margin-top:8px}.hits:empty{display:none}
+.hits{display:grid;gap:4px;margin-top:8px;max-height:min(60svh,480px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:4px}.hits:empty{display:none}.hits .cnt{order:-1;position:sticky;top:0;z-index:1}
 .hits button,.hits p{min-height:48px;padding:12px 24px;margin:0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .cats svg{width:32px;height:32px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 
-#copen{width:100%}#copen::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 4px 12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}#copen[aria-expanded=true]::after{margin-bottom:0;transform:rotate(225deg)}
-#cond{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 16px 16px}
-.csum{position:sticky;top:0;z-index:3;background:var(--bg);border-radius:8px;padding:12px 0;border-bottom:1px solid var(--line)}
-.cnum{display:flex;align-items:center;gap:8px}.cnum p{flex:1;color:var(--ink);font-weight:700}.cnum p:focus{outline:none}.cnum .btn{padding:8px 16px;flex:none}
-.con{display:flex;gap:8px;overflow-x:auto}.con:not(:empty){margin-top:8px;padding:4px}.con button{flex:none;white-space:nowrap}
-.cwork{display:grid;gap:32px;padding-top:16px}.cset{display:grid;gap:24px;align-content:start}.cset .bar{margin:0}.cset .small,.cres .small{font-size:14px}
 .chip small{font-size:11px;font-weight:400;margin-left:8px}
-.cres{display:grid;gap:16px;align-content:start;scroll-margin-top:152px}.cres h3{margin-bottom:8px}.cres .btn{justify-self:start}
-.hitx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;min-height:48px;padding:12px 16px;margin-bottom:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px}.hitx:hover{border-color:var(--point)}.hitx span{color:var(--gray);grid-column:1/-1}
-.cset{gap:16px}.dds{display:grid;gap:8px 16px;grid-template-columns:repeat(3,minmax(0,1fr))}.dds p{color:var(--gray);font-size:14px;margin-bottom:4px}
-.dd{position:relative;width:100%;min-height:48px;padding:8px 40px 8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dd::after{content:"";position:absolute;right:18px;top:17px;width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}.dd[aria-expanded=true]::after{top:21px;transform:rotate(225deg)}.dd[aria-expanded=true],.dd.picked{border-color:var(--point)}
-.dds{position:relative;z-index:2}.ddw{position:relative}
-.ddp{position:absolute;z-index:2;top:calc(100% + 4px);left:0;right:0;max-height:344px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:0 8px 24px #000;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:8px 16px 8px 40px;border:0;border-top:1px solid #38201a;background:none;text-align:left}.opt:first-child{border-top:0}.opt:hover{background:#38201a}.opt:focus-visible{outline-offset:-4px}
-.opt small{font-size:14px;color:var(--gray)}.opt[aria-pressed=true]{color:var(--point);font-weight:700}.opt[aria-pressed=true]::before{content:"";position:absolute;left:18px;top:50%;width:6px;height:12px;margin-top:-9px;border:solid var(--point);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.dds .opth{position:sticky;top:0;z-index:1;margin:0;padding:8px 16px;background:#38201a;color:var(--ink);font-weight:700}
-.cwork{min-height:480px;align-content:start}
-@media(max-width:700px){.dds{grid-template-columns:minmax(0,1fr)}.ddp{position:relative;top:0;margin-top:4px;box-shadow:none}.cwork{min-height:0}}
-@media(min-width:960px){#csee{display:none}.cres{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cres>.btn,.cres>p{grid-column:1/-1}}
-@media(max-width:560px){.cnum .btn{padding:8px 12px}}
 </style>
 <header class="hero page" id="p-home">
 <div class="stage">
 <img class="eye" src="bear.webp" width="1376" height="1436" alt="팝콘 통을 움켜쥐고 입을 크게 벌려 팝콘을 먹는 곰">
-<h1 lang="en"><button data-page="find" aria-label="Seoul Film View, 영화관 찾기로 가기"><svg class="word" viewBox="0 0 1971 207" fill="currentColor" aria-hidden="true"><svg width="757" height="207" viewBox="40 126 757 207"><path id="wm" d="M181.1 163.4 C167.9 138.7 143.2 126.1 114.2 126.1 C76.3 126.1 47.4 152.9 47.4 190.3 C47.4 231.8 76.3 242.9 102.1 252.9 C120.5 260.3 128.4 264.5 128.4 271.8 C128.4 278.2 122.1 282.4 112.6 282.4 C98.4 282.4 87.9 272.9 78.9 259.7 L40.5 291.8 C57.4 317.6 82.6 332.9 112.6 332.9 C153.7 332.9 183.2 307.1 183.2 268.7 C183.2 228.2 152.1 215.0 126.3 205.5 C110.0 199.2 101.6 195.0 101.6 188.7 C101.6 181.8 107.4 177.6 115.8 177.6 C127.4 177.6 136.8 185.0 143.2 195.5 ZM193 130 L318 130 L318 186 L246 186 L246 206 L303 206 L303 253 L246 253 L246 274 L318 274 L318 330 L193 330ZM321 230A92.5 103 0 1 1 506 230A92.5 103 0 1 1 321 230ZM375 230A38.5 44 0 1 0 452 230A38.5 44 0 1 0 375 230ZM515 130H569V255A21.5 22 0 0 0 612 255V130H665V256A75 77 0 0 1 515 256ZM680 130 L733 130 L733 274 L797 274 L797 330 L680 330ZM52 343 L175 343 L175 399 L105 399 L105 424 L161 424 L161 472 L105 472 L105 543 L52 543ZM186 343 L238 343 L238 543 L186 543ZM253 343 L306 343 L306 487 L370 487 L370 543 L253 543ZM381 341 L386 341 L469 434 L552 341 L557 341 L557 543 L507 543 L507 466 L469 508 L431 466 L431 543 L381 543ZM43 556 L97 556 L131 646 L166 556 L221 556 L137 757 L126 757ZM226 556 L278 556 L278 756 L226 756ZM294 556 L420 556 L420 611 L347 611 L347 634 L405 634 L405 679 L347 679 L347 701 L420 701 L420 756 L294 756ZM423 556 L477 556 L508 637 L542 556 L546 556 L578 640 L605 556 L661 556 L592 757 L581 757 L541 667 L503 757 L493 757Z"/></svg><svg x="801" width="506" height="207" viewBox="52 339 506 207"><use href="#wm"/></svg><svg x="1351" width="620" height="207" viewBox="43 552 620 207"><use href="#wm"/></svg></svg></button></h1>
+<h1 lang="en"><button data-page="area" aria-label="Seoul Film View, 시작하기"><svg class="word" viewBox="0 0 1971 207" fill="currentColor" aria-hidden="true"><svg width="757" height="207" viewBox="40 126 757 207"><path id="wm" d="M181.1 163.4 C167.9 138.7 143.2 126.1 114.2 126.1 C76.3 126.1 47.4 152.9 47.4 190.3 C47.4 231.8 76.3 242.9 102.1 252.9 C120.5 260.3 128.4 264.5 128.4 271.8 C128.4 278.2 122.1 282.4 112.6 282.4 C98.4 282.4 87.9 272.9 78.9 259.7 L40.5 291.8 C57.4 317.6 82.6 332.9 112.6 332.9 C153.7 332.9 183.2 307.1 183.2 268.7 C183.2 228.2 152.1 215.0 126.3 205.5 C110.0 199.2 101.6 195.0 101.6 188.7 C101.6 181.8 107.4 177.6 115.8 177.6 C127.4 177.6 136.8 185.0 143.2 195.5 ZM193 130 L318 130 L318 186 L246 186 L246 206 L303 206 L303 253 L246 253 L246 274 L318 274 L318 330 L193 330ZM321 230A92.5 103 0 1 1 506 230A92.5 103 0 1 1 321 230ZM375 230A38.5 44 0 1 0 452 230A38.5 44 0 1 0 375 230ZM515 130H569V255A21.5 22 0 0 0 612 255V130H665V256A75 77 0 0 1 515 256ZM680 130 L733 130 L733 274 L797 274 L797 330 L680 330ZM52 343 L175 343 L175 399 L105 399 L105 424 L161 424 L161 472 L105 472 L105 543 L52 543ZM186 343 L238 343 L238 543 L186 543ZM253 343 L306 343 L306 487 L370 487 L370 543 L253 543ZM381 341 L386 341 L469 434 L552 341 L557 341 L557 543 L507 543 L507 466 L469 508 L431 466 L431 543 L381 543ZM43 556 L97 556 L131 646 L166 556 L221 556 L137 757 L126 757ZM226 556 L278 556 L278 756 L226 756ZM294 556 L420 556 L420 611 L347 611 L347 634 L405 634 L405 679 L347 679 L347 701 L420 701 L420 756 L294 756ZM423 556 L477 556 L508 637 L542 556 L546 556 L578 640 L605 556 L661 556 L592 757 L581 757 L541 667 L503 757 L493 757Z"/></svg><svg x="801" width="506" height="207" viewBox="52 339 506 207"><use href="#wm"/></svg><svg x="1351" width="620" height="207" viewBox="43 552 620 207"><use href="#wm"/></svg></svg></button></h1>
 </div>
 <p class="say">예매하기 전에,<br>그 자리에서 어떻게 보이는지 확인하세요.</p>
-<form class="hfind" id="hf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="hq" type="search" autocomplete="off" placeholder="영화관, 지역, 특별관 검색" aria-label="영화관, 지역, 특별관 검색"><button class="btn main" id="begin">찾기</button><div class="hits" id="hhits" aria-live="polite"></div></form>
-<div class="hcats" id="hcats" role="group" aria-label="영화관 종류"></div>
+<button class="btn main" id="begin" data-page="area">시작하기</button>
+
 </header>
-<nav class="top" id="top" aria-label="페이지 이동" hidden><div class="in"><button class="logo" data-page="home" aria-label="Seoul Film View, 첫 페이지로"><svg class="word" viewBox="40 126 757 631" fill="currentColor" aria-hidden="true"><path d="M181.1 163.4 C167.9 138.7 143.2 126.1 114.2 126.1 C76.3 126.1 47.4 152.9 47.4 190.3 C47.4 231.8 76.3 242.9 102.1 252.9 C120.5 260.3 128.4 264.5 128.4 271.8 C128.4 278.2 122.1 282.4 112.6 282.4 C98.4 282.4 87.9 272.9 78.9 259.7 L40.5 291.8 C57.4 317.6 82.6 332.9 112.6 332.9 C153.7 332.9 183.2 307.1 183.2 268.7 C183.2 228.2 152.1 215.0 126.3 205.5 C110.0 199.2 101.6 195.0 101.6 188.7 C101.6 181.8 107.4 177.6 115.8 177.6 C127.4 177.6 136.8 185.0 143.2 195.5 ZM193 130 L318 130 L318 186 L246 186 L246 206 L303 206 L303 253 L246 253 L246 274 L318 274 L318 330 L193 330ZM321 230A92.5 103 0 1 1 506 230A92.5 103 0 1 1 321 230ZM375 230A38.5 44 0 1 0 452 230A38.5 44 0 1 0 375 230ZM515 130H569V255A21.5 22 0 0 0 612 255V130H665V256A75 77 0 0 1 515 256ZM680 130 L733 130 L733 274 L797 274 L797 330 L680 330ZM52 343 L175 343 L175 399 L105 399 L105 424 L161 424 L161 472 L105 472 L105 543 L52 543ZM186 343 L238 343 L238 543 L186 543ZM253 343 L306 343 L306 487 L370 487 L370 543 L253 543ZM381 341 L386 341 L469 434 L552 341 L557 341 L557 543 L507 543 L507 466 L469 508 L431 466 L431 543 L381 543ZM43 556 L97 556 L131 646 L166 556 L221 556 L137 757 L126 757ZM226 556 L278 556 L278 756 L226 756ZM294 556 L420 556 L420 611 L347 611 L347 634 L405 634 L405 679 L347 679 L347 701 L420 701 L420 756 L294 756ZM423 556 L477 556 L508 637 L542 556 L546 556 L578 640 L605 556 L661 556 L592 757 L581 757 L541 667 L503 757 L493 757Z"/></svg></button><button class="btn" id="back" data-page="find">다른 영화관 찾기</button></div></nav>
+<nav class="top" id="top" aria-label="페이지 이동" hidden><div class="in"><button class="logo" data-page="home" aria-label="Seoul Film View, 첫 페이지로"><svg class="word" viewBox="40 126 757 631" fill="currentColor" aria-hidden="true"><path d="M181.1 163.4 C167.9 138.7 143.2 126.1 114.2 126.1 C76.3 126.1 47.4 152.9 47.4 190.3 C47.4 231.8 76.3 242.9 102.1 252.9 C120.5 260.3 128.4 264.5 128.4 271.8 C128.4 278.2 122.1 282.4 112.6 282.4 C98.4 282.4 87.9 272.9 78.9 259.7 L40.5 291.8 C57.4 317.6 82.6 332.9 112.6 332.9 C153.7 332.9 183.2 307.1 183.2 268.7 C183.2 228.2 152.1 215.0 126.3 205.5 C110.0 199.2 101.6 195.0 101.6 188.7 C101.6 181.8 107.4 177.6 115.8 177.6 C127.4 177.6 136.8 185.0 143.2 195.5 ZM193 130 L318 130 L318 186 L246 186 L246 206 L303 206 L303 253 L246 253 L246 274 L318 274 L318 330 L193 330ZM321 230A92.5 103 0 1 1 506 230A92.5 103 0 1 1 321 230ZM375 230A38.5 44 0 1 0 452 230A38.5 44 0 1 0 375 230ZM515 130H569V255A21.5 22 0 0 0 612 255V130H665V256A75 77 0 0 1 515 256ZM680 130 L733 130 L733 274 L797 274 L797 330 L680 330ZM52 343 L175 343 L175 399 L105 399 L105 424 L161 424 L161 472 L105 472 L105 543 L52 543ZM186 343 L238 343 L238 543 L186 543ZM253 343 L306 343 L306 487 L370 487 L370 543 L253 543ZM381 341 L386 341 L469 434 L552 341 L557 341 L557 543 L507 543 L507 466 L469 508 L431 466 L431 543 L381 543ZM43 556 L97 556 L131 646 L166 556 L221 556 L137 757 L126 757ZM226 556 L278 556 L278 756 L226 756ZM294 556 L420 556 L420 611 L347 611 L347 634 L405 634 L405 679 L347 679 L347 701 L420 701 L420 756 L294 756ZM423 556 L477 556 L508 637 L542 556 L546 556 L578 640 L605 556 L661 556 L592 757 L581 757 L541 667 L503 757 L493 757Z"/></svg></button><button class="btn" id="back" data-page="home">이전</button><ol class="steps" id="steps" aria-label="진행 단계"></ol></div></nav>
 
 <style>
 #work .in>h2{font-size:32px;line-height:40px}
@@ -87,14 +70,16 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .branch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 32px;padding:0;list-style:none}.branch li{display:flex}
 .branch li>span{padding:12px 16px;border-radius:8px;background:var(--card);color:var(--gray)}
 .work{display:grid;gap:32px}
-@media(min-width:960px){.work{grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr)}}
+@media(min-width:960px){.work{grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr)}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow-y:auto}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{min-height:48px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:none}
 .chip[aria-pressed=true]{border-color:var(--point);background:var(--point);color:var(--bg);font-weight:700}
 .room{background:var(--card);border-radius:8px;padding:16px 0}
+#roombox{margin:0 0 16px}.where{margin:0 0 8px;color:var(--gray)}
+.facts{display:grid;gap:4px;margin:0 0 8px;padding:12px 16px;border:1px solid var(--line);border-radius:8px}.facts div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}.facts dt{color:var(--gray)}.facts dd{margin:0;font-weight:700}.facts dd span{font-weight:400}
 .scroll{overflow:auto;max-height:min(80svh,760px);touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#sizer{margin:auto;overflow:hidden}.plan{width:max-content;padding:0 16px 8px;transform-origin:0 0}
 .zoom{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:0 16px;margin-bottom:16px}.zoom .btn{flex:none;padding:8px 16px}#scroller.in{cursor:grab}#scroller.drag{cursor:grabbing;user-select:none}#scroller.drag .seat{pointer-events:none}
-.screen{height:24px;margin:0 48px 24px;background:var(--ink);color:var(--bg);border-radius:0 0 8px 8px;text-align:center;font-weight:700}
+.screen{height:40px;margin:0 32px 24px;background:var(--ink);color:var(--bg);border-radius:0 0 16px 16px;text-align:center;font-weight:900;font-size:clamp(14px,calc(14px / var(--z,1)),28px);line-height:40px;white-space:nowrap}
 .row{display:flex;justify-content:center;gap:4px;margin-bottom:4px;align-items:center}
 .row i{font-style:normal;width:24px;line-height:28px;font-weight:700;text-align:center;flex:none}
 .row i:first-child{position:relative;left:var(--sx,0px);z-index:1;background:var(--card)}
@@ -132,18 +117,16 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
 #fmsg,#lmsg{font-weight:700}#fmsg:empty,#lmsg:empty{display:none}
 </style>
 <main id="work">
-<section class="band page" id="p-find" hidden><div class="in"><h2 id="hfind" tabindex="-1">영화관 찾기</h2><p class="small lead">이름이나 조건으로 찾거나, 아래에서 영화관을 골라 주세요.</p>
+<section class="band page" id="p-area" hidden><div class="in"><h2 id="harea" tabindex="-1">어느 지역으로 가세요?</h2><p class="small lead">지역을 누르면 그곳의 영화관을 보여 드려요. 갈 곳을 정했다면 이름으로 찾아도 됩니다.</p>
     <div class="do"><form class="find" id="find" role="search"><input class="field" id="q" type="search" autocomplete="off" placeholder="영화관 검색 (예: 씨네큐브 2관)" aria-label="영화관 검색"><div class="hits" id="hits" aria-live="polite"></div></form>
-    <button class="btn" type="button" id="copen" aria-expanded="false" aria-controls="cond">조건으로 찾기</button>
-    <section id="cond" aria-label="조건으로 상영관 찾기" hidden>
-      <div class="csum"><div class="cnum"><p id="cnum" role="status" tabindex="-1"></p><button class="btn" type="button" id="csee">결과 보기</button><button class="btn" type="button" id="creset">전체 초기화</button></div><div class="con" id="con" role="group" aria-label="고른 조건"></div></div>
-      <div class="cwork"><div class="cset" id="cset"></div><div class="cres" id="cres"></div></div>
-    </section></div>
+    </div><h3 class="sec">지역</h3><ul class="areas" id="areas"></ul>
   
-<h2 class="sec">영화관별로 보기</h2><div class="cats" id="cats" role="group" aria-label="영화관 종류"></div><p class="small" id="bnote"></p><ul class="branch" id="branch"></ul></div></section>
+</div></section>
+<section class="band page" id="p-brand" hidden><div class="in"><h2 id="hbrand" tabindex="-1">어떤 영화관으로 가세요?</h2><p class="small lead" id="alead"></p><div class="cats" id="cats" role="group" aria-label="영화관 종류"></div><p class="small" id="bnote"></p><ul class="branch" id="branch"></ul><div class="small" id="anote"></div></div></section>
 <section class="band page" id="p-seat" hidden><div class="in"><h2 id="hname" tabindex="-1"></h2><p class="small" id="haddr" style="margin-bottom:16px"></p></div><div class="in work">
   <div>
     <div class="bar" id="halls" role="group" aria-label="상영관"></div>
+    <div id="roombox" hidden><dl class="facts" id="facts"></dl><p class="where">위쪽이 스크린(앞)이고, 아래로 갈수록 뒷줄이에요.</p>
     <div class="room">
       <div class="zoom"><p class="small" id="zhint" role="status"></p><button class="btn" type="button" id="zfit" hidden>한눈에 보기</button></div>
       <div class="scroll" id="scroller" tabindex="0" role="region" aria-label="좌석도. 더하기와 빼기 키로 확대, 축소하고 0 키로 전체를 봅니다"><div id="sizer"><div class="plan" id="plan"></div></div></div>
@@ -160,7 +143,7 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
         <div class="bar"><button class="btn main">이 배치로 저장</button><button class="btn" type="button" id="lreset">예시 배치로 되돌리기</button></div>
         <p class="small" id="lmsg" role="status"></p>
       </form>
-    </details>
+    </details></div>
   </div>
   <aside class="side" id="side" aria-label="선택한 좌석">
     <div id="head"></div>
@@ -170,7 +153,6 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
 </div></section>
 </main>
 <dialog id="big" aria-label="크게 본 사진"><img alt=""><button class="btn main" id="bigx" style="width:100%">닫기</button></dialog>
-<footer class="band small"><div class="in">수업 과제로 만든 시안입니다. CGV, 메가박스, 롯데시네마, 씨네큐브를 비롯한 영화관과 관련이 없는 서비스입니다. 영화관 이름은 장소를 구분하려고 적었고, 아이콘은 공식 로고가 아니라 직접 그린 그림입니다. 첫 화면의 곰 그림은 생성형 AI로 만들었습니다.</div></footer>
 
 <script>
 {
@@ -304,7 +286,7 @@ const CATS=[
   list:['씨네큐브 광화문','더숲 아트시네마','라이카시네마','서울영화센터','아리랑시네센터','아트나인','아트하우스 모모','에무시네마','필름포럼','KT&amp;G 상상마당 시네마','KU시네마테크']}];
 const READY={...Object.fromEntries(CGV.map(m=>['cgv'+m[1],cgvId(m[0])])),...Object.fromEntries(INDIE.map(m=>['indie'+m[1].replace('&','&amp;'),m[0]])),...Object.fromEntries(MEGA.map(m=>['mega'+m[1],'mega-'+m[0]])),...Object.fromEntries(LOTTE.map(m=>['lotte'+m[1],'lotte-'+m[0]]))};
 let real=[],lay={},db=null,up,pics=[],loc={},saved=false,mine=[];try{mine=JSON.parse(localStorage.getItem('jaribom-mine')||'[]')}catch{}
-let S={page:'home',cat:'cgv',hall:'cube-1',crit:'all',seat:null,open:false,d:{}};
+let S={page:'home',area:'',cat:null,hall:'cube-1',crit:'all',seat:null,open:false,d:{}};
 const house=()=>HOUSES.find(h=>h.halls.some(x=>x.id===S.hall)),base=()=>house().halls.find(x=>x.id===S.hall);
 const okLay=l=>l&&Array.isArray(l.rows)&&l.rows.length>0&&l.rows.length<27&&l.rows.every(n=>Number.isInteger(n)&&n>0&&n<61)&&Array.isArray(l.gap)&&Array.isArray(l.wc);
 const hall=()=>{const l=lay[S.hall];return !base().map&&okLay(l)?{...base(),...l,own:1}:base()};
@@ -317,13 +299,24 @@ const tone=n=>{n=+n.toFixed(1);return n>=4.5?{c:'#ffebbf',t:'#050303'}:n>=4?{c:'
 const rowsOf=h=>h.map?h.map.map(r=>[r.L,r.seats.map(s=>s[0]).sort((a,b)=>a-b)]):h.rows.map((n,i)=>[String.fromCharCode(65+i),Array.from({length:n},(_,j)=>j+1)]);
 const group=()=>{const g={};for(const r of revs())(g[r.seat]??=[]).push(r);return g};
 
+/* 권역: 서울시 생활권 구분(도심, 동북, 서북, 서남, 동남)을 따른다 */
+const ZONE={'도심권':['종로구','중구','용산구'],'동북권':['성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구'],'서북권':['은평구','서대문구','마포구'],'서남권':['양천구','강서구','구로구','금천구','영등포구','동작구','관악구'],'동남권':['서초구','강남구','송파구','강동구']};
+const zoneOf=g=>Object.keys(ZONE).find(z=>ZONE[z].includes(g))||'';
+/* 고른 지역('' 서울 전체, 권역 이름, 'none' 구 미확인)에 있는 영화관만 남긴다 */
+const inArea=(h,g=S.area)=>!g||(zoneOf(guOf(h.name))||'none')===g;
+const listIn=c=>c.list.filter(n=>{const id=READY[c.id+n];return id?inArea(HOUSES.find(h=>h.id===id)):!S.area});
+function setArea(g){S.area=g;S.picked=1;const l=CATS.filter(c=>listIn(c).length);S.cat=l.length===1?l[0].id:null;nav()}
 function nav(){
- const c=CATS.find(c=>c.id===S.cat)||CATS[0],hn=house();
- $('cats').innerHTML=CATS.map(x=>`<button data-k="${x.id}" aria-pressed="${x===c}">${x.icon}<span><b>${x.name}</b><span>서울 ${x.list.length}곳</span></span></button>`).join('');
- $('bnote').textContent=c.note;
- $('branch').innerHTML=c.list.map(n=>READY[c.id+n]?`<li><button class="chip" data-h="${READY[c.id+n]}" aria-pressed="${!!S.seen&&READY[c.id+n]===hn.id}">${n}</button></li>`:`<li><span>${n}</span></li>`).join('');
+ const c=CATS.find(c=>c.id===S.cat),hn=house(),n=HOUSES.filter(h=>inArea(h)).length;
+ $('areas').innerHTML=[['','서울 전체','모든 지역의 영화관'],...Object.entries(ZONE).map(([z,l])=>[z,z,l.join(', ')]),['none','구 미확인','자치구를 아직 확인하지 못한 영화관']].filter(a=>a[0]!=='none'||HOUSES.some(h=>inArea(h,'none'))).map(([g,t,s])=>`<li><button class="chip" data-g="${g}" aria-pressed="${!!S.picked&&S.area===g}"><b>${t}</b><span>${HOUSES.filter(h=>inArea(h,g)).length}곳</span><span class="gus">${s}</span></button></li>`).join('');
+ $('alead').textContent=`${S.area==='none'?'구 미확인':S.area||'서울 전체'} · 영화관 ${n}곳`;
+ const no=HOUSES.filter(h=>inArea(h,'none')).length;$('anote').innerHTML=no&&S.area&&S.area!=='none'?`<p>자치구를 아직 확인하지 못한 영화관 ${no}곳은 여기에 없습니다.</p><button class="btn" data-g="none">구 미확인 영화관 보기</button>`:'';
+ $('cats').innerHTML=CATS.map(x=>{const k=listIn(x).length;return `<button data-k="${x.id}" aria-pressed="${x===c}" ${k?'':'disabled'}>${x.icon}<span><b>${x.name}</b><span>${k?k+'곳':'없음'}</span></span></button>`}).join('');
+ $('bnote').textContent=c?S.area?`${c.name} 영화관을 눌러 주세요.`:c.note:'브랜드를 누르면 영화관이 나옵니다.';
+ $('branch').innerHTML=(c?listIn(c):[]).map(n=>READY[c.id+n]?`<li><button class="chip" data-h="${READY[c.id+n]}" aria-pressed="${!!S.seen&&READY[c.id+n]===hn.id}">${n}${S.area in ZONE?`<small>${guOf(HOUSES.find(h=>h.id===READY[c.id+n]).name)}</small>`:''}</button></li>`:`<li><span>${n}</span></li>`).join('');
  $('hname').textContent=hn.name;$('haddr').textContent=hn.addr;
- const hs=house().halls;$('halls').innerHTML=hs.length>7?`<select class="field" id="hsel" aria-label="상영관">${hs.map(x=>`<option value="${x.id}" ${x.id===S.hall?'selected':''}>${x.name} · ${x.total}석</option>`).join('')}</select>`:hs.map(x=>`<button class="chip" data-x="${x.id}" aria-pressed="${x.id===S.hall}">${x.name} · ${x.total}석</button>`).join('');
+ $('halls').innerHTML=house().halls.map(x=>`<button class="chip" data-x="${x.id}" aria-pressed="${!!S.show&&x.id===S.hall}">${x.name} · ${x.total}석</button>`).join('');
+ $('roombox').hidden=!S.show;
 }
 function fixed(h,btn){
  const U=32,xs=h.exits.map(e=>e[0]),ys=h.exits.map(e=>e[1]),P=28+U*Math.max(1,...xs.map(x=>-x)),top=U*Math.max(0,...ys.map(y=>-y));
@@ -335,11 +328,13 @@ function plan(){
  const btn=(s,n,cls='',st='')=>{const r=g[s],a=r&&avg(r.map(x=>score(x,S.crit))),k=h.kind?.[s],kn=h.wc.includes(s)?'휠체어석':k&&k!=='G'?KIND[k]:'';
   if(r){const q=tone(a);st+=`;--c:${q.c};--t:${q.t}`}
   return `<button class="seat ${r?'rated':''} ${h.wc.includes(s)?'wc':''} ${cls}" ${st?`style="${st}"`:''} data-s="${s}" aria-pressed="${s===S.seat}" aria-label="${s}${kn?' '+kn:''}${r?`, ${a.toFixed(1)}점, 후기 ${r.length}개`:', 후기 없음'}">${n}</button>`};
- $('plan').innerHTML='<div class="screen">스크린</div>'+(h.map?fixed(h,btn):h.rows.map((n,i)=>{const L=String.fromCharCode(65+i);
+ $('plan').innerHTML='<div class="screen">스크린 (앞)</div>'+(h.map?fixed(h,btn):h.rows.map((n,i)=>{const L=String.fromCharCode(65+i);
   return `<div class="row"><i>${L}</i>${Array.from({length:n},(_,j)=>btn(L+(j+1),j+1,h.gap.includes(j+1)&&j+1<n?'gap':'')).join('')}<i>${L}</i></div>`}).join(''));
  const demo=revs()[0]?.demo,sum=h.map?h.total:h.rows.reduce((a,b)=>a+b,0);
  $('status').innerHTML=(h.map?`<b>${h.src} 예매 화면 기준 배치</b>입니다 (${sum}석, 2026년 12월 확인). 좌석 간격과 단차는 실제와 다를 수 있습니다.`:h.own?`<b>팀에서 입력한 배치</b>입니다 (${sum}석).`:`<b>예시 배치</b>입니다. 총 좌석 수(${sum}석)만 자료에 맞췄고, 열과 통로는 실제와 다를 수 있습니다.`)+(demo?' 지금 보이는 후기도 예시이며, 첫 후기를 등록하면 사라집니다.':'');
  $('info').innerHTML=h.info;
+ const kinds=[...new Set([...Object.values(h.kind||{}),...(h.wc.length?['W']:[])])].map(k=>KIND[k]).filter(Boolean);
+ $('facts').innerHTML=`<div><dt>좌석</dt><dd>${sum}석${kinds.length?` <span>· ${kinds.join(', ')}</span>`:''}</dd></div><div><dt>가격</dt><dd>미확인 <span>· 가격 자료를 아직 넣지 않았어요</span></dd></div>`;
  if(measure())setZ(Z.fit?Z.min:Z.s);
 }
 /* 좌석도 크기: 처음에는 전체가 보이게 맞추고(fit), 그 뒤로 확대, 축소한다 */
@@ -359,6 +354,7 @@ function layform(){const h=hall();$('lay').closest('details').hidden=!!h.map;$('
 const ints=v=>v.split(/[\s,]+/).filter(Boolean).map(Number);
 function sum(){const r=ints($('lrows').value),t=r.reduce((a,b)=>a+b,0),d=t-base().total;$('lsum').textContent=Number.isFinite(t)?`입력한 좌석은 ${t}석, 자료의 총 좌석은 ${base().total}석입니다.${d?` ${Math.abs(d)}석 ${d>0?'많습니다':'적습니다'}.`:' 서로 같습니다.'}`:'숫자와 쉼표만 입력해 주세요.'}
 function side(){
+ if(!S.show){$('head').innerHTML='<h2>상영관을 골라 주세요</h2><p style="margin-top:8px">상영관을 누르면 바로 아래에 좌석이 나옵니다.</p>';$('list').innerHTML='';return}
  if(!S.seat){const g=group(),best=Object.entries(g).map(([s,r])=>[s,avg(r.map(x=>score(x,S.crit)))]).sort((a,b)=>b[1]-a[1]).slice(0,3);
   $('head').innerHTML=`<h2>좌석을 골라 주세요</h2><p style="margin:8px 0 16px">좌석을 누르면 후기를 보고 직접 남길 수 있습니다.</p>${best.length?`<h3>${S.crit==='all'?'종합':C[S.crit]} 점수가 높은 자리</h3>`:'<p class="small">이 상영관에는 아직 후기가 없습니다. 첫 후기를 남겨 주세요.</p>'}<div class="bar" style="margin-top:8px">${best.map(([s,a])=>`<button class="chip" data-s="${esc(s)}">${esc(s)} · ${a.toFixed(1)}점</button>`).join('')}</div>`;$('list').innerHTML='';return}
  const r=at(S.seat);
@@ -398,32 +394,32 @@ function form(){
 }
 const draw=()=>{nav();plan();side()};
 function pick(s){if(S.seat!==s){S.seat=s;S.open=false;form()}document.querySelectorAll('.seat').forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===s));side();if(innerWidth<960)$('side').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function go(h){S.seen=1;Z.fit=true;S.hall=h;S.cat=h.startsWith('cgv')?'cgv':h.startsWith('mega')?'mega':h.startsWith('lotte')?'lotte':'indie';S.seat=null;S.open=false;draw();form();layform();center()}
+function go(h,open=true){S.show=open;S.seen=1;Z.fit=true;S.hall=h;S.cat=h.startsWith('cgv')?'cgv':h.startsWith('mega')?'mega':h.startsWith('lotte')?'lotte':'indie';if(!inArea(house()))S.area='';S.seat=null;S.open=false;draw();form();layform();center()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.page)show(d.page);else if(d.k){S.cat=d.k;nav();if(S.page==='home'){show('find');$('cats').previousElementSibling.scrollIntoView();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}else if(d.h){go(HOUSES.find(h=>h.id===d.h).halls[0].id);jump()}else if(d.x){go(d.x);if(d.go){$('q').value=$('hq').value='';$('hits').innerHTML=$('hhits').innerHTML='';jump()}}else if(d.go)jump();else if(d.c){S.crit=d.c;nav();plan();side()}else if(d.s)pick(d.s);
+ if(d.page)show(d.page);else if(d.g!==undefined){setArea(d.g);if(S.page==='brand'){scrollTo(0,0);$('hbrand').focus({preventScroll:true});snap()}else show('brand')}else if(d.k){S.cat=d.k;nav();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true});snap()}else if(d.h){go(HOUSES.find(h=>h.id===d.h).halls[0].id);jump()}else if(d.x){if(d.go){go(d.x);$('q').value='';$('hits').innerHTML='';jump()}else{go(d.x);$('halls').querySelector(`[data-x="${d.x}"]`).focus({preventScroll:true});snap()}}else if(d.go)jump();else if(d.c){S.crit=d.c;nav();plan();side()}else if(d.s)pick(d.s);
  else if(d.big){$('big').firstChild.src=src(d.big);$('big').firstChild.alt=b.firstChild.alt;$('big').showModal()}else if(b.id==='bigx')$('big').close();else if(b.id==='picadd')$('picin').click();else if(d.out){const[p]=pics.splice(+d.out,1);if(p){URL.revokeObjectURL(p.url);if(p.id)drop(p.id)}picbox()}
  else if(b.id==='opn'){S.open=true;form()}else if(b.id==='cls'){S.open=false;form()}
  else if(b.id==='lreset')saveLay(null);else if(d.del)del(d.del)});
-/* 페이지 3개: home 첫 페이지, find 영화관 찾기, seat 좌석도와 후기. 뒤로 가기는 주소의 #으로 처리한다 */
-let findY=0;
+/* 화면 4개: home 소개, area 지역, brand 브랜드와 영화관, seat 상영관과 좌석. 뒤로 가기는 주소의 #으로 처리한다 */
+const PAGES=['home','area','brand','seat'],STEPS={area:'지역',brand:'브랜드·영화관',seat:'상영관·좌석'},HEAD={area:'harea',brand:'hbrand',seat:'hname'},Y={};
 function show(p,push=true){
- if(!['home','find','seat'].includes(p))p='home';const was=S.page;if(was==='find'&&p!=='find')findY=scrollY;
- S.page=p;for(const x of ['home','find','seat'])$('p-'+x).hidden=x!==p;$('top').hidden=p==='home';$('back').hidden=p!=='seat';
- if(push&&was!==p)try{history.pushState({p,h:S.hall},'',p==='home'?'#':'#'+p)}catch{}
- scrollTo(0,p==='find'?findY:0);if(p==='seat')center();if(push&&p!=='home')$(p==='find'?'hfind':'hname').focus({preventScroll:true});snap()}
-addEventListener('popstate',e=>{const s=e.state;if(s?.h&&s.p==='seat'&&s.h!==S.hall&&HOUSES.some(h=>h.halls.some(x=>x.id===s.h)))go(s.h);show(s?.p||'home',false)});
+ if(!PAGES.includes(p))p='home';const was=S.page,i=PAGES.indexOf(p);Y[was]=scrollY;
+ S.page=p;for(const x of PAGES)$('p-'+x).hidden=x!==p;$('top').hidden=p==='home';$('back').dataset.page=PAGES[i-1]||'home';
+ $('steps').innerHTML=Object.entries(STEPS).map(([k,t],n)=>`<li>${n+1<i?`<button data-page="${k}">${n+1} ${t}</button>`:`<span ${k===p?'aria-current="step"':''}>${n+1} ${t}</span>`}</li>`).join('');
+ if(push&&was!==p)try{history.pushState({p,h:S.hall,g:S.area},'',p==='home'?'#':'#'+p)}catch{}
+ scrollTo(0,i<PAGES.indexOf(was)?Y[p]||0:0);if(p==='seat')center();if(push&&HEAD[p])$(HEAD[p]).focus({preventScroll:true});snap()}
+addEventListener('popstate',e=>{const s=e.state;if(s&&s.g!==undefined&&s.g!==S.area)setArea(s.g);if(s?.h&&s.p==='seat'&&s.h!==S.hall&&HOUSES.some(h=>h.halls.some(x=>x.id===s.h)))go(s.h);show(s?.p||'home',false)});
+
 const jump=()=>show('seat');
 const KEY={...Object.fromEntries(CGV.map(m=>[cgvId(m[0]),('cgv 씨지브이 '+m[1]+' '+m[1].replace(/ /g,'')+(m[0]==='0223'?' 종로':'')+(m[0][0]==='P'?' cine de chef':'')).toLowerCase()])),cube:'씨네큐브 광화문 cinecube 독립영화관 예술영화관',...Object.fromEntries(INDIE.filter(m=>m[0]!=='cube').map(m=>[m[0],m[1]+' '+m[1].replace(/ /g,'')+' 독립영화관 예술영화관'].map((v,i)=>i?v.toLowerCase():v))),...Object.fromEntries(MEGA.map(m=>['mega-'+m[0],'mega 메가박스 '+m[1]+' '+m[1].replace(/ /g,'')])),...Object.fromEntries(LOTTE.map(m=>['lotte-'+m[0],('lotte 롯데시네마 롯데 시네마 '+m[1]).toLowerCase()]))};
-/* 자치구: 2026-12-28에 공식 사이트 등에서 확인한 54곳. 여기에 없는 극장은 '구 미확인'으로 나온다 */
-const GU={"강남구":["CGV 강남","CGV 압구정","씨네드쉐프 압구정","CGV 청담씨네시티","롯데시네마 도곡"],"강동구":["CGV 고덕강일","CGV 천호","롯데시네마 강동"],"강북구":["CGV 미아","CGV 수유"],"강서구":["CGV 등촌","롯데시네마 김포공항"],"관악구":["롯데시네마 서울대입구","롯데시네마 신림"],"광진구":["CGV 강변","롯데시네마 건대입구","KU시네마테크"],"구로구":["CGV 구로","롯데시네마 신도림"],"금천구":["롯데시네마 가산디지털","롯데시네마 독산"],"노원구":["CGV 중계","롯데시네마 노원","더숲 아트시네마"],"도봉구":["CGV 방학"],"동대문구":["롯데시네마 청량리"],"동작구":["롯데시네마 신대방(구로디지털역)"],"마포구":["CGV 연남","CGV 홍대","롯데시네마 홍대입구","KT&G 상상마당 시네마"],"서대문구":["CGV 신촌아트레온","라이카시네마","아트하우스 모모","필름포럼"],"서초구":["메가박스 강남"],"성동구":["CGV 왕십리"],"성북구":["CGV 성신여대입구","아리랑시네센터"],"송파구":["롯데시네마 월드타워"],"영등포구":["CGV 여의도","CGV 영등포타임스퀘어","롯데시네마 영등포"],"용산구":["CGV 용산아이파크몰","씨네드쉐프 용산","롯데시네마 용산"],"은평구":["CGV 불광"],"종로구":["CGV 대학로","CGV 피카디리1958","씨네큐브 광화문"],"중구":["CGV 동대문","CGV 명동","서울영화센터"],"중랑구":["CGV 상봉"]};
+/* 자치구: 76곳 모두 확인. 54곳은 2026-12-28에 공식 사이트 등에서, 나머지 22곳은 같은 날 메가박스와 롯데시네마 공식 사이트의 극장 안내, 에무시네마 공식 사이트, 디트릭스의 아트나인 안내에서 주소를 확인했다 */
+const GU={"강남구":["CGV 강남","CGV 압구정","씨네드쉐프 압구정","CGV 청담씨네시티","롯데시네마 도곡","메가박스 코엑스"],"강동구":["CGV 고덕강일","CGV 천호","롯데시네마 강동","메가박스 강동"],"강북구":["CGV 미아","CGV 수유","롯데시네마 수유"],"강서구":["CGV 등촌","롯데시네마 김포공항","메가박스 마곡","메가박스 화곡","롯데시네마 가양"],"관악구":["롯데시네마 서울대입구","롯데시네마 신림"],"광진구":["CGV 강변","롯데시네마 건대입구","KU시네마테크","메가박스 군자","메가박스 구의이스트폴"],"구로구":["CGV 구로","롯데시네마 신도림"],"금천구":["롯데시네마 가산디지털","롯데시네마 독산"],"노원구":["CGV 중계","롯데시네마 노원","더숲 아트시네마","롯데시네마 수락산"],"도봉구":["CGV 방학"],"동대문구":["롯데시네마 청량리"],"동작구":["롯데시네마 신대방(구로디지털역)","메가박스 이수","아트나인"],"마포구":["CGV 연남","CGV 홍대","롯데시네마 홍대입구","KT&G 상상마당 시네마","메가박스 상암월드컵경기장","메가박스 홍대"],"서대문구":["CGV 신촌아트레온","라이카시네마","아트하우스 모모","필름포럼"],"서초구":["메가박스 강남","메가박스 센트럴"],"성동구":["CGV 왕십리"],"성북구":["CGV 성신여대입구","아리랑시네센터"],"송파구":["롯데시네마 월드타워","메가박스 송파파크하비오"],"양천구":["메가박스 목동","메가박스 더 부티크 목동현대백화점"],"영등포구":["CGV 여의도","CGV 영등포타임스퀘어","롯데시네마 영등포"],"용산구":["CGV 용산아이파크몰","씨네드쉐프 용산","롯데시네마 용산"],"은평구":["CGV 불광","롯데시네마 은평(롯데몰)"],"종로구":["CGV 대학로","CGV 피카디리1958","씨네큐브 광화문","에무시네마"],"중구":["CGV 동대문","CGV 명동","서울영화센터","롯데시네마 에비뉴엘(명동)"],"중랑구":["CGV 상봉","메가박스 상봉","롯데시네마 중랑"]};
 const guOf=n=>Object.keys(GU).find(g=>GU[g].includes(n))||'';
-/* 이름, 관 이름, 확인한 자치구로 찾는다. 첫 화면과 영화관 찾기가 같이 쓴다 */
+/* 이름, 관 이름, 확인한 자치구로 찾는다 */
 const look=(q,out)=>{const w=$(q).value.toLowerCase().split(/\s+/).filter(Boolean);
  const r=w.length?HOUSES.flatMap(h=>h.halls.map(x=>[h,x])).filter(([h,x])=>w.every(t=>(KEY[h.id]+' '+guOf(h.name)+' '+x.name.replace('DOLBY','DOLBY 돌비')).toLowerCase().includes(t))):[];
- $(out).innerHTML=r.slice(0,8).map(([h,x])=>`<button type="button" data-x="${x.id}" data-go="1">${h.name} ${x.name} · ${x.total}석</button>`).join('')+(r.length>8?`<p>${r.length-8}개 관이 더 있습니다. 지점이나 관 이름을 더 적어 주세요.</p>`:'')+(w.length?CATS.flatMap(c=>c.list.filter(n=>!READY[c.id+n]&&w.every(t=>((c.id==='indie'?'독립영화관 ':c.id+' '+c.name+' ')+n).toLowerCase().includes(t))).map(n=>`<p>${c.id==='indie'?'':c.name+' '}${n} · 좌석도 준비 중</p>`)).slice(0,6).join('')||(r.length?'':'<p>찾는 영화관이 없습니다.</p>'):'')};
-$('q').oninput=()=>look('q','hits');$('hq').oninput=()=>{look('hq','hhits');$('hhits').style.maxHeight=Math.max(200,Math.min(480,innerHeight-$('hf').getBoundingClientRect().bottom-16))+'px'};
-$('hf').onsubmit=e=>{e.preventDefault();$('q').value=$('hq').value.trim();$('hq').value='';$('hhits').innerHTML='';look('q','hits');findY=0;show('find')};
-$('hcats').innerHTML=CATS.map(c=>`<button data-k="${c.id}">${c.name}<span>${c.list.length}곳</span></button>`).join('');
+ $(out).innerHTML=r.map(([h,x])=>`<button type="button" data-x="${x.id}" data-go="1">${h.name} ${x.name} · ${x.total}석</button>`).join('')+(r.length>8?`<p class="cnt">상영관 ${r.length}개를 찾았습니다. 아래로 내리면 모두 볼 수 있습니다.</p>`:'')+(w.length?CATS.flatMap(c=>c.list.filter(n=>!READY[c.id+n]&&w.every(t=>((c.id==='indie'?'독립영화관 ':c.id+' '+c.name+' ')+n).toLowerCase().includes(t))).map(n=>`<p>${c.id==='indie'?'':c.name+' '}${n} · 좌석도 준비 중</p>`)).slice(0,6).join('')||(r.length?'':'<p>찾는 영화관이 없습니다.</p>'):'')};
+$('q').oninput=()=>look('q','hits');
 $('find').onsubmit=e=>{e.preventDefault();$('hits').querySelector('button')?.click()};
 $('zfit').onclick=center;$('scroller').onscroll=labels;
 addEventListener('resize',()=>{if(S.page==='seat'&&measure())setZ(Z.fit?Z.min:Z.s)});
@@ -464,59 +460,6 @@ async function saveLay(l){const m=$('lmsg'),h=S.hall;if(l&&(!okLay(l)||l.gap.som
  try{if(db)await(l?db.doc('layouts/'+h).set(l):db.doc('layouts/'+h).delete());if(l)lay[h]=l;else delete lay[h];if(S.hall===h){plan();layform();center()}m.textContent=db?(l?'배치를 저장했습니다.':'예시 배치로 되돌렸습니다.'):'이 화면에만 적용했습니다. 저장소에는 연결되지 않았습니다.'}catch{m.textContent=why}}
 const snap=()=>window.claude?.hot?.snapshot?.(()=>S);
 function start(d){if(d?.hall&&HOUSES.some(h=>h.halls.some(x=>x.id===d.hall)))S={...S,...d,crit:'all'};draw();form();layform();show(S.page,false)}
-/* 조건으로 찾기: HOUSES에 있는 이름과 좌석 종류, 확인한 자치구만 쓴다. 후기 점수는 쓰지 않는다.
-   같은 항목 안에서는 하나라도 맞으면 되고, 항목끼리는 모두 맞아야 한다 */
-{
-const N=(...r)=>x=>r.some(q=>q.test(x.n)),KS=(ks,re)=>x=>[...ks].some(k=>x.k.has(k))||!!re&&re.test(x.n);
-const FS=[
- {id:'area',name:'지역',o:[...Object.keys(GU).map(g=>[g,g,x=>x.gu===g]),['none','구 미확인',x=>!x.gu]]},
- {id:'brand',name:'브랜드',o:CATS.map(c=>[c.id,c.name,x=>x.cat===c.id])},
- {id:'hall',name:'특별관',o:[['imax','IMAX',N(/IMAX/)],['4dx','4DX',N(/4DX/)],['mx4d','MX4D',N(/MX4D/)],['screenx','SCREENX',N(/SCREENX/)],['dolby','돌비',N(/DOLBY/)],['led','LED',N(/LED/)],['sound','광음시네마·광음LED',N(/광음/)],['plex','수퍼플렉스',N(/수퍼플렉스/)],['char','샤롯데',N(/샤롯데/)],['bout','부티크',N(/부티크/)],['chef','씨네드쉐프',x=>/씨네드쉐프/.test(x.house.name)],['art','CGV아트하우스·ART관',N(/CGV아트하우스/,/ART\d/)]]},
- {id:'seat',name:'좌석 종류',o:[['recl','리클라이너',KS('R',/리클라이너/)],['comf','컴포트석',KS('F',/컴포트/)],['two','커플석·2인석',KS('CKIN')],['sweet','SWEETBOX',KS('X')],['fam','4인석·6인석',KS('JZQ')],['bed','침대형 (모션베드)',KS('M')],['relax','릴렉스시트',KS('L')],['prem','스위트·프리미엄·골드석',KS('SUO')],['bean','빈백·매트·카바나석',KS('HTA')]]}];
-const catOf=h=>/^cgv/.test(h.id)?'cgv':/^mega/.test(h.id)?'mega':/^lotte/.test(h.id)?'lotte':'indie';
-const ALL=HOUSES.flatMap(h=>h.halls.map(x=>({house:h,gu:guOf(h.name),cat:catOf(h),id:x.id,n:x.name,total:x.total,k:new Set(Object.values(x.kind||{}))})));
-ALL.forEach(x=>x.tags=FS.filter(g=>g.id==='hall'||g.id==='seat').flatMap(g=>g.o.filter(o=>o[2](x)).map(o=>o[1])));
-const on=Object.fromEntries(FS.map(g=>[g.id,new Set()]));let lim=20;
-const find=(skip=[])=>ALL.filter(x=>FS.every(g=>skip.includes(g.id)||!on[g.id].size||g.o.some(o=>on[g.id].has(o[0])&&o[2](x))));
-const DD=[{id:'area',name:'지역',all:'서울 전체',g:['area']},{id:'brand',name:'브랜드',all:'전체 브랜드',g:['brand']},{id:'spec',name:'특별관 조건',all:'특별관·좌석 선택',g:['hall','seat']}];let dd='';
-const grp=i=>FS.find(g=>g.id===i);
-$('cset').innerHTML='<div class="dds">'+DD.map(d=>`<div class="ddw"><p id="dl-${d.id}">${d.name}</p><button type="button" class="dd" id="db-${d.id}" data-dd="${d.id}" aria-expanded="false" aria-controls="dp-${d.id}" aria-labelledby="dl-${d.id} db-${d.id}"></button><div class="ddp" id="dp-${d.id}" role="group" aria-label="${d.name}, 여러 개 선택 가능" hidden><button type="button" class="opt" data-all="${d.id}" aria-pressed="true">${d.all.replace('특별관·좌석 선택','전체')}</button>${d.g.map(i=>(d.g.length>1?`<p class="opth">${grp(i).name}</p>`:'')+grp(i).o.map(o=>`<button type="button" class="opt" data-f="${i}" data-v="${o[0]}" aria-pressed="false">${esc(o[1])}<small></small></button>`).join('')).join('')}</div></div>`).join('')+'</div><p class="small">같은 항목에서 여러 개를 고르면 하나라도 맞는 관을, 다른 항목끼리는 모두 맞는 관을 찾습니다. 특별관과 좌석은 상영관 이름과 좌석 자료 기준이며, 일부 좌석에만 해당할 수 있습니다.</p>';
-function openDD(i){dd=dd===i?'':i;for(const d of DD){$('db-'+d.id).setAttribute('aria-expanded',d.id===dd);$('dp-'+d.id).hidden=d.id!==dd}}
-document.addEventListener('click',e=>{if(dd&&!e.target.closest('.ddw'))openDD('')});
-$('cset').addEventListener('keydown',e=>{if(!dd)return;
- if(e.key==='Escape'){const i=dd;openDD('');$('db-'+i).focus()}
- else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const l=[...$('dp-'+dd).querySelectorAll('.opt')],n=l.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);l[Math.max(0,Math.min(l.length-1,n))].focus()}});
-function cond(){
- const used=FS.filter(g=>on[g.id].size),r=find();
- $('cnum').textContent=used.length?`조건에 맞는 상영관 ${r.length}개`:`조건을 골라 주세요 (전체 ${ALL.length}개 관)`;
- $('creset').hidden=$('csee').hidden=!used.length;
- $('con').innerHTML=used.flatMap(g=>g.o.filter(o=>on[g.id].has(o[0])).map(o=>`<button type="button" class="chip" aria-pressed="true" data-f="${g.id}" data-v="${o[0]}" data-rm="1" aria-label="${esc(o[1])} 조건 빼기">${esc(o[1])} ×</button>`)).join('');
- for(const g of FS){const pool=find([g.id]);for(const o of g.o){const b=$('cset').querySelector(`[data-f="${g.id}"][data-v="${o[0]}"]`);b.setAttribute('aria-pressed',on[g.id].has(o[0]));b.lastChild.textContent=pool.filter(o[2]).length}}
- for(const d of DD){const p=d.g.flatMap(i=>grp(i).o.filter(o=>on[i].has(o[0])).map(o=>o[1]));$('db-'+d.id).textContent=p.length?p[0]+(p.length>1?` 외 ${p.length-1}개`:''):d.all;$('db-'+d.id).classList.toggle('picked',!!p.length);$('dp-'+d.id).firstChild.setAttribute('aria-pressed',!p.length)}
- let t='';
- if(!used.length)t='<p class="small">조건을 누르면 맞는 상영관이 여기에 바로 나옵니다. 여러 개를 함께 고를 수 있습니다.</p>';
- else if(!r.length){
-  const sets=used.map((g,i)=>[g]).concat(used.flatMap((a,i)=>used.slice(i+1).map(b=>[a,b]))).map(s=>[s,find(s.map(g=>g.id)).length]).filter(s=>s[1]),m=Math.min(...sets.map(s=>s[0].length));
-  t='<div><h3>조건에 모두 맞는 상영관이 없습니다</h3><p>'+(sets.length?'아래 조건을 빼면 찾을 수 있습니다.':'조건을 처음부터 다시 골라 주세요.')+'</p></div>'+sets.filter(s=>s[0].length===m).map(([s,n])=>`<button type="button" class="btn" data-clear="${s.map(g=>g.id)}">${s.map(g=>`'${g.name}'`).join(', ')} 빼기 · ${n}개 관</button>`).join('');
- }else{
-  let last;for(const x of r.slice(0,lim)){if(x.house!==last){t+=(last?'</div>':'')+`<div><h3>${esc(x.house.name)} · ${x.gu||'구 미확인'} · ${r.filter(y=>y.house===x.house).length}개 관</h3>`;last=x.house}
-   t+=`<button type="button" class="hitx" data-x="${x.id}" data-go="1"><b>${esc(x.n)}</b><b>${x.total}석</b>${x.tags.length?`<span>${esc(x.tags.join(', '))}</span>`:''}</button>`}
-  t+='</div>'+(r.length>lim?`<button type="button" class="btn" id="cmore">더 보기 (${r.length-lim}개 남음)</button>`:'');
- }
- if(on.area.size&&!on.area.has('none')){const no=new Set(find(['area']).filter(x=>!x.gu).map(x=>x.house.id)).size;if(no)t+=`<p class="small wide">다른 조건에 맞는 극장 가운데 ${no}곳은 자치구를 아직 확인하지 못해 뺐습니다. 지역에서 '구 미확인'을 고르면 볼 수 있습니다.</p>`}
- $('cres').innerHTML=t;
-}
-$('copen').onclick=()=>{const o=$('cond').hidden;$('cond').hidden=!o;$('copen').setAttribute('aria-expanded',o)};
-$('cond').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.dd)openDD(d.dd);
- else if(d.all){DD.find(x=>x.id===d.all).g.forEach(i=>on[i].clear());lim=20;cond()}
- else if(d.f){const s=on[d.f];s.has(d.v)?s.delete(d.v):s.add(d.v);lim=20;cond();if(d.rm)$('cnum').focus({preventScroll:true})}
- else if(d.clear){d.clear.split(',').forEach(i=>on[i].clear());lim=20;cond();$('cnum').focus({preventScroll:true})}
- else if(b.id==='creset'){FS.forEach(g=>on[g.id].clear());lim=20;cond();$('cnum').focus({preventScroll:true})}
- else if(b.id==='cmore'){const n=lim;lim+=20;cond();$('cres').querySelectorAll('.hitx')[n]?.focus({preventScroll:true})}
- else if(b.id==='csee')$('cres').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-cond();
-}
 start();window.claude?.hot?.ready?.(d=>{if(d?.hall)start(d)});
 document.fonts?.ready.then(center);
 (async()=>{try{db=await window.claude?.use?.('db')||null}catch{}window.claude?.use?.('assets').then(a=>a||null,()=>null).then(a=>{up=a;if(!a&&db){pics=[];picbox()}});if(!db)return;
