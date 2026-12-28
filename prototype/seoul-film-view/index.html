@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .lead{margin:4px 0 16px}.sec{margin:32px 0 16px;font-size:16px;line-height:24px}#p-area h2:focus,#p-brand h2:focus,#p-seat h2:focus{outline:none}
 
 .find{position:relative}.find .field{background:var(--card);padding-inline:24px}.find .field::placeholder{color:var(--gray);opacity:1}
-.hits{display:grid;gap:4px;margin-top:8px}.hits:empty{display:none}
+.hits{display:grid;gap:4px;margin-top:8px;max-height:min(60svh,480px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:4px}.hits:empty{display:none}.hits .cnt{order:-1;position:sticky;top:0;z-index:1}
 .hits button,.hits p{min-height:48px;padding:12px 24px;margin:0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .cats svg{width:32px;height:32px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 
@@ -418,7 +418,7 @@ const guOf=n=>Object.keys(GU).find(g=>GU[g].includes(n))||'';
 /* 이름, 관 이름, 확인한 자치구로 찾는다 */
 const look=(q,out)=>{const w=$(q).value.toLowerCase().split(/\s+/).filter(Boolean);
  const r=w.length?HOUSES.flatMap(h=>h.halls.map(x=>[h,x])).filter(([h,x])=>w.every(t=>(KEY[h.id]+' '+guOf(h.name)+' '+x.name.replace('DOLBY','DOLBY 돌비')).toLowerCase().includes(t))):[];
- $(out).innerHTML=r.slice(0,8).map(([h,x])=>`<button type="button" data-x="${x.id}" data-go="1">${h.name} ${x.name} · ${x.total}석</button>`).join('')+(r.length>8?`<p>${r.length-8}개 관이 더 있습니다. 지점이나 관 이름을 더 적어 주세요.</p>`:'')+(w.length?CATS.flatMap(c=>c.list.filter(n=>!READY[c.id+n]&&w.every(t=>((c.id==='indie'?'독립영화관 ':c.id+' '+c.name+' ')+n).toLowerCase().includes(t))).map(n=>`<p>${c.id==='indie'?'':c.name+' '}${n} · 좌석도 준비 중</p>`)).slice(0,6).join('')||(r.length?'':'<p>찾는 영화관이 없습니다.</p>'):'')};
+ $(out).innerHTML=r.map(([h,x])=>`<button type="button" data-x="${x.id}" data-go="1">${h.name} ${x.name} · ${x.total}석</button>`).join('')+(r.length>8?`<p class="cnt">상영관 ${r.length}개를 찾았습니다. 아래로 내리면 모두 볼 수 있습니다.</p>`:'')+(w.length?CATS.flatMap(c=>c.list.filter(n=>!READY[c.id+n]&&w.every(t=>((c.id==='indie'?'독립영화관 ':c.id+' '+c.name+' ')+n).toLowerCase().includes(t))).map(n=>`<p>${c.id==='indie'?'':c.name+' '}${n} · 좌석도 준비 중</p>`)).slice(0,6).join('')||(r.length?'':'<p>찾는 영화관이 없습니다.</p>'):'')};
 $('q').oninput=()=>look('q','hits');
 $('find').onsubmit=e=>{e.preventDefault();$('hits').querySelector('button')?.click()};
 $('zfit').onclick=center;$('scroller').onscroll=labels;
