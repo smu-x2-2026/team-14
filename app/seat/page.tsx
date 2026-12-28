@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import SeatScreen from "@/components/SeatScreen";
+import TopNav from "@/components/TopNav";
+import { KINDS, exampleReviews, findHall } from "@/lib/layouts";
+import { THEATERS, knownZone } from "@/lib/theaters";
+
+type Params = Pick<PageProps<"/seat">, "searchParams">;
+
+const url = (path: string, q: Record<string, string>) => {
+  const s = new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString();
+  return s ? `${path}?${s}` : path;
+};
+
+// 상영관·좌석 화면: 상영관을 고르면 바로 아래에 좌석이 나온다. 시안의 화면을 옮겼다.
+export default function Seat({ searchParams }: Params) {
+  return (
+    <Suspense fallback={<Message title="불러오는 중입니다" />}>
+      <Screen searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+function Message({ title, lost }: { title: string; lost?: boolean }) {
+  return (
+    <>
+      <TopNav step="seat" back="/brand" />
+      <main className="band">
+        <div className="in todo">
+          <h2>{title}</h2>
+          {lost && (
+            <>
+              <p className="small">주소가 바뀌었거나 없는 상영관입니다. 지역부터 다시 골라 주세요.</p>
+              <Link className="btn main" href="/area">
+                지역 고르기
+              </Link>
+            </>
+          )}
+        </div>
+      </main>
+    </>
+  );
+}
+
+async function Screen({ searchParams }: Params) {
+  const q = await searchParams;
+  const found = findHall(q.hall);
+  if (!found) return <Message title="상영관을 찾지 못했습니다" lost />;
+  const { theater, hall } = found;
+  const brand = THEATERS.find((t) => t.id === theater.id)?.brand || "";
+  const zone = knownZone(q.area);
+  const areaHref = url("/area", { area: zone });
+  const brandHref = url("/brand", { area: zone, brand });
+  return (
+    <>
+      <TopNav step="seat" back={brandHref} areaHref={areaHref} brandHref={brandHref} />
+      <main className="band">
+        <div className="in">
+          <h2>{theater.name}</h2>
+          <p className="small" style={{ marginBottom: 16 }}>
+            {theater.addr}
+          </p>
+        </div>
+        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS}>
+          <div className="bar" role="group" aria-label="상영관">
+            {theater.halls.map((h) => (
+              <Link
+                className="chip"
+                key={h.id}
+                href={url("/seat", { hall: h.id, area: zone })}
+                aria-current={h.id === hall.id ? "true" : undefined}
+                scroll={false}
+                replace
+              >
+                {h.name} · {h.total}석
+              </Link>
+            ))}
+          </div>
+        </SeatScreen>
+      </main>
+    </>
+  );
+}

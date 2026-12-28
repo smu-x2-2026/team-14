@@ -1,0 +1,12 @@
+{
+  "max": 3,
+  "maxBytes": 5242880,
+  "types": {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  },
+  "bucket": "seat-photos",
+  "longSide": 1600,
+  "quality": 0.85
+}
