@@ -1,6 +1,7 @@
 // 관람가격을 상영관에 맞춘다. 화면과 나눠 둔 계산 로직이다. 값은 data/cgv-prices.json에 있다.
 export type Price = { adult: number; teen: number };
-export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price>; weekend: Record<string, Price> };
+// 시간대 중에는 평일에만 있는 것도 있어서(예: 심야) 값이 없을 수 있다.
+export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price | undefined>; weekend: Record<string, Price | undefined> };
 export type PriceBand = { name: string; time: string };
 export type PriceTheater = { id: string; bands: PriceBand[]; kinds: PriceKind[] };
 export type HallPrice = { bands: PriceBand[]; kinds: PriceKind[] };
@@ -60,7 +61,7 @@ export function hallPrices(theater: PriceTheater | undefined, hall: PriceHall): 
 export function mainPrice(p: HallPrice) {
   const k = p.kinds[0];
   const band = "일반" in k.weekday ? "일반" : Object.keys(k.weekday).pop()!;
-  return { kind: k.name, band, weekday: k.weekday[band].adult, weekend: k.weekend[band].adult, more: p.kinds.length - 1 };
+  return { kind: k.name, band, weekday: k.weekday[band]?.adult ?? 0, weekend: k.weekend[band]?.adult ?? 0, more: p.kinds.length - 1 };
 }
 
 export const won = (n: number) => n.toLocaleString("ko-KR") + "원";
@@ -78,3 +79,39 @@ export function clock(time: string) {
 
 // 화면에 보여 줄 시간대 이름. CGV의 "모닝"은 흔히 조조라고 불러서 함께 적는다.
 export const bandLabel = (name: string) => (name === "모닝" ? "모닝(조조)" : name);
+
+// ── 메가박스 ──
+// 상영관 이름에 이 낱말이 있으면 그 이름으로 시작하는 가격 종류를 고른다. 위에서부터 처음 맞는 것만 쓴다.
+const MEGA_BY_NAME: { hall: RegExp; kind: string }[] = [
+  { hall: /DOLBY/, kind: "DOLBY" },
+  { hall: /LED/, kind: "MEGA | LED" },
+  { hall: /MX4D/, kind: "MEGA | MX4D" },
+  { hall: /부티크 스위트/, kind: "BOUTIQUE SUITE" },
+  { hall: /르 리클라이너/, kind: "LE RECLINER" },
+  { hall: /컴포트/, kind: "COMFORT" },
+  { hall: /부티크/, kind: "BOUTIQUE by MEGA" },
+];
+// 이름에 이 좌석이 적힌 가격 종류는 그 좌석(data/seat-kinds.json의 글자)이 있는 상영관에서만 보여 준다.
+const MEGA_SEAT_WORDS: Record<string, string> = { 커플석: "C", 스위트석: "S", 스페셜석: "P", 리클라이너석: "R" };
+
+// 메가박스 상영관의 2D 가격 종류. 맞는 것을 찾지 못하면 null(화면에는 미확인).
+export function megaHallPrices(theater: PriceTheater | undefined, hall: PriceHall): HallPrice | null {
+  if (!theater) return null;
+  const letters = new Set(Object.values(hall.kind || {}));
+  const all = theater.kinds.filter(
+    (k) => !k.name.includes("3D") && Object.entries(MEGA_SEAT_WORDS).every(([word, l]) => !k.name.includes(word) || letters.has(l)),
+  );
+  const rule = MEGA_BY_NAME.find((x) => x.hall.test(hall.name));
+  let kinds: PriceKind[];
+  if (rule) kinds = all.filter((k) => k.name.startsWith(rule.kind));
+  // 이수의 스페셜석 상영관은 가격표에 COMFORT로 적혀 있다.
+  else if (letters.has("P")) kinds = all.filter((k) => k.name.startsWith("COMFORT"));
+  // 이름에 특별한 낱말이 없는 상영관: 일반석과 커플석 가격
+  else kinds = all.filter((k) => (letters.has("G") && k.name === "2D") || (letters.has("C") && k.name === "커플석 2D"));
+  // 일반석이 없는 상영관은 그 좌석의 가격을 먼저 보여 준다(예: 스위트석만 있는 부티크 스위트).
+  if (!letters.has("G")) {
+    const seat = (k: PriceKind) => Object.keys(MEGA_SEAT_WORDS).some((word) => k.name.includes(word));
+    kinds = [...kinds.filter(seat), ...kinds.filter((k) => !seat(k))];
+  }
+  return kinds.length ? { bands: theater.bands, kinds } : null;
+}

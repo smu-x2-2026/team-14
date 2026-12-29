@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { bandLabel, clock, hallPrices, mainPrice, won } from "./prices.ts";
+import { bandLabel, clock, hallPrices, megaHallPrices, mainPrice, won } from "./prices.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 const prices = read("cgv-prices.json").theaters;
@@ -67,4 +67,96 @@ test("24시를 넘는 시간은 다음 날로 적는다", () => {
 test("모닝은 모닝(조조)로 보여 준다", () => {
   assert.equal(bandLabel("모닝"), "모닝(조조)");
   assert.equal(bandLabel("브런치"), "브런치");
+});
+
+// ── 메가박스 ──
+const mega = read("megabox-prices.json").theaters;
+const mAt = (theaterId: string, hallName: string) => {
+  const hall = layouts.find((t: { id: string }) => t.id === theaterId).halls.find((h: { name: string }) => h.name === hallName);
+  assert.ok(hall, hallName);
+  return megaHallPrices(mega.find((t: { id: string }) => t.id === theaterId), hall);
+};
+
+test("메가박스 일반 상영관은 2D 가격만 나온다", () => {
+  const p = mAt("mega-1341", "1관");
+  assert.deepEqual(names(p), ["2D"]);
+  assert.deepEqual(mainPrice(p!), { kind: "2D", band: "일반", weekday: 13000, weekend: 14000, more: 0 });
+});
+
+test("메가박스 리클라이너관은 예매 화면에서 확인한 17,000원이 나온다", () => {
+  const p = mAt("mega-1372", "9층 르 리클라이너 1관[Laser]");
+  assert.deepEqual(names(p), ["LE RECLINER by MEGA 리클라이너석 2D", "LE RECLINER by MEGA 2D"]);
+  assert.equal(mainPrice(p!).weekday, 17000);
+});
+
+test("메가박스 특별관은 일반 가격을 섞지 않는다", () => {
+  assert.deepEqual(names(mAt("mega-1351", "DOLBY CINEMA [Laser]")), ["DOLBY CINEMA 2D", "DOLBY CINEMA 2D Dolby"]);
+  assert.deepEqual(names(mAt("mega-1351", "MEGA | LED 2관")), ["MEGA | LED 2D"]);
+  assert.deepEqual(names(mAt("mega-1351", "MEGA | MX4D관")), ["MEGA | MX4D 2D", "MEGA | MX4D 2D MX4D"]);
+  assert.deepEqual(names(mAt("mega-1351", "부티크 스위트 102호 [Laser]")), ["BOUTIQUE SUITE by MEGA 스위트석 2D"]);
+  assert.deepEqual(names(mAt("mega-1351", "스크린A")), ["2D"]);
+  assert.deepEqual(names(mAt("mega-1371", "부티크 101호 [Laser]")), ["BOUTIQUE by MEGA 2D"]);
+});
+
+test("메가박스 좌석 이름이 붙은 가격은 그 좌석이 있는 상영관에만 나온다", () => {
+  assert.deepEqual(names(mAt("mega-1581", "컴포트2관(소파석) [Laser]")), ["COMFORT by MEGA 2D"]);
+  assert.deepEqual(names(mAt("mega-1581", "컴포트5관(SideWall) [Laser]")), ["COMFORT by MEGA 2D", "COMFORT by MEGA 커플석 2D"]);
+  assert.deepEqual(names(mAt("mega-0102", "1관(4층)")), ["2D"]);
+  assert.deepEqual(names(mAt("mega-0102", "2관(6층)")), ["2D", "커플석 2D"]);
+  assert.deepEqual(names(mAt("mega-0099", "리클라이너 3관 (8층)")), ["COMFORT by MEGA 스페셜석 2D", "COMFORT by MEGA 2D"]);
+});
+
+test("메가박스에서 맞는 가격을 찾지 못하면 null이다", () => {
+  assert.equal(megaHallPrices(undefined, { name: "1관", kind: { A1: "G" } }), null);
+});
+
+test("모든 메가박스 상영관: 가격이 있으면 3D가 없고 값이 0보다 크다", () => {
+  const none: string[] = [];
+  for (const t of mega) {
+    for (const hall of layouts.find((x: { id: string }) => x.id === t.id).halls) {
+      const p = megaHallPrices(t, hall);
+      if (!p) { none.push(t.name + " " + hall.name); continue; }
+      assert.ok(p.kinds.every((k) => !k.name.includes("3D")));
+      const m = mainPrice(p);
+      assert.ok(m.weekday > 0 && m.weekend > 0, `${t.id} ${hall.name}`);
+    }
+  }
+  assert.deepEqual(none, []);
+});
+
+test("평일에만 심야 가격이 있는 지점도 대표 가격은 일반 시간대다", () => {
+  const p = mAt("mega-1381", "1관");
+  assert.equal(p!.kinds[0].weekend["심야"], undefined);
+  assert.deepEqual(mainPrice(p!), { kind: "2D", band: "일반", weekday: 14000, weekend: 15000, more: 0 });
+});
+
+// 예매 화면(결제 전 단계)에서 2026-12-29에 본 평일 일반 시간대 성인 금액과 같아야 한다.
+test("메가박스 대표 가격이 예매 화면에서 본 금액과 같다", () => {
+  const seen: [string, string, number][] = [
+    ["mega-1372", "9층 르 리클라이너 2관[Laser]", 17000],
+    ["mega-1341", "1관", 13000],
+    ["mega-1431", "6관", 13000],
+    ["mega-1572", "4관 [Laser]", 14000],
+    ["mega-0102", "4관(6층)", 14000],
+    ["mega-1381", "5관", 14000],
+    ["mega-0090", "르 리클라이너 2관[Laser]", 16000],
+    ["mega-0090", "MEGA | LED 3관", 15000],
+    ["mega-0041", "컴포트 101호 [Laser]", 15000],
+    ["mega-0041", "부티크 스위트 108호 [Laser]", 30000],
+    ["mega-1581", "4관 [Laser]", 14000],
+    ["mega-1581", "컴포트2관(소파석) [Laser]", 15000],
+    ["mega-1581", "컴포트5관(SideWall) [Laser]", 15000],
+    ["mega-1211", "컴포트 1관 [Laser]", 16000],
+    ["mega-1211", "르 리클라이너 4관 [Laser]", 16000],
+    ["mega-1371", "부티크 104호 [Laser]", 15000],
+    ["mega-0099", "1관 (8층)", 14000],
+    ["mega-0099", "리클라이너 6관 (10층)", 16000],
+    ["mega-1212", "7층 1관 [Laser]", 14000],
+    ["mega-0083", "컴포트4관(리클라이너)", 14000],
+    ["mega-1351", "MEGA | LED 4관", 15000],
+    ["mega-1351", "르 리클라이너 5관(마이어사운드)", 16000],
+    ["mega-1351", "부티크 스위트 103호 [Laser]", 40000],
+    ["mega-1351", "스크린B", 14000],
+  ];
+  for (const [id, hall, price] of seen) assert.equal(mainPrice(mAt(id, hall)!).weekday, price, `${id} ${hall}`);
 });
