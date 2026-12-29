@@ -10,7 +10,7 @@ import type { ReviewInput } from "@/lib/reviewForm";
 import { configured, supabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
 import ReviewForm from "./ReviewForm";
-import { CRITERIA, UNIT, avg, bestSeats, bySeat, dateLabel, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
+import { CRITERIA, UNIT, avg, bestSeats, bySeat, dateLabel, overall, planBox, seatKind, tone } from "@/lib/seatmap";
 import { RECENT_KEY, addRecent, parseRecent } from "@/lib/recent";
 import type { HallLayout, Review } from "@/lib/seatmap";
 import { bySeatOrder } from "@/lib/saved";
@@ -101,7 +101,6 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
 
   const groups = bySeat(reviews);
   const box = planBox(hall);
-  const names = kindNames(hall, kinds);
   const price = priceInfo?.price;
 
   // 좌석도 크기: 처음에는 전체가 보이게 맞추고, 그 뒤로 확대, 축소한다. 시안의 동작을 그대로 옮겼다.
@@ -307,23 +306,17 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       <div>
         {children}
         <div className="roombox">
-          <dl className="facts">
-            <div>
-              <dt>좌석</dt>
-              <dd>
-                {hall.total}석{names.length > 0 && <span> · {names.join(", ")}</span>}
-              </dd>
-            </div>
-            {/* 가격은 아래 "가격 보기"에서만 보여 준다. 자료가 없을 때만 여기에 적는다 */}
-            {!price && (
+          {/* 가격은 "가격 보기"에서 보여 준다. 자료가 없을 때만 미확인이라고 적는다 */}
+          {!price && (
+            <dl className="facts">
               <div>
                 <dt>가격</dt>
                 <dd>
                   미확인 <span>· 가격 자료를 아직 넣지 않았어요</span>
                 </dd>
               </div>
-            )}
-          </dl>
+            </dl>
+          )}
           {price && (
             <details className="prices">
               <summary>가격 보기</summary>
