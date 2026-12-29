@@ -55,7 +55,12 @@ export default function MyReviews({ userId, halls, onCount }: { userId: string; 
                 <span className="small date">{dateLabel(r.date)}</span>
               </span>
               <span className="small">{h ? `${h.theater} ${h.name}` : "지금은 목록에 없는 상영관"}</span>
-              <span className="one">{r.text}</span>
+              {/* 올린 사진이 있으면 첫 장을 오른쪽에 작게 보여 준다. 좌석 화면의 후기 목록과 같은 모양이다. */}
+              <span className="myrevline">
+                <span className="one">{r.text}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
+                {r.photos?.[0] ? <img className="mini" src={r.photos[0].url} alt={`${r.seat} 자리에서 찍은 사진`} loading="lazy" /> : null}
+              </span>
             </Link>
           </li>
         );

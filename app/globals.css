@@ -270,6 +270,8 @@ legend{padding:0;margin-bottom:8px}
 .myrevs a{display:grid;gap:4px;padding:12px 0}
 .myrevs a:hover .one{text-decoration:underline}
 .myrevs .one{display:block}
+.myrevline{display:flex;align-items:center;gap:12px;min-width:0}
+.myrevline .one{flex:1;min-width:0}
 /* 마이페이지의 찜한 자리: 고르는 버튼, 정렬 표시, 세 칸 카드 격자 (쇼핑 앱의 찜 화면 짜임을 참고했다) */
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(max(4vw,16px)*-1);padding:0 max(4vw,16px) 4px}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:var(--card);color:var(--gray);font-size:14px;white-space:nowrap;cursor:pointer}
