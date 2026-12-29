@@ -352,7 +352,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                   </thead>
                   <tbody>
                     {price.bands
-                      .filter((b) => b.name in k.weekday || b.name in k.weekend)
+                      .filter((b) => k.seen || b.name in k.weekday || b.name in k.weekend)
                       .map((b) => (
                         <tr key={b.name}>
                           <th scope="row">
@@ -368,7 +368,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                                   {v.teen !== undefined && <span>{v.teen.toLocaleString("ko-KR")}</span>}
                                 </>
                               ) : (
-                                priceInfo?.indie ? "미확인" : "없음"
+                                priceInfo?.indie || k.seen ? "미확인" : "없음"
                               )}
                             </td>
                           ))}
@@ -392,6 +392,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                         ? "맨 앞줄은 1,000원 낮을 수 있어요. 광음 상영, ATMOS 상영이라고 적힌 가격은 예매 화면에서 본 추가요금을 더한 금액이고, 같은 상영관에서도 광음·ATMOS가 아닌 영화는 그만큼 낮아요. 할인과 3D는"
                         : "일부 좌석과 할인, 3D는"}{" "}
                     다를 수 있으니 예매할 때 꼭 확인해 주세요.
+                    {price.kinds.some((k) => k.seen) && " 프리미엄석과 PRIVATE BOX는 가격표에 없어 예매 화면에서 본 가격만 적었어요."}
                   </>
                 )}
               </p>
