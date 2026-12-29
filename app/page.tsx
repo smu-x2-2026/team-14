@@ -29,9 +29,9 @@ export default function Home() {
           </h1>
         </div>
         <p className="say">
-          예매하기 전에,
+          예매하기 전에
           <br />
-          그 자리에서 어떻게 보이는지 확인하세요.
+          내 자리 시야를 확인해 보세요
         </p>
         <Link className="btn main begin" href="/area">
           시작하기
