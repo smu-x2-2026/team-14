@@ -3,6 +3,7 @@ import ReviewCount from "@/components/ReviewCount";
 import { Suspense } from "react";
 import SeatScreen from "@/components/SeatScreen";
 import TopNav from "@/components/TopNav";
+import { spotsFor } from "@/lib/bestSpotData";
 import { KINDS, exampleReviews, findHall } from "@/lib/layouts";
 import { priceFor } from "@/lib/priceData";
 import { THEATERS, knownZone } from "@/lib/theaters";
@@ -63,7 +64,7 @@ async function Screen({ searchParams }: Params) {
             {theater.addr}
           </p>
         </div>
-        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS} priceInfo={priceFor(theater.id, hall)}>
+        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS} priceInfo={priceFor(theater.id, hall)} spots={spotsFor(hall.id)} spotsOn={q.spots === "1"}>
           <div className="bar" role="group" aria-label="상영관">
             {theater.halls.map((h) => (
               <Link

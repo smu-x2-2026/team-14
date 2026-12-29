@@ -4,7 +4,7 @@
    색: 주색 --bg, 보조 --card / --gray, 강조 --point(누르는 것에만). 글자 대비 4.5:1 이상
    글꼴: 큰 제목은 직접 그린 글자, 나머지 Noto Sans KR 1종
    간격: 4 또는 8의 배수 */
-:root{color-scheme:dark;--bg:#050303;--card:#1c0d0a;--gray:#c9b0a8;--line:#8a5648;--ink:#fff6f1;--point:#ea552b}
+:root{color-scheme:dark;--bg:#050303;--card:#1c0d0a;--gray:#c9b0a8;--line:#8a5648;--ink:#fff6f1;--point:#ea552b;--seat:#5b4640}
 *{min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/24px var(--font-kr),system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 h1{font-size:24px;margin:0}
@@ -120,7 +120,6 @@ p{margin:0}
 .bar .chip[aria-current]{border-color:var(--point);background:var(--point);color:var(--bg);font-weight:700}
 .room{background:var(--card);border-radius:8px;padding:16px 0}
 .roombox{margin:0 0 16px}
-.where{margin:0 0 8px;color:var(--gray)}
 .facts{display:grid;gap:4px;margin:0 0 8px;padding:12px 16px;border:1px solid var(--line);border-radius:8px}
 .facts div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
 .facts dt{color:var(--gray)}
@@ -139,7 +138,9 @@ p{margin:0}
 .sizer{margin:auto;overflow:hidden}
 .plan{width:max-content;padding:0 16px 8px;transform-origin:0 0}
 .zoom{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:0 16px;margin-bottom:16px}
-.zoom .btn{flex:none;padding:8px 16px;background:none;cursor:pointer}
+.zoom .btn{flex:none;padding:8px 16px;cursor:pointer}
+.zoom .btn:not(.main){background:none}
+.zoombtns{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .scroll.zin{cursor:grab}
 .scroll.drag{cursor:grabbing;user-select:none}
 .scroll.drag .seat{pointer-events:none}
@@ -147,7 +148,7 @@ p{margin:0}
 .row{display:flex;justify-content:center;gap:4px;margin-bottom:4px;align-items:center}
 .row i{font-style:normal;width:24px;line-height:28px;font-weight:700;text-align:center;flex:none}
 .row i:first-child{position:relative;left:var(--sx,0px);z-index:1;background:var(--card)}
-.seat{letter-spacing:0;width:28px;height:28px;flex:none;padding:0;border-radius:8px 8px 4px 4px;border:1px solid var(--line);background:var(--bg);font-size:11px;line-height:1;color:var(--gray);cursor:pointer}
+.seat{letter-spacing:0;width:28px;height:28px;flex:none;padding:0;border-radius:8px 8px 4px 4px;border:1px solid var(--seat);background:var(--seat);font-size:11px;line-height:1;color:var(--ink);cursor:pointer}
 .fix{position:relative}
 .fix .row{position:absolute;left:0;right:0;justify-content:space-between;margin:0}
 .fix .seat{position:absolute}
@@ -162,7 +163,20 @@ p{margin:0}
 .key{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 16px 0;font-size:12px;line-height:16px;color:var(--gray)}
 .key span{display:flex;align-items:center;gap:8px}
 .key b{width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
+.key .none{background:var(--seat);border-color:var(--seat)}
 .key .wc{border:2px dashed var(--ink)}
+/* 명당자리: 좌석 뒤의 색 띠와 아래 목록. 산호색 계열이고, 앞줄(t1)이 진하고 뒷줄(t2)이 연하다.
+   가장 진한 붉은색 #dc4c36은 3점 미만의 색과 비슷해서 쓰지 않는다 */
+.t1{--c:#eb7865}.t0{--c:#eead9f}.t2{--c:#efd9c6}
+.band-spot{position:absolute;background:var(--c);pointer-events:none}
+.seat.spot:not(.rated){background:#05030317;border-color:transparent;color:var(--bg);font-weight:700}
+.seat.spot.rated{border-color:var(--bg)}
+.spots{list-style:none;width:fit-content;max-width:100%;margin:8px auto;padding:0 16px}
+.spots button{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:4px 0;color:var(--c);font-size:16px;text-align:left;cursor:pointer}
+.spots svg{flex:none;width:24px;height:24px}
+.spots b{font-weight:900;white-space:nowrap}
+.spots p{margin:0;padding:0 0 12px 32px;color:var(--gray)}
+@media(max-width:700px){.spots button{font-size:15px}}
 .warn{margin-top:16px}
 .info{margin-top:16px}
 .info a{color:var(--point);text-decoration:underline}
@@ -239,6 +253,12 @@ legend{padding:0;margin-bottom:8px}
 .feats li{display:grid;gap:8px;align-content:start;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .feats b{font-size:16px;line-height:24px}
 .feats span{color:var(--gray)}
+.best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 0;padding:0;list-style:none}
+@media(min-width:720px){.best{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.best a{display:grid;align-content:start;height:100%;min-height:48px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.best a:hover{border-color:var(--ink)}
+.best b{font-size:16px;line-height:24px}
+.best span{color:var(--gray)}
 .how{counter-reset:how}
 .how li{counter-increment:how}
 .how li::before{content:counter(how);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--point);color:var(--bg);font-weight:900}
