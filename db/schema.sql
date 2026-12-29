@@ -163,7 +163,7 @@ create policy "seat-photos: 내 파일만 지우기" on storage.objects
 -- ───────── 찜한 자리 (2026-12-29에 추가) ─────────
 -- 이미 위 내용을 실행한 프로젝트에서는 이 묶음만 SQL Editor에 붙여 넣고 실행한다.
 -- 상태: 2026-12-29에 Supabase 프로젝트(seoul-film-view)에서 실행해 오류 없이 끝났다. 표에 RLS가 켜졌고 규칙 3개가 있는 것을 확인했다.
--- 권한 시험(db/rls-test.sql의 12~17번)은 아직 실행하지 않았다(미확인).
+-- 권한 시험(db/rls-test.sql의 12~17번)도 같은 날 실행해 모두 통과했다.
 
 -- 내가 찜한 자리. 한 사람이 같은 자리를 한 번만 찜할 수 있다. 후기와 달리 남에게 보이지 않는다.
 create table public.saved_seats (

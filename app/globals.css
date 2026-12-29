@@ -197,4 +197,5 @@ legend{padding:0;margin-bottom:8px}
 .savedlist li button{min-height:48px;padding:0 12px;color:var(--point);text-decoration:underline;font-weight:400;cursor:pointer}
 .mypage{display:grid;gap:32px;margin-top:16px}
 .mypage section{display:grid;gap:8px;justify-items:start}
+.mypage section>h3{font-size:20px;line-height:28px;font-weight:700;width:100%;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .mypage .savedlist{width:100%}
