@@ -85,7 +85,8 @@ test("메가박스 일반 상영관은 2D 가격만 나온다", () => {
 
 test("메가박스 리클라이너관은 예매 화면에서 확인한 17,000원이 나온다", () => {
   const p = mAt("mega-1372", "9층 르 리클라이너 1관[Laser]");
-  assert.deepEqual(names(p), ["LE RECLINER by MEGA 리클라이너석 2D", "LE RECLINER by MEGA 2D"]);
+  // 리클라이너석 2D와 2D의 금액이 같아 한 번만 나온다
+  assert.deepEqual(names(p), ["LE RECLINER by MEGA 2D"]);
   assert.equal(mainPrice(p!).weekday, 17000);
 });
 
@@ -184,7 +185,8 @@ test("롯데시네마 스페셜관은 그 관 종류의 가격이 나온다", ()
   assert.deepEqual(names(lAt("lotte-1004", "샤롯데")), ["샤롯데 2D 일반석"]);
   assert.deepEqual(names(lAt("lotte-1016", "11관 샤롯데 프라이빗")), ["샤롯데 프라이빗 2D 일반석"]);
   assert.deepEqual(names(lAt("lotte-1004", "7관 (수퍼LED)")), ["수퍼LED(일반) 2D 일반석"]);
-  assert.deepEqual(names(lAt("lotte-1004", "1관 (리클라이너)")), ["리클라이너 2D 리클라이너"]);
+  // 관 종류와 좌석 이름이 같은 말이면 한 번만 쓴다
+  assert.deepEqual(names(lAt("lotte-1004", "1관 (리클라이너)")), ["2D 리클라이너"]);
   assert.deepEqual(names(lAt("lotte-1016", "19관 (수퍼MX4D)")), ["수퍼MX4D 2D 일반석"]);
   assert.deepEqual(names(lAt("lotte-1016", "12관 (씨네살롱)")), ["씨네살롱 2D 소파석(벨벳)"]);
 });
@@ -250,4 +252,15 @@ test("롯데시네마 광음관은 추가요금을 더한 예매 화면 금액�
   assert.equal(mainPrice(lAt("lotte-1009", "4관 (광음시네마)")!).weekday, 15000);
   // 추가요금이 없는 상영관은 표 금액 그대로다
   assert.equal(mainPrice(lAt("lotte-1007", "8관 (리클라이너)")!).weekday, 16000);
+});
+
+test("롯데시네마 가격 이름에 같은 말이 두 번 나오지 않는다", () => {
+  for (const t of layouts.filter((x: { id: string }) => x.id.startsWith("lotte-"))) {
+    for (const hall of t.halls) {
+      for (const k of lotteHallPrices(lottePrices.find((x) => x.id === t.id) as never, hall)!.kinds) {
+        const words = k.name.split(/[\s()]+/).filter((x) => x && x !== "상영");
+        assert.equal(new Set(words).size, words.length, k.name);
+      }
+    }
+  }
 });

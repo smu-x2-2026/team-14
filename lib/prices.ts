@@ -114,6 +114,11 @@ export function megaHallPrices(theater: PriceTheater | undefined, hall: PriceHal
   if (!letters.has("G")) {
     const seat = (k: PriceKind) => Object.keys(MEGA_SEAT_WORDS).some((word) => k.name.includes(word));
     kinds = [...kinds.filter(seat), ...kinds.filter((k) => !seat(k))];
+    // LE RECLINER의 "리클라이너석 2D"는 "2D"와 금액이 모두 같으면 한 번만 보여 준다. 이름에 같은 말이 두 번 나오기 때문이다.
+    const money = (k: PriceKind) => JSON.stringify([k.weekday, k.weekend]);
+    kinds = kinds.filter(
+      (k) => !/RECLINER.*리클라이너석/.test(k.name) || !kinds.some((o) => o.name === k.name.replace("리클라이너석 ", "") && money(o) === money(k)),
+    );
   }
   return kinds.length ? { bands: theater.bands, kinds } : null;
 }
@@ -159,12 +164,12 @@ export function lotteHallPrices(theater: LotteTheater | undefined, hall: PriceHa
   const over = theater.over?.[group];
   const plus = (m: Record<string, Price | undefined>) =>
     Object.fromEntries(Object.entries(m).map(([b, v]) => [b, v && over ? { adult: v.adult + over.add, teen: v.teen + over.add } : v]));
-  // 일반관이 아니면 가격 종류 이름 앞에 관 종류를 붙여 보여 준다.
+  // 일반관이 아니면 가격 종류 이름 앞에 관 종류를 붙여 보여 준다. 이름에 이미 같은 말이 있으면(2D 리클라이너) 붙이지 않는다.
   return {
     bands: theater.bands,
     kinds: kinds.map(({ hall: h, ...k }) => ({
       ...k,
-      name: (h === "일반관" ? k.name : `${h} ${k.name}`) + (over ? ` (${over.label})` : ""),
+      name: (h === "일반관" || k.name.includes(h) ? k.name : `${h} ${k.name}`) + (over ? ` (${over.label})` : ""),
       weekday: plus(k.weekday),
       weekend: plus(k.weekend),
     })),
