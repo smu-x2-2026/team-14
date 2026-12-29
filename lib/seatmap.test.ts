@@ -71,3 +71,17 @@ test("날짜가 없거나 틀리면 빈 글자", () => {
   assert.equal(dateLabel(undefined), "");
   assert.equal(dateLabel("어제"), "");
 });
+
+// 층이 나뉜 상영관은 한 층만 들어가기 쉬워서, CGV 예매 화면에서 센 좌석 수와 맞는지 본다.
+test("층이 나뉜 CGV 상영관에 모든 층의 좌석이 있다", () => {
+  const hall = (id: string) => halls.find((h: { id: string }) => h.id === id);
+  // 압구정과 용산은 본관과 이름이 같은 PRIVATE BOX 좌석(6석, 8석)을 뺀 수
+  const want = { "cgv-0059-010": 240, "cgv-0107-001": 132, "cgv-0107-005": 206, "cgv-0040-001": 180 - 6, "cgv-0013-004": 200 - 8 };
+  for (const [id, n] of Object.entries(want)) {
+    const h = hall(id);
+    const names = h.map.flatMap((r: { L: string; seats: number[][] }) => r.seats.map((x) => r.L + x[0]));
+    assert.equal(h.total, n, id);
+    assert.equal(new Set(names).size, n, id);
+    assert.deepEqual(names.filter((x: string) => !h.kind[x]), [], id);
+  }
+});
