@@ -1,3 +1,4 @@
+import ReviewCount from "@/components/ReviewCount";
 import Link from "next/link";
 import { Suspense } from "react";
 import BrandIcon from "@/components/BrandIcon";
@@ -41,6 +42,7 @@ async function Screen({ searchParams }: Params) {
   const zone = knownZone(q.area);
   const all = THEATERS.map(({ id, brand, short, gu, zone, halls }) => ({ id, brand, short, gu, zone, firstHall: halls[0].id }));
   const v = brandView(all, BRANDS, zone, knownBrand(q.brand));
+  const hallIds = new Map(THEATERS.map((t) => [t.id, t.halls.map((h) => h.id)])); // 영화관별 후기 개수를 셀 때 쓴다
   const areaHref = url("/area", { area: zone });
   return (
     <>
@@ -85,6 +87,7 @@ async function Screen({ searchParams }: Params) {
                 <Link className="chip" href={url("/seat", { hall: t.firstHall, area: zone })}>
                   {t.short}
                   {zone && <small>{t.gu}</small>}
+                  <ReviewCount halls={hallIds.get(t.id) ?? []} />
                 </Link>
               </li>
             ))}

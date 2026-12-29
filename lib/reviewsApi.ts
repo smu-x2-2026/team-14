@@ -5,10 +5,10 @@ import type { ReviewInput } from "./reviewForm";
 import type { Review } from "./seatmap";
 import { PHOTO_BUCKET, photoPath } from "./photos";
 
-const COLS = "id,user_id,hall_id,seat,score_view,score_sound,score_comfort,body,tags,review_photos(id,path)";
+const COLS = "id,user_id,hall_id,seat,score_view,score_sound,score_comfort,body,tags,created_at,review_photos(id,path)";
 type Row = {
   id: string; user_id: string; hall_id: string; seat: string;
-  score_view: number; score_sound: number; score_comfort: number; body: string; tags: string[] | null;
+  score_view: number; score_sound: number; score_comfort: number; body: string; tags: string[] | null; created_at: string;
   review_photos: { id: string; path: string }[] | null;
 };
 
@@ -22,6 +22,7 @@ const toReview = (sb: SupabaseClient, r: Row): Review => ({
   s: { view: r.score_view, sound: r.score_sound, comfort: r.score_comfort },
   text: r.body,
   tags: r.tags ?? [],
+  date: r.created_at,
   photos: (r.review_photos ?? []).map((p) => ({ id: p.id, url: url(sb, p.path) })),
 });
 const fields = (d: ReviewInput) => ({
@@ -30,6 +31,12 @@ const fields = (d: ReviewInput) => ({
 
 export async function listReviews(sb: SupabaseClient, hallId: string): Promise<Review[] | null> {
   const { data, error } = await sb.from("reviews").select(COLS).eq("hall_id", hallId).order("created_at", { ascending: false });
+  return error ? null : (data as Row[]).map((r) => toReview(sb, r));
+}
+
+// 내가 쓴 후기 모두(마이페이지). 최근 것부터.
+export async function listMyReviews(sb: SupabaseClient, userId: string): Promise<Review[] | null> {
+  const { data, error } = await sb.from("reviews").select(COLS).eq("user_id", userId).order("created_at", { ascending: false });
   return error ? null : (data as Row[]).map((r) => toReview(sb, r));
 }
 

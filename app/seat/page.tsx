@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ReviewCount from "@/components/ReviewCount";
 import { Suspense } from "react";
 import SeatScreen from "@/components/SeatScreen";
 import TopNav from "@/components/TopNav";
@@ -74,6 +75,7 @@ async function Screen({ searchParams }: Params) {
                 replace
               >
                 {h.name} · {h.total}석
+                <ReviewCount halls={[h.id]} />
               </Link>
             ))}
           </div>

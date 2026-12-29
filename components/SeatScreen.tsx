@@ -10,7 +10,8 @@ import type { ReviewInput } from "@/lib/reviewForm";
 import { configured, supabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
 import ReviewForm from "./ReviewForm";
-import { CRITERIA, UNIT, avg, bestSeats, bySeat, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
+import { CRITERIA, UNIT, avg, bestSeats, bySeat, dateLabel, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
+import { RECENT_KEY, addRecent, parseRecent } from "@/lib/recent";
 import type { HallLayout, Review } from "@/lib/seatmap";
 import { bySeatOrder } from "@/lib/saved";
 import { bandLabel, clock, mainPrice, won } from "@/lib/prices";
@@ -39,6 +40,10 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
   const [note, setNote] = useState("");
   const [reporting, setReporting] = useState<string | null>(null); // 신고 칸을 연 후기 id
   const [reason, setReason] = useState("");
+  const [allShots, setAllShots] = useState(false); // 사진을 6장 넘게 모두 보기
+  const [allRevs, setAllRevs] = useState(false); // 후기를 3개 넘게 모두 보기
+  const [wide, setWide] = useState<string | null>(null); // 펼쳐 본 후기 id
+  const formBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sb = supabase();
@@ -62,6 +67,28 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     listSaved(sb, hall.id).then((list) => { if (on && list) setSaved(list.map((x) => x.seat)); }).catch(() => {});
     return () => { on = false; setSaved([]); };
   }, [hall.id, userId]);
+
+  // 최근 본 상영관으로 이 기기에 적어 두고, 고른 상영관 버튼이 보이게 옆으로 민다.
+  useEffect(() => {
+    try {
+      const list = addRecent(parseRecent(localStorage.getItem(RECENT_KEY)), { id: hall.id, label: `${theaterName} ${hall.name}` });
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    } catch { /* 저장을 막아 둔 브라우저에서는 그냥 넘어간다 */ }
+    document.querySelector('.work .bar [aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [hall.id, hall.name, theaterName]);
+
+  // 후기 쓰는 칸은 목록 아래에 열린다. 열리면 보이는 곳으로 옮겨 준다.
+  useEffect(() => {
+    if (open) formBox.current?.scrollIntoView({ block: "nearest" });
+  }, [open]);
+
+  // 고른 자리를 Esc로 닫는다.
+  useEffect(() => {
+    if (!seat) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSeat(null); };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [seat]);
 
   const reviews = real && real.length ? real : examples;
   const [hint, setHint] = useState("");
@@ -206,14 +233,20 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     setSeat(s);
     setOpen(null);
     setNote("");
+    setAllShots(false);
+    setAllRevs(false);
+    setWide(null);
+    // 좁은 화면에서는 후기가 아래에서 올라오는 창으로 나온다. 좌석도가 창 위에 보이도록 올려 준다.
     if (innerWidth < 960)
-      side.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      scroller.current?.closest(".room")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   };
 
   const picked = seat ? groups[seat] || [] : [];
   const best = bestSeats(reviews);
   const demo = reviews[0]?.demo;
   const mine = picked.find((r) => r.userId && r.userId === userId);
+  const shots = picked.flatMap((r) => r.photos ?? []); // 이 자리에서 찍은 사진 모두
+  const close = () => { setSeat(null); setOpen(null); setNote(""); };
 
   const save = async (d: ReviewInput, files: File[]) => {
     const sb = supabase();
@@ -445,7 +478,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
           <p className="small info" dangerouslySetInnerHTML={{ __html: hall.info }} />
         </div>
       </div>
-      <aside className="side" ref={side} aria-label="선택한 좌석">
+      <aside className={seat ? "side sheet" : "side"} ref={side} aria-label="선택한 좌석">
         {!seat ? (
           <div>
             <h2>좌석을 골라 주세요</h2>
@@ -453,7 +486,10 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
             {best.length ? (
               <h3>종합 점수가 높은 자리</h3>
             ) : (
-              <p className="small">이 상영관에는 아직 후기가 없습니다. 첫 후기를 남겨 주세요.</p>
+              <div className="first">
+                <h3>첫 후기를 기다리고 있어요</h3>
+                <p className="small">이 상영관에는 아직 후기가 없습니다. 앉아 본 자리를 좌석도에서 누르고 후기를 남겨 주세요. 다음 사람이 자리를 고를 때 도움이 됩니다.</p>
+              </div>
             )}
             <div className="bar" style={{ marginTop: 8 }}>
               {best.map((b) => (
@@ -481,9 +517,14 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
         ) : (
           <>
             <div>
-              <p>
-                {theaterName} {hall.name}
-              </p>
+              <div className="sheettop">
+                <p>
+                  {theaterName} {hall.name}
+                </p>
+                <button className="sheetclose" type="button" onClick={close}>
+                  닫기
+                </button>
+              </div>
               <div className="seathead">
                 <div className="seatno">{seat}</div>
                 {!configured || !ready ? null : userId ? (
@@ -497,27 +538,151 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 )}
               </div>
               {seatKind(hall, seat, kinds) && <p className="small">{seatKind(hall, seat, kinds)}</p>}
-              {picked.length ? (
-                (Object.keys(CRITERIA) as (keyof typeof CRITERIA)[]).map((k) => {
-                  const a = avg(picked.map((r) => +r.s[k] || 0));
-                  return (
-                    <div className="meter" key={k}>
-                      <span>{CRITERIA[k]}</span>
-                      <div>
-                        <b style={{ width: `${a * 20}%`, background: tone(a).c }} />
-                      </div>
-                      <b>{a.toFixed(1)}</b>
-                    </div>
-                  );
-                })
-              ) : (
-                <p style={{ marginTop: 8 }}>아직 후기가 없습니다. 이 자리에 앉아 보셨다면 첫 후기를 남겨 주세요.</p>
-              )}
-            </div>
-            <div className="stackf">
               <p className="fmsg" role="status">
                 {note}
               </p>
+              {picked.length ? (
+                <>
+                  <h3 className="revtitle">
+                    후기({picked.length})
+                    <span className="stars">
+                      <span aria-hidden="true">★</span>
+                      <span className="sr">종합 </span>
+                      {avg(picked.map(overall)).toFixed(1)}
+                    </span>
+                    {demo ? <span className="ex">예시</span> : null}
+                  </h3>
+                  {(Object.keys(CRITERIA) as (keyof typeof CRITERIA)[]).map((k) => {
+                    const a = avg(picked.map((r) => +r.s[k] || 0));
+                    return (
+                      <div className="meter" key={k}>
+                        <span>{CRITERIA[k]}</span>
+                        <div>
+                          <b style={{ width: `${a * 20}%`, background: tone(a).c }} />
+                        </div>
+                        <b>{a.toFixed(1)}</b>
+                      </div>
+                    );
+                  })}
+                </>
+              ) : (
+                <p style={{ marginTop: 8 }}>아직 후기가 없습니다. 이 자리에 앉아 보셨다면 첫 후기를 남겨 주세요.</p>
+              )}
+              {shots.length > 0 && (
+                <ul className="shots" aria-label={`${seat} 자리에서 본 화면, 사진 ${shots.length}장`}>
+                  {(allShots ? shots : shots.slice(0, 6)).map((p, i) => (
+                    <li key={p.id}>
+                      <a href={p.url} target="_blank" rel="noreferrer">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
+                        <img src={p.url} alt={`${seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
+                      </a>
+                      {!allShots && i === 5 && shots.length > 6 && (
+                        <button type="button" onClick={() => setAllShots(true)}>
+                          더보기
+                          <br />+{shots.length - 6}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {picked.length > 0 && (
+              <div className="revlist">
+                {(allRevs ? picked : picked.slice(0, 3)).map((r) => {
+                  // 한 줄로 줄여 보여 주고, 누르면 글 전체와 사진, 신고·고치기 버튼이 펼쳐진다.
+                  const on = wide === r.id || reporting === r.id;
+                  return (
+                    <article className="rev" key={r.id}>
+                      <div className="revmeta">
+                        <span className="stars">
+                          <span aria-hidden="true">★</span>
+                          <span className="sr">종합 </span>
+                          {overall(r).toFixed(1)}
+                        </span>
+                        {r.demo ? <span className="ex">예시 후기</span> : null}
+                        {r.userId && r.userId === userId ? <span className="ex">내 후기</span> : null}
+                        <span className="small date">{dateLabel(r.date)}</span>
+                      </div>
+                      {r.tags.length > 0 && <p className="small">{r.tags.join(" · ")}</p>}
+                      <button className="revline" type="button" aria-expanded={on} onClick={() => setWide(on ? null : r.id)}>
+                        <span className={on ? undefined : "one"}>{r.text}</span>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
+                        {r.photos?.[0] && !on ? <img className="pic48" src={r.photos[0].url} alt="" loading="lazy" /> : null}
+                      </button>
+                      {on && (
+                        <>
+                        {r.photos?.length ? (
+                          <ul className="thumbs">
+                            {r.photos.map((p, i) => (
+                              <li key={p.id}>
+                                <a href={p.url} target="_blank" rel="noreferrer">
+                                  {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
+                                  <img src={p.url} alt={`${r.seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
+                                </a>
+                                {r.userId === userId && (
+                                  <button type="button" onClick={() => dropPhoto(r.id, p.id)}>
+                                    사진 지우기
+                                  </button>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                        {r.userId && r.userId !== userId && (
+                          <div className="own">
+                            {reporting === r.id ? (
+                              <fieldset className="stackf">
+                                <legend>신고하는 까닭</legend>
+                                <div className="ticks">
+                                  {reasonList.map((x) => (
+                                    <label key={x.id}>
+                                      <input type="radio" name="reason" checked={reason === x.id} onChange={() => setReason(x.id)} />
+                                      {x.name}
+                                    </label>
+                                  ))}
+                                </div>
+                                <div className="bar">
+                                  <button className="btn main" type="button" onClick={() => report(r.id)}>
+                                    신고 보내기
+                                  </button>
+                                  <button className="btn" type="button" onClick={() => { setReporting(null); setReason(""); }}>
+                                    닫기
+                                  </button>
+                                </div>
+                              </fieldset>
+                            ) : userId ? (
+                              <button type="button" onClick={() => { setReporting(r.id); setReason(""); setNote(""); }}>
+                                신고
+                              </button>
+                            ) : (
+                              <Link href={`/login?next=${encodeURIComponent(here)}`}>로그인하고 신고</Link>
+                            )}
+                          </div>
+                        )}
+                        {r.userId && r.userId === userId && (
+                          <div className="own">
+                            <button type="button" onClick={() => { setOpen(r.id); setNote(""); }}>
+                              고치기
+                            </button>
+                            <button type="button" onClick={() => remove(r.id)}>
+                              지우기
+                            </button>
+                          </div>
+                        )}
+                        </>
+                      )}
+                    </article>
+                  );
+                })}
+                {!allRevs && picked.length > 3 && (
+                  <button className="btn wide" type="button" onClick={() => setAllRevs(true)}>
+                    후기 {picked.length}개 모두 보기
+                  </button>
+                )}
+              </div>
+            )}
+            <div className="stackf" ref={formBox}>
               {!configured ? (
                 <p className="small">아직 후기 서버에 연결하지 않아 후기를 남길 수 없습니다. 지금은 예시만 볼 수 있습니다.</p>
               ) : !ready ? (
@@ -535,90 +700,12 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                   onClose={() => setOpen(null)}
                 />
               ) : mine ? (
-                <p className="small">이 자리에 내가 쓴 후기가 있습니다. 아래에서 고치거나 지울 수 있습니다.</p>
+                <p className="small">이 자리에 내가 쓴 후기가 있습니다. 위에서 내 후기를 누르면 고치거나 지울 수 있습니다.</p>
               ) : (
                 <button className="btn main" type="button" onClick={() => { setOpen("new"); setNote(""); }}>
                   이 자리 후기 남기기
                 </button>
               )}
-            </div>
-            <div>
-              {picked.map((r) => (
-                <article className="rev" key={r.id}>
-                  {r.demo ? (
-                    <div>
-                      <span className="ex">예시 후기</span>
-                    </div>
-                  ) : null}
-                  <p>{r.text}</p>
-                  <div>
-                    {r.tags.map((t) => (
-                      <span className="tag" key={t}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  {r.photos?.length ? (
-                    <ul className="thumbs">
-                      {r.photos.map((p, i) => (
-                        <li key={p.id}>
-                          <a href={p.url} target="_blank" rel="noreferrer">
-                            {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                            <img src={p.url} alt={`${r.seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
-                          </a>
-                          {r.userId === userId && (
-                            <button type="button" onClick={() => dropPhoto(r.id, p.id)}>
-                              사진 지우기
-                            </button>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  {r.userId && r.userId !== userId && (
-                    <div className="own">
-                      {reporting === r.id ? (
-                        <fieldset className="stackf">
-                          <legend>신고하는 까닭</legend>
-                          <div className="ticks">
-                            {reasonList.map((x) => (
-                              <label key={x.id}>
-                                <input type="radio" name="reason" checked={reason === x.id} onChange={() => setReason(x.id)} />
-                                {x.name}
-                              </label>
-                            ))}
-                          </div>
-                          <div className="bar">
-                            <button className="btn main" type="button" onClick={() => report(r.id)}>
-                              신고 보내기
-                            </button>
-                            <button className="btn" type="button" onClick={() => { setReporting(null); setReason(""); }}>
-                              닫기
-                            </button>
-                          </div>
-                        </fieldset>
-                      ) : userId ? (
-                        <button type="button" onClick={() => { setReporting(r.id); setReason(""); setNote(""); }}>
-                          신고
-                        </button>
-                      ) : (
-                        <Link href={`/login?next=${encodeURIComponent(here)}`}>로그인하고 신고</Link>
-                      )}
-                    </div>
-                  )}
-                  {r.userId && r.userId === userId && (
-                    <div className="own">
-                      <span className="ex">내 후기</span>
-                      <button type="button" onClick={() => { setOpen(r.id); setNote(""); }}>
-                        고치기
-                      </button>
-                      <button type="button" onClick={() => remove(r.id)}>
-                        지우기
-                      </button>
-                    </div>
-                  )}
-                </article>
-              ))}
             </div>
           </>
         )}
