@@ -126,6 +126,11 @@ export default function LoginForm() {
       <button className="btn main" disabled={busy}>
         {busy ? "처리하는 중…" : mode === "in" ? "로그인" : "가입하기"}
       </button>
+      {mode === "in" && (
+        <Link className="more" href="/login/forgot">
+          비밀번호를 잊으셨나요?
+        </Link>
+      )}
     </form>
   );
 }
