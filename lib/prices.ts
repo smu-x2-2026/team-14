@@ -75,3 +75,6 @@ export function clock(time: string) {
     })
     .join("~");
 }
+
+// 화면에 보여 줄 시간대 이름. CGV의 "모닝"은 흔히 조조라고 불러서 함께 적는다.
+export const bandLabel = (name: string) => (name === "모닝" ? "모닝(조조)" : name);

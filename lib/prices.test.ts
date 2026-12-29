@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clock, hallPrices, mainPrice, won } from "./prices.ts";
+import { bandLabel, clock, hallPrices, mainPrice, won } from "./prices.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 const prices = read("cgv-prices.json").theaters;
@@ -62,4 +62,9 @@ test("24시를 넘는 시간은 다음 날로 적는다", () => {
   assert.equal(clock("13:01~30:00"), "13:01~다음 날 06:00");
   assert.equal(clock("24:00~30:00"), "다음 날 00:00~다음 날 06:00");
   assert.equal(clock("06:00~11:00"), "06:00~11:00");
+});
+
+test("모닝은 모닝(조조)로 보여 준다", () => {
+  assert.equal(bandLabel("모닝"), "모닝(조조)");
+  assert.equal(bandLabel("브런치"), "브런치");
 });

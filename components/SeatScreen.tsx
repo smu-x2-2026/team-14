@@ -11,7 +11,7 @@ import { useAuth } from "./AuthProvider";
 import ReviewForm from "./ReviewForm";
 import { CRITERIA, UNIT, avg, bestSeats, bySeat, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
 import type { HallLayout, Review } from "@/lib/seatmap";
-import { clock, mainPrice, won } from "@/lib/prices";
+import { bandLabel, clock, mainPrice, won } from "@/lib/prices";
 import type { HallPrice } from "@/lib/prices";
 
 type Props = {
@@ -299,7 +299,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, price, 
                         <tr key={b.name}>
                           <th scope="row">
                             {/* 고정 가격인 종류는 사이트 표에도 시간이 없다 */}
-                            {b.name} {!k.fixed && <span>{clock(b.time)}</span>}
+                            {bandLabel(b.name)} {!k.fixed && <span>{clock(b.time)}</span>}
                           </th>
                           {[k.weekday[b.name], k.weekend[b.name]].map((v, j) => (
                             <td key={j}>
