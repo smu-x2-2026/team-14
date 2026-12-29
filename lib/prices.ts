@@ -4,8 +4,8 @@ export type Price = { adult: number; teen: number };
 export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price | undefined>; weekend: Record<string, Price | undefined> };
 export type PriceBand = { name: string; time: string };
 export type PriceTheater = { id: string; bands: PriceBand[]; kinds: PriceKind[] };
-// 롯데시네마 자료는 가격 종류마다 관 종류(hall)가 있고, 상영관의 주된 좌석(mainSeat)과 추가요금 안내가 있을 수 있다.
-export type LotteTheater = Omit<PriceTheater, "kinds"> & { kinds: (PriceKind & { hall: string })[]; mainSeat?: Record<string, string>; surcharge?: string };
+// 롯데시네마 자료는 가격 종류마다 관 종류(hall)가 있고, 상영관의 주된 좌석(mainSeat)과 예매 화면에서 본 추가요금(over)이 있을 수 있다.
+export type LotteTheater = Omit<PriceTheater, "kinds"> & { kinds: (PriceKind & { hall: string })[]; mainSeat?: Record<string, string>; surcharge?: string; over?: Record<string, { add: number; label: string }> };
 export type HallPrice = { bands: PriceBand[]; kinds: PriceKind[] };
 type PriceHall = { name: string; kind: Record<string, string> };
 
@@ -155,6 +155,18 @@ export function lotteHallPrices(theater: LotteTheater | undefined, hall: PriceHa
     kinds = [...rest.filter((k) => k.name.includes(seat)), ...rest.filter((k) => !k.name.includes(seat))];
   }
   if (!kinds.length) return null;
+  // 광음·ATMOS 상영관은 예매 화면에서 본 추가요금을 더해 예매 화면 금액으로 보여 준다.
+  const over = theater.over?.[group];
+  const plus = (m: Record<string, Price | undefined>) =>
+    Object.fromEntries(Object.entries(m).map(([b, v]) => [b, v && over ? { adult: v.adult + over.add, teen: v.teen + over.add } : v]));
   // 일반관이 아니면 가격 종류 이름 앞에 관 종류를 붙여 보여 준다.
-  return { bands: theater.bands, kinds: kinds.map(({ hall: h, ...k }) => ({ ...k, name: h === "일반관" ? k.name : `${h} ${k.name}` })) };
+  return {
+    bands: theater.bands,
+    kinds: kinds.map(({ hall: h, ...k }) => ({
+      ...k,
+      name: (h === "일반관" ? k.name : `${h} ${k.name}`) + (over ? ` (${over.label})` : ""),
+      weekday: plus(k.weekday),
+      weekend: plus(k.weekend),
+    })),
+  };
 }

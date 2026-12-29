@@ -324,7 +324,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 {priceInfo?.from === "CGV"
                   ? "앞줄 Light존 같은 일부 좌석과 할인, 3D는"
                   : priceInfo?.from === "롯데시네마"
-                    ? "맨 앞줄은 1,000원 낮을 수 있고, 광음·ATMOS 상영은 1,000~2,000원이 더 붙을 수 있어요. 할인과 3D도"
+                    ? "맨 앞줄은 1,000원 낮을 수 있어요. 광음 상영, ATMOS 상영이라고 적힌 가격은 예매 화면에서 본 추가요금을 더한 금액이고, 같은 상영관에서도 광음·ATMOS가 아닌 영화는 그만큼 낮아요. 할인과 3D는"
                     : "일부 좌석과 할인, 3D는"}{" "}
                 다를 수 있으니 예매할 때 꼭 확인해 주세요.
               </p>
