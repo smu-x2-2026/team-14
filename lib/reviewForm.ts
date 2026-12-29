@@ -13,10 +13,24 @@ export function checkReview(d: ReviewInput, allowedTags: string[]): string | nul
   return null;
 }
 
+export function checkEmail(email: string): string | null {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? null : "이메일 주소를 확인해 주세요.";
+}
+
+const checkPassword = (password: string) => (password.length < 8 ? "비밀번호는 8자 이상으로 정해 주세요." : null);
+
 export function checkLogin(email: string, password: string): string | null {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return "이메일 주소를 확인해 주세요.";
-  if (password.length < 8) return "비밀번호는 8자 이상으로 정해 주세요.";
-  return null;
+  return checkEmail(email) ?? checkPassword(password);
+}
+
+export function checkNewPassword(password: string, again: string): string | null {
+  return checkPassword(password) ?? (password === again ? null : "두 칸의 비밀번호가 서로 달라요.");
+}
+
+// 비밀번호 찾기 메일의 링크로 들어왔는지 주소 뒤의 표시(#...)로 확인한다. 시간이 지난 링크에는 error가 붙는다.
+export function isResetLink(hash: string): boolean {
+  const q = new URLSearchParams(hash.replace(/^#/, ""));
+  return q.get("type") === "recovery" && q.has("access_token") && !q.has("error");
 }
 
 // Supabase가 돌려준 로그인 오류를 쉬운 말로 바꾼다.
@@ -26,6 +40,7 @@ export function loginError(message: string): string {
   if (m.includes("not confirmed")) return "가입 확인 메일의 링크를 먼저 눌러 주세요.";
   if (m.includes("already registered")) return "이미 가입한 이메일입니다. 로그인해 주세요.";
   if (m.includes("rate limit") || m.includes("security purposes")) return "잠시 뒤에 다시 해 주세요.";
+  if (m.includes("different from the old")) return "지금 쓰는 비밀번호와 다르게 정해 주세요.";
   if (m.includes("password")) return "비밀번호를 더 길고 복잡하게 정해 주세요.";
   return "처리하지 못했습니다. 잠시 뒤에 다시 해 주세요.";
 }

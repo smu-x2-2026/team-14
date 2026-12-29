@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { checkLogin, checkReview, loginError } from "./reviewForm.ts";
+import { checkLogin, checkNewPassword, isResetLink, checkReview, loginError } from "./reviewForm.ts";
 
 const tags = JSON.parse(readFileSync(new URL("../data/review-tags.json", import.meta.url), "utf8"));
 const ok = { view: 4, sound: 4, comfort: 5, text: "화면이 잘 보이고 편했습니다.", tags: [tags[0]] };
@@ -38,4 +38,24 @@ test("로그인 오류를 쉬운 말로 바꾼다", () => {
   assert.equal(loginError("Invalid login credentials"), "이메일이나 비밀번호가 맞지 않습니다.");
   assert.equal(loginError("Email not confirmed"), "가입 확인 메일의 링크를 먼저 눌러 주세요.");
   assert.ok(loginError("something else"));
+});
+
+test("새 비밀번호: 8자 이상이고 두 칸이 같아야 한다", () => {
+  assert.equal(checkNewPassword("abcd1234", "abcd1234"), null);
+  assert.ok(checkNewPassword("abc", "abc"));
+  assert.equal(checkNewPassword("abcd1234", "abcd1235"), "두 칸의 비밀번호가 서로 달라요.");
+});
+
+test("비밀번호 찾기 링크만 받는다", () => {
+  assert.equal(isResetLink("#access_token=x&type=recovery"), true);
+  assert.equal(isResetLink("#access_token=x&type=signup"), false);
+  assert.equal(isResetLink("#error=access_denied&error_code=otp_expired"), false);
+  assert.equal(isResetLink(""), false);
+});
+
+test("전과 같은 비밀번호는 따로 알려 준다", () => {
+  assert.equal(
+    loginError("New password should be different from the old password."),
+    "지금 쓰는 비밀번호와 다르게 정해 주세요.",
+  );
 });
