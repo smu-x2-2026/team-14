@@ -97,7 +97,6 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
   }, [seat]);
 
   const reviews = real && real.length ? real : examples;
-  const [hint, setHint] = useState("");
   const [fit, setFit] = useState(true);
   const scroller = useRef<HTMLDivElement>(null);
   const sizer = useRef<HTMLDivElement>(null);
@@ -135,17 +134,6 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       c.scrollTop += n.top + fy * n.height - y;
       Z.fit = Z.s <= Z.min + 0.001;
       setFit(Z.fit);
-      setHint(
-        coarse.matches
-          ? small()
-            ? "보고 싶은 자리를 누르면 확대돼요."
-            : Z.fit
-              ? "좌석을 누르면 후기가 나와요. 두 손가락으로 벌리면 확대돼요."
-              : "밀어서 옮기고, 두 손가락으로 크기를 바꿔요."
-          : Z.fit
-            ? "좌석을 누르면 후기가 나와요. 스크롤하면 확대돼요."
-            : "스크롤로 확대, 축소하고 끌어서 옮겨요.",
-      );
       labels();
     };
     const measure = () => {
@@ -401,9 +389,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
           )}
           <div className="room">
             <div className="zoom">
-              <p className="small" role="status">
-                {hint}
-              </p>
+              <p className="small">궁금한 좌석을 눌러 후기를 확인하세요. 확대해서 볼 수도 있어요.</p>
               <div className="zoombtns">
                 <button className="btn" type="button" hidden={fit} onClick={() => centerRef.current()}>
                   한눈에 보기
@@ -494,10 +480,10 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
               {saved.length > 0 && <span><b className="heart">♥</b>내가 찜한 자리</span>}
             </div>
           </div>
-          <p className="warn">
-            <b>{hall.src} 예매 화면 기준 배치</b>입니다 ({hall.total}석, 2026년 12월 확인). 좌석 간격과 단차는 실제와 다를 수
-            있습니다.{demo ? " 지금 보이는 후기도 예시이며, 첫 후기를 등록하면 사라집니다." : ""}
-            {loadFail ? " 후기를 불러오지 못해 예시를 보여 줍니다." : ""}
+          <p className="small warn">
+            {hall.src} 예매 화면 기준이에요 (2026년&nbsp;12월). 실제와 조금 다를 수 있어요.
+            {demo ? " 지금 보이는 후기는 예시이고, 첫 후기를 등록하면 사라져요." : ""}
+            {loadFail ? " 후기를 불러오지 못해 예시를 보여 드려요." : ""}
           </p>
           {/* 안내 글은 우리가 만든 data/built-in-layouts.json에서 온다. 링크가 들어 있어 그대로 넣는다. */}
           <p className="small info" dangerouslySetInnerHTML={{ __html: hall.info }} />
@@ -590,7 +576,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                   })}
                 </>
               ) : (
-                <p style={{ marginTop: 8 }}>아직 후기가 없습니다. 이 자리에 앉아 보셨다면 첫 후기를 남겨 주세요.</p>
+                <p style={{ marginTop: 8 }}>아직 후기가 없어요. 첫 후기를 남겨 주세요.</p>
               )}
               {shots.length > 0 && (
                 <ul className="shots" aria-label={`${seatName(hall.id, seat)} 자리에서 본 화면, 사진 ${shots.length}장`}>
