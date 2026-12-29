@@ -1,20 +1,17 @@
-import Link from "next/link";
 import { Suspense } from "react";
+import AreaMap from "@/components/AreaMap";
 import TheaterSearch from "@/components/TheaterSearch";
 import TopNav from "@/components/TopNav";
-import { THEATERS, ZONES, inZone, knownZone } from "@/lib/theaters";
+import type { MapTheater } from "@/lib/areaMap";
+import { THEATERS, knownZone } from "@/lib/theaters";
 
 type Params = Pick<PageProps<"/area">, "searchParams">;
-type AreaItem = { zone: string; title: string; sub: string };
 
-// 지역 화면: 이름으로 찾거나 권역을 고른다. 시안의 지역 화면을 옮겼다.
+// 지역 화면: 이름으로 찾거나 지도에서 권역을 고른다.
 export default function Area({ searchParams }: Params) {
-  const areas = [
-    { zone: "", title: "서울 전체", sub: "모든 지역의 영화관" },
-    ...ZONES.map((z) => ({ zone: z.name, title: z.name, sub: z.gus.join(", ") })),
-  ];
-  // 검색에 필요한 값만 화면으로 보낸다.
+  // 화면에 필요한 값만 보낸다.
   const forSearch = THEATERS.map(({ name, gu, keywords, halls }) => ({ name, gu, keywords, halls }));
+  const forMap = THEATERS.map(({ id, name, gu, zone, halls }) => ({ id, name, gu, zone, firstHall: halls[0].id }));
   return (
     <>
       <TopNav step="area" back="/" />
@@ -22,14 +19,14 @@ export default function Area({ searchParams }: Params) {
         <div className="in">
           <h2>어느 지역으로 가세요?</h2>
           <p className="small lead">
-            지역을 누르면 그곳의 영화관을 보여 드려요. 갈 곳을 정했다면 이름으로 찾아도 됩니다.
+            지도에서 지역을 누르면 그곳의 영화관이 나와요. 갈 곳을 정했다면 이름으로 찾아도 됩니다.
           </p>
           <div className="do">
             <TheaterSearch theaters={forSearch} />
           </div>
           <h3 className="sec">지역</h3>
-          <Suspense fallback={<AreaList areas={areas} />}>
-            <Picked areas={areas} searchParams={searchParams} />
+          <Suspense fallback={<AreaMap theaters={forMap} picked={null} />}>
+            <Picked theaters={forMap} searchParams={searchParams} />
           </Suspense>
         </div>
       </main>
@@ -37,30 +34,9 @@ export default function Area({ searchParams }: Params) {
   );
 }
 
-// 권역 목록. picked는 브랜드 화면에서 돌아왔을 때 골랐던 권역(없으면 undefined).
-function AreaList({ areas, picked }: { areas: AreaItem[]; picked?: string }) {
-  return (
-    <ul className="areas">
-      {areas.map((a) => (
-        <li key={a.title}>
-          <Link
-            className="chip"
-            href={a.zone ? `/brand?area=${encodeURIComponent(a.zone)}` : "/brand"}
-            aria-current={picked === a.zone ? "true" : undefined}
-          >
-            <b>{a.title}</b>
-            <span>{inZone(THEATERS, a.zone).length}곳</span>
-            <span className="gus">{a.sub}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// 주소에 골랐던 권역이 있으면 그 버튼을 표시한다.
-async function Picked({ areas, searchParams }: { areas: AreaItem[] } & Params) {
+// 주소에 골랐던 권역이 있으면 그 권역을 고른 채로 보여 준다. 모르는 값이면 아무것도 고르지 않은 상태.
+async function Picked({ theaters, searchParams }: { theaters: MapTheater[] } & Params) {
   const { area } = await searchParams;
-  const zone = knownZone(area);
-  return <AreaList areas={areas} picked={zone || undefined} />;
+  const picked = knownZone(area) || null;
+  return <AreaMap key={picked ?? "none"} theaters={theaters} picked={picked} />;
 }
