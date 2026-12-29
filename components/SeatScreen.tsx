@@ -13,19 +13,22 @@ import ReviewForm from "./ReviewForm";
 import { CRITERIA, UNIT, avg, bestSeats, bySeat, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
 import type { HallLayout, Review } from "@/lib/seatmap";
 import { bySeatOrder } from "@/lib/saved";
+import { bandLabel, clock, mainPrice, won } from "@/lib/prices";
+import type { PriceInfo } from "@/lib/priceData";
 
 type Props = {
   theaterName: string;
   hall: HallLayout;
   examples: Review[]; // 실제 후기가 하나도 없을 때 보여 줄 예시
   kinds: Record<string, string>;
+  priceInfo: PriceInfo | null; // 이 상영관의 관람가격과 출처. 없으면 미확인으로 보여 준다
   children: ReactNode; // 상영관 버튼 줄
 };
 
 const ZMAX = 2;
 
 // 상영관·좌석 화면의 움직이는 부분: 좌석도(확대, 축소)와 고른 좌석의 후기.
-export default function SeatScreen({ theaterName, hall, examples, kinds, children }: Props) {
+export default function SeatScreen({ theaterName, hall, examples, kinds, priceInfo, children }: Props) {
   const [seat, setSeat] = useState<string | null>(null);
   const { ready, userId } = useAuth();
   const here = usePathname() + "?" + useSearchParams().toString();
@@ -72,6 +75,8 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, childre
   const groups = bySeat(reviews);
   const box = planBox(hall);
   const names = kindNames(hall, kinds);
+  const price = priceInfo?.price;
+  const main = price && mainPrice(price);
 
   // 좌석도 크기: 처음에는 전체가 보이게 맞추고, 그 뒤로 확대, 축소한다. 시안의 동작을 그대로 옮겼다.
   useEffect(() => {
@@ -280,10 +285,88 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, childre
             <div>
               <dt>가격</dt>
               <dd>
-                미확인 <span>· 가격 자료를 아직 넣지 않았어요</span>
+                {main ? (
+                  <>
+                    평일 {won(main.weekday)} · 주말 {won(main.weekend)}
+                    <span>
+                      {" "}
+                      · {main.kind}
+                      {main.more > 0 && ` 외 ${main.more}종`}, 성인 기준
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    미확인 <span>· 가격 자료를 아직 넣지 않았어요</span>
+                  </>
+                )}
               </dd>
             </div>
           </dl>
+          {price && (
+            <details className="prices">
+              <summary>시간대별 가격 보기</summary>
+              <p className="small">
+                {priceInfo?.indie
+                  ? "윗줄은 일반, 아랫줄은 청소년 가격(원)입니다. 아랫줄이 없으면 청소년 표가 따로 없는 곳이에요. 평일은 월~목, 주말은 토·일과 공휴일입니다."
+                  : "윗줄은 일반, 아랫줄은 청소년 가격(원)입니다. 평일은 월~목, 주말은 금~일과 공휴일입니다."}
+              </p>
+              {price.kinds.map((k, i) => (
+                <table key={i}>
+                  <caption>{k.name}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">시간대</th>
+                      <th scope="col">평일</th>
+                      <th scope="col">주말</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {price.bands
+                      .filter((b) => b.name in k.weekday || b.name in k.weekend)
+                      .map((b) => (
+                        <tr key={b.name}>
+                          <th scope="row">
+                            {/* 고정 가격인 종류는 사이트 표에도 시간이 없다 */}
+                            {bandLabel(b.name)} {!k.fixed && b.time && <span>{clock(b.time)}</span>}
+                          </th>
+                          {[k.weekday[b.name], k.weekend[b.name]].map((v, j) => (
+                            <td key={j}>
+                              {/* 평일에만 있는 시간대(예: 심야)는 주말 칸이 비어 있다 */}
+                              {v ? (
+                                <>
+                                  {v.adult.toLocaleString("ko-KR")}
+                                  {v.teen !== undefined && <span>{v.teen.toLocaleString("ko-KR")}</span>}
+                                </>
+                              ) : (
+                                priceInfo?.indie ? "미확인" : "없음"
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              ))}
+              <p className="small">
+                {priceInfo?.indie ? (
+                  <>
+                    {priceInfo.from} 예매 화면에서 {priceInfo.date}에 확인한 2D 기준 가격입니다. 조조가 몇 시 상영까지인지는 영화관마다 달라요. 기획전 같은 특별 상영과
+                    할인, 평소 금요일 요금은 다를 수 있으니 예매할 때 꼭 확인해 주세요.{priceInfo.tip && ` ${priceInfo.tip}`}
+                  </>
+                ) : (
+                  <>
+                    {priceInfo?.from} 사이트에서 {priceInfo?.date}에 확인한 2D 기준 가격입니다. 영화와 좌석에 따라 위 가격 중 하나가 적용됩니다.{" "}
+                    {priceInfo?.from === "CGV"
+                      ? "앞줄 Light존 같은 일부 좌석과 할인, 3D는"
+                      : priceInfo?.from === "롯데시네마"
+                        ? "맨 앞줄은 1,000원 낮을 수 있어요. 광음 상영, ATMOS 상영이라고 적힌 가격은 예매 화면에서 본 추가요금을 더한 금액이고, 같은 상영관에서도 광음·ATMOS가 아닌 영화는 그만큼 낮아요. 할인과 3D는"
+                        : "일부 좌석과 할인, 3D는"}{" "}
+                    다를 수 있으니 예매할 때 꼭 확인해 주세요.
+                  </>
+                )}
+              </p>
+            </details>
+          )}
           <p className="where">위쪽이 스크린(앞)이고, 아래로 갈수록 뒷줄이에요.</p>
           <div className="room">
             <div className="zoom">
