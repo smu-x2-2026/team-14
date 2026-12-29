@@ -99,6 +99,15 @@ p{margin:0}
 .facts dt{color:var(--gray)}
 .facts dd{margin:0;font-weight:700}
 .facts dd span{font-weight:400}
+.prices{margin:0 0 8px;padding:0 16px;border:1px solid var(--line);border-radius:8px}
+.prices summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.prices[open]{padding-bottom:16px}
+.prices table{width:100%;margin:16px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prices caption{text-align:left;font-weight:700;padding-bottom:4px}
+.prices th,.prices td{padding:8px 0 8px 16px;border-top:1px solid var(--line);text-align:right;font-weight:400;vertical-align:top}
+.prices thead th{color:var(--gray)}
+.prices th:first-child{text-align:left;padding-left:0}
+.prices tbody span{display:block;color:var(--gray)}
 .scroll{overflow:auto;max-height:min(80svh,760px);touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .sizer{margin:auto;overflow:hidden}
 .plan{width:max-content;padding:0 16px 8px;transform-origin:0 0}
