@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { bandLabel, clock, hallPrices, megaHallPrices, mainPrice, won } from "./prices.ts";
+import { bandLabel, clock, hallPrices, lotteHallPrices, megaHallPrices, mainPrice, won } from "./prices.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 const prices = read("cgv-prices.json").theaters;
@@ -159,4 +159,83 @@ test("메가박스 대표 가격이 예매 화면에서 본 금액과 같다", (
     ["mega-1351", "스크린B", 14000],
   ];
   for (const [id, hall, price] of seen) assert.equal(mainPrice(mAt(id, hall)!).weekday, price, `${id} ${hall}`);
+});
+
+// ── 롯데시네마 ──
+type LCheck = { screen: string; name: string; day: string; band: string; adult: number; teen: number; over?: number };
+type LT = { id: string; kinds: { hall: string; name: string }[]; checks?: LCheck[] };
+const lottePrices: LT[] = read("lotte-prices.json").theaters;
+const lAt = (theaterId: string, hallName: string) => {
+  const hall = layouts.find((t: { id: string }) => t.id === theaterId).halls.find((h: { name: string }) => h.name === hallName);
+  assert.ok(hall, hallName);
+  return lotteHallPrices(lottePrices.find((t) => t.id === theaterId) as never, hall);
+};
+
+test("롯데시네마 일반 상영관은 2D 일반석 가격만 나온다", () => {
+  const p = lAt("lotte-1013", "1관");
+  assert.deepEqual(names(p), ["2D 일반석"]);
+  assert.deepEqual(mainPrice(p!), { kind: "2D 일반석", band: "일반", weekday: 14000, weekend: 15000, more: 0 });
+  // 같은 지점에 리클라이너 가격이나 소파석 가격이 있어도 일반석 상영관에는 섞지 않는다
+  assert.deepEqual(names(lAt("lotte-9083", "3관")), ["2D 일반석"]);
+  assert.deepEqual(names(lAt("lotte-1016", "3관")), ["2D 일반석"]);
+});
+
+test("롯데시네마 스페셜관은 그 관 종류의 가격이 나온다", () => {
+  assert.deepEqual(names(lAt("lotte-1004", "샤롯데")), ["샤롯데 2D 일반석"]);
+  assert.deepEqual(names(lAt("lotte-1016", "11관 샤롯데 프라이빗")), ["샤롯데 프라이빗 2D 일반석"]);
+  assert.deepEqual(names(lAt("lotte-1004", "7관 (수퍼LED)")), ["수퍼LED(일반) 2D 일반석"]);
+  assert.deepEqual(names(lAt("lotte-1004", "1관 (리클라이너)")), ["리클라이너 2D 리클라이너"]);
+  assert.deepEqual(names(lAt("lotte-1016", "19관 (수퍼MX4D)")), ["수퍼MX4D 2D 일반석"]);
+  assert.deepEqual(names(lAt("lotte-1016", "12관 (씨네살롱)")), ["씨네살롱 2D 소파석(벨벳)"]);
+});
+
+test("롯데시네마 주된 좌석이 자료에 적힌 상영관은 그 좌석 가격이 먼저 나온다", () => {
+  assert.deepEqual(names(lAt("lotte-9094", "1관")), ["2D 리클라이너"]);
+  assert.deepEqual(names(lAt("lotte-9083", "1관")), ["2D 리클라이너"]);
+  assert.deepEqual(names(lAt("lotte-1016", "18관")), ["2D 소파석"]);
+  assert.deepEqual(names(lAt("lotte-1007", "5관 (광음시네마)")), ["광음시네마 2D 소파석"]);
+  assert.equal(names(lAt("lotte-1016", "21관 (수퍼플렉스)"))![0], "수퍼플렉스 2D 스탠다드(리클라이너)");
+});
+
+test("롯데시네마 커플석 가격은 2인석이 있는 상영관에만 나온다", () => {
+  assert.deepEqual(names(lAt("lotte-1023", "2관")), ["2D 일반석"]);
+  assert.deepEqual(names(lAt("lotte-1023", "5관")), ["2D 일반석", "2D cineCouple석"]);
+});
+
+test("모든 롯데시네마 상영관에 가격이 나오고 3D가 없고 값이 0보다 크다", () => {
+  let n = 0;
+  for (const t of layouts.filter((x: { id: string }) => x.id.startsWith("lotte-"))) {
+    for (const hall of t.halls) {
+      const p = lotteHallPrices(lottePrices.find((x) => x.id === t.id) as never, hall);
+      assert.ok(p, t.name + " " + hall.name);
+      n++;
+      for (const k of p.kinds) {
+        assert.ok(!k.name.includes("3D"), k.name);
+        for (const v of [...Object.values(k.weekday), ...Object.values(k.weekend)]) assert.ok(v && v.adult > 0 && v.teen > 0);
+      }
+      assert.ok(mainPrice(p).weekday > 0);
+    }
+  }
+  assert.equal(n, 169);
+});
+
+// 예매 화면(결제 전 단계)에서 본 금액은 자료의 checks에 있다. over는 표에 없는 추가요금이다.
+test("롯데시네마 가격이 예매 화면에서 본 금액과 같다", () => {
+  let n = 0;
+  for (const t of lottePrices) {
+    const halls = layouts.find((x: { id: string }) => x.id === t.id).halls;
+    for (const c of t.checks ?? []) {
+      const hall = halls.find((h: { name: string }) => h.name === c.screen || h.name.startsWith(c.screen + " "));
+      assert.ok(hall, t.id + " " + c.screen);
+      const p = lotteHallPrices(t as never, hall)!;
+      const k = p.kinds.find((x) => x.name.endsWith(c.name));
+      assert.ok(k, `${t.id} ${c.screen} ${c.name}: ${names(p)}`);
+      const v = (c.day === "weekend" ? k.weekend : k.weekday)[c.band]!;
+      assert.deepEqual([v.adult + (c.over ?? 0), v.teen + (c.over ?? 0)], [c.adult, c.teen], `${t.id} ${c.screen} ${c.name}`);
+      // 빈백, 소파 베드, 커플석이 아닌 주된 좌석은 화면의 대표 가격이어야 한다
+      if (!/빈백|소파 베드|cineCouple/.test(c.name)) assert.equal(p.kinds[0], k, `${t.id} ${c.screen} 대표 가격`);
+      n++;
+    }
+  }
+  assert.equal(n, 81);
 });

@@ -321,7 +321,12 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
               ))}
               <p className="small">
                 {priceInfo?.from} 사이트에서 {priceInfo?.date}에 확인한 2D 기준 가격입니다. 영화와 좌석에 따라 위 가격 중 하나가 적용됩니다.{" "}
-                {priceInfo?.from === "CGV" ? "앞줄 Light존 같은 일부 좌석과 할인, 3D는" : "일부 좌석과 할인, 3D는"} 다를 수 있으니 예매할 때 꼭 확인해 주세요.
+                {priceInfo?.from === "CGV"
+                  ? "앞줄 Light존 같은 일부 좌석과 할인, 3D는"
+                  : priceInfo?.from === "롯데시네마"
+                    ? "맨 앞줄은 1,000원 낮을 수 있고, 광음·ATMOS 상영은 1,000~2,000원이 더 붙을 수 있어요. 할인과 3D도"
+                    : "일부 좌석과 할인, 3D는"}{" "}
+                다를 수 있으니 예매할 때 꼭 확인해 주세요.
               </p>
             </details>
           )}
