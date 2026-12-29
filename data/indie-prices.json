@@ -1,0 +1,2340 @@
+{
+ "source": "dtryx.com, moviee.co.kr (영화관마다 source에 적음)",
+ "sourcePath": {
+  "dtryx.com": "바로예매 > 영화관·영화·날짜·시간 선택 > 인원/좌석 선택 화면의 인원선택 칸(결제 전 단계)",
+  "moviee.co.kr": "예매 > 극장·날짜·영화·시간 선택 > 다음단계의 인원 칸에 나오는 표 이름과 금액(결제 전 단계)"
+ },
+ "checkedAt": "2026-12-29",
+ "region": "서울",
+ "unit": "원",
+ "days": {
+  "weekday": "월~목",
+  "weekend": "토·일과 공휴일(1/1). 금요일은 영화관마다 다르다(weekendMeans)"
+ },
+ "notes": [
+  "디트릭스에는 요금표 페이지가 없다. 영화관 소개, 이용안내, 자주묻는질문에 요금이 없어서, 예매 화면의 인원선택 칸에 나오는 표 이름과 금액을 읽었다. 좌석을 고르거나 결제하지 않았다.",
+  "2026-12-30(수)~2027-01-04(월) 상영 199회를 봤다. 그중 기획전, GV, 굿즈 패키지 같은 특별 상영과 문화가 있는 날 표를 뺀 146건이 지점마다 checks에 있다. kinds의 금액은 checks에서 뽑았고, 같은 요일 구분과 시간대 안에서는 상영관이 달라도 금액이 모두 같았다.",
+  "2D 상영만 있었다. 3D나 특별관 요금은 없다.",
+  "teen이 없는 칸은 그 상영에 청소년 표가 따로 없었다는 뜻이다(조조는 대개 표가 한 종류다). 지어내지 않고 비워 두었다.",
+  "조조가 몇 시 상영까지인지는 사이트에 적혀 있지 않다. bands의 seen은 그 표시가 붙은 상영의 시작 시각 범위다.",
+  "12/30(수)은 문화가 있는 날이라 더숲아트시네마, 라이카시네마, 서울영화센터, 에무시네마는 할인 표만 나왔다. 평일 금액은 12/31(목)과 1/4(월)로 봤다. 금요일은 1/1(공휴일)뿐이라 평소 금요일 요금은 미확인이다.",
+  "서울영화센터는 1/1에 상영이 없었고 주말 조조 상영도 없었다. 에무시네마는 예매가 닫힌 상영이 많아 평일 일반 1건, 조조 1건만 봤다.",
+  "others는 그 밖에 본 표다(우대, 대학생, 특별 상영 등). 화면 대표 가격에는 쓰지 않는다.",
+  "무비이(필름포럼, KT&G 상상마당 시네마, KU시네마테크)도 요금표 페이지가 없다. 예매 화면의 요금 안내 창에는 금액이 없어서, 상영을 고르면 인원 칸에 나오는 표 이름과 금액을 읽었다. 12/30~1/4 상영 50회를 봤고, 문화가 있는 날 표와 굿즈패키지 상영을 뺀 42건이 checks에 있다. 좌석을 고르거나 결제하지 않았다.",
+  "무비이 3곳은 청소년 표가 따로 없었다. 기획전, GV 상영도 같은 표였다(checks의 tag).",
+  "우리 자료의 독립영화관 11곳이 모두 들어 있다(디트릭스 8곳, 무비이 3곳).",
+  "좌석 화면의 가격 칸이 읽는다. 같은 영화관 안에서는 상영관이 달라도 금액이 같아서, 모든 상영관에 그 영화관의 가격을 보여 준다(lib/prices.ts의 indieHallPrices). tip은 화면에 함께 보여 주는 할인 안내다."
+ ],
+ "theaters": [
+  {
+   "id": "indie-deosup",
+   "source": "dtryx.com",
+   "cinemaCd": "000065",
+   "name": "더숲 아트시네마",
+   "siteName": "더숲아트시네마",
+   "weekendMeans": "표 이름은 평일·주말. 금요일이 어느 쪽인지 미확인(1/1은 공휴일)",
+   "memo": "조조 표는 한 종류라 청소년도 같은 금액",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "10:00~10:10 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:50~13:20 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "문화가 있는 날(12/30)",
+     "adult": 6000
+    },
+    {
+     "name": "굿즈 패키지 상영(파더랜드 시네마북, 1/2)",
+     "adult": 11000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-31",
+     "time": "10:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "13:20",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:10",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:40",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "13:20",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "11:50",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:10",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    }
+   ]
+  },
+  {
+   "id": "indie-laika",
+   "source": "dtryx.com",
+   "cinemaCd": "000072",
+   "name": "라이카시네마",
+   "siteName": "라이카시네마",
+   "weekendMeans": "표 이름은 평일·주말. 금요일이 어느 쪽인지 미확인(1/1은 공휴일)",
+   "memo": "2관 일부 상영에는 청소년 표가 없었다(관람등급 때문으로 보임, 추정). 조조 표는 한 종류",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "06:30~09:50 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:50~21:30 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "대학생(평일)",
+     "adult": 9000
+    },
+    {
+     "name": "대학생(주말)",
+     "adult": 10000
+    },
+    {
+     "name": "우대",
+     "adult": 7000
+    },
+    {
+     "name": "문화가 있는 날(12/30)",
+     "adult": 7000
+    },
+    {
+     "name": "애트모스 상영(주말, S관)",
+     "adult": 11000
+    },
+    {
+     "name": "굿즈 패키지 상영",
+     "adult": 17000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-31",
+     "time": "09:30",
+     "screen": "S관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "09:50",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:50",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "06:30",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "08:00",
+     "screen": "S관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "16:10",
+     "screen": "S관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "21:25",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "09:35",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:50",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "21:30",
+     "screen": "S관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:30",
+     "screen": "S관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:35",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:05",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "17:20",
+     "screen": "S관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    }
+   ]
+  },
+  {
+   "id": "indie-seoulcc",
+   "source": "dtryx.com",
+   "cinemaCd": "000160",
+   "name": "서울영화센터",
+   "siteName": "서울영화센터",
+   "weekendMeans": "평일과 주말 금액이 같음. 주말 조조는 보지 못함(표 이름이 평일조조)",
+   "memo": "조조 표는 한 종류",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "10:30~10:30 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:00~20:00 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 7000,
+       "teen": 6000
+      },
+      "조조": {
+       "adult": 5000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 7000,
+       "teen": 6000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "문화의 날(12/30)",
+     "adult": 5000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-31",
+     "time": "10:30",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 5000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:30",
+     "screen": "3관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "13:30",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "13:00",
+     "screen": "3관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "11:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "11:30",
+     "screen": "3관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "20:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    }
+   ]
+  },
+  {
+   "id": "cube",
+   "source": "dtryx.com",
+   "cinemaCd": "000003",
+   "name": "씨네큐브 광화문",
+   "siteName": "씨네큐브광화문",
+   "weekendMeans": "표 이름이 월-목, 금-일",
+   "memo": "조조 표는 한 종류(우대 표는 따로 있음)",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "09:20~10:20 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:15~12:45 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "조조": {
+       "adult": 9000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "우대(월-목)",
+     "adult": 6000
+    },
+    {
+     "name": "우대(금-일)",
+     "adult": 7000
+    },
+    {
+     "name": "씨네토크 상영(월-목)",
+     "adult": 12000
+    },
+    {
+     "name": "씨네토크 상영(금-일)",
+     "adult": 13000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-30",
+     "time": "09:20",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "09:40",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "11:15",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "11:35",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "09:30",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "09:55",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:20",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:30",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "09:30",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "11:35",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 10000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "11:45",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 10000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:20",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "11:40",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 10000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:20",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 10000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:50",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:10",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "11:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 10000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 10000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "09:30",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "11:35",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:45",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000,
+     "teen": 9000
+    }
+   ]
+  },
+  {
+   "id": "indie-arirang",
+   "source": "dtryx.com",
+   "cinemaCd": "000088",
+   "name": "아리랑시네센터",
+   "siteName": "아리랑시네센터",
+   "weekendMeans": "평일과 주말 금액이 같음",
+   "memo": "조조 표는 한 종류",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "09:15~10:20 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:10~14:40 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 7000,
+       "teen": 6000
+      },
+      "조조": {
+       "adult": 4000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 7000,
+       "teen": 6000
+      },
+      "조조": {
+       "adult": 4000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "공유02 프로젝트 상영(1/2 인디웨이브관)",
+     "adult": 5000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-30",
+     "time": "09:15",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "10:00",
+     "screen": "2관(Laser)",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "11:10",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "12:05",
+     "screen": "2관(Laser)",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "12:25",
+     "screen": "1관(Laser)",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "09:30",
+     "screen": "1관(Laser)",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "09:55",
+     "screen": "2관(Laser)",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:15",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:20",
+     "screen": "1관(Laser)",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "14:40",
+     "screen": "2관(Laser)",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "09:25",
+     "screen": "2관(Laser)",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "09:45",
+     "screen": "1관(Laser)",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:10",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "11:35",
+     "screen": "2관(Laser)",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:35",
+     "screen": "1관(Laser)",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "13:35",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "09:25",
+     "screen": "2관(Laser)",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "09:45",
+     "screen": "1관(Laser)",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:10",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "11:35",
+     "screen": "2관(Laser)",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:35",
+     "screen": "1관(Laser)",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:25",
+     "screen": "2관(Laser)",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:45",
+     "screen": "1관(Laser)",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:10",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "11:35",
+     "screen": "2관(Laser)",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:35",
+     "screen": "1관(Laser)",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "13:35",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "09:25",
+     "screen": "2관(Laser)",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "09:45",
+     "screen": "1관(Laser)",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:20",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 4000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "11:35",
+     "screen": "2관(Laser)",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:35",
+     "screen": "1관(Laser)",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "13:35",
+     "screen": "아리랑인디웨이브관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 7000,
+     "teen": 6000
+    }
+   ]
+  },
+  {
+   "id": "indie-artnine",
+   "source": "dtryx.com",
+   "cinemaCd": "000162",
+   "name": "아트나인",
+   "siteName": "아트나인",
+   "weekendMeans": "표 이름이 월-목, 금-일",
+   "memo": "월-목 조조에는 청소년 표가 따로 없었다(일반 7,000, 어린이 6,000)",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "09:30~10:00 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:00~13:20 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 12000,
+       "teen": 9000
+      },
+      "조조": {
+       "adult": 8000,
+       "teen": 7000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "어린이(월-목)",
+     "adult": 6000
+    },
+    {
+     "name": "어린이(금-일)",
+     "adult": 7000
+    },
+    {
+     "name": "경로/우대(월-목)",
+     "adult": 8000
+    },
+    {
+     "name": "경로/우대(금-일)",
+     "adult": 10000
+    },
+    {
+     "name": "경로/우대 조조(월-목)",
+     "adult": 6000
+    },
+    {
+     "name": "경로/우대 조조(금-일)",
+     "adult": 7000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-30",
+     "time": "09:40",
+     "screen": "0관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "09:40",
+     "screen": "9관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "11:20",
+     "screen": "0관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "11:50",
+     "screen": "9관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "09:40",
+     "screen": "0관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10:00",
+     "screen": "9관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:30",
+     "screen": "9관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "13:00",
+     "screen": "0관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "09:30",
+     "screen": "9관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "teen": 7000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "09:50",
+     "screen": "0관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "teen": 7000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "11:00",
+     "screen": "9관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "11:30",
+     "screen": "0관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "09:30",
+     "screen": "9관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "teen": 7000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "09:40",
+     "screen": "0관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "teen": 7000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "11:10",
+     "screen": "0관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "11:40",
+     "screen": "9관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:50",
+     "screen": "9관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "teen": 7000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:00",
+     "screen": "0관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "teen": 7000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "11:40",
+     "screen": "9관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "13:20",
+     "screen": "0관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    }
+   ]
+  },
+  {
+   "id": "indie-momo",
+   "source": "dtryx.com",
+   "cinemaCd": "000067",
+   "name": "아트하우스 모모",
+   "siteName": "아트하우스모모",
+   "weekendMeans": "표 이름은 평일·주말. 금요일이 어느 쪽인지 미확인(1/1은 공휴일)",
+   "memo": "평일 조조가 12/30·31에는 6,000원(표 이름 조조할인), 1/4(월)에는 7,000원(표 이름 조조)이었다. 새해부터 오른 것으로 보여(추정) 7,000원을 넣었다. 조조 표는 한 종류",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "10:00~11:00 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "12:10~13:40 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 12000,
+       "teen": 9000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     }
+    }
+   ],
+   "others": [],
+   "checks": [
+    {
+     "date": "2026-12-30",
+     "time": "10:30",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 6000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "10:50",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 6000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "13:20",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-30",
+     "time": "13:40",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 6000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10:30",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 6000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "13:00",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "13:10",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:20",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:40",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:20",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:30",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:50",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "13:10",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:50",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "13:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 12000,
+     "teen": 9000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:30",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "11:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    },
+    {
+     "date": "2027-01-04",
+     "time": "13:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "teen": 8000
+    }
+   ]
+  },
+  {
+   "id": "indie-emu",
+   "source": "dtryx.com",
+   "cinemaCd": "000069",
+   "name": "에무시네마",
+   "siteName": "에무시네마",
+   "weekendMeans": "평일과 주말 금액이 같음",
+   "memo": "청소년 표가 따로 없다. 표 한 종류를 모두가 산다",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "09:50~09:50 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "12:10~21:30 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 11000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 11000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "기획전 상영(12/31, 1/1)",
+     "adult": 13000
+    },
+    {
+     "name": "문화가 있는 날(12/30)",
+     "adult": 7000
+    },
+    {
+     "name": "문화가 있는 날 기획전(12/30)",
+     "adult": 9000
+    },
+    {
+     "name": "굿즈 패키지 상영",
+     "adult": 20000
+    },
+    {
+     "name": "굿즈 패키지 상영",
+     "adult": 22000
+    },
+    {
+     "name": "도서추첨상영회(1/3)",
+     "adult": 11000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-31",
+     "time": "09:50",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2026-12-31",
+     "time": "14:35",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 11000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "09:50",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:10",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000
+    },
+    {
+     "date": "2027-01-02",
+     "time": "21:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "09:50",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000
+    },
+    {
+     "date": "2027-01-03",
+     "time": "20:55",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000
+    }
+   ]
+  },
+  {
+   "id": "indie-ku",
+   "source": "moviee.co.kr",
+   "theaterNo": "121",
+   "name": "KU시네마테크",
+   "siteName": "KU시네마테크",
+   "weekendMeans": "표 이름이 평일, 주말/공휴일. 금요일이 어느 쪽인지 미확인(1/1은 공휴일)",
+   "memo": "표가 성인 한 종류뿐이다. 청소년 표가 따로 없다",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "10:00~10:10 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "12:00~20:30 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 11000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "문화의날(12/30)",
+     "adult": 7000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-31",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "조조(평일)",
+     "tag": "영문자막"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "성인(평일)",
+     "tag": "영문자막"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "13:30",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "성인(평일)"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "16:00",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "성인(평일)",
+     "tag": "기획전"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "조조(주말/공휴일)"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "성인(주말/공휴일)"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "14:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "성인(주말/공휴일)",
+     "tag": "기획전"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "조조(주말/공휴일)"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "20:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "성인(주말/공휴일)"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "조조(주말/공휴일)"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "성인(주말/공휴일)"
+    }
+   ]
+  },
+  {
+   "id": "indie-sangsang",
+   "source": "moviee.co.kr",
+   "theaterNo": "123",
+   "name": "KT&G 상상마당 시네마",
+   "siteName": "KT&G 상상마당 시네마",
+   "weekendMeans": "표 이름이 주중, 주말. 금요일이 어느 쪽인지 미확인(1/1은 상영이 없었다)",
+   "memo": "청소년 표가 따로 없다. 학생은 주중할인(9,000), 주말할인(10,000) 표의 대상이다(others). 12/30(수) 조조는 문화가 있는 날인데도 주중조조 표였다",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "10:00~10:15 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "11:20~14:20 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 11000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "주중할인",
+     "adult": 9000,
+     "who": "키노라이츠 회원, 마포구민, 학생(대학생 포함), 군인/경찰/소방관",
+     "whoSource": "팀원이 알려 준 내용(2026-12-29). 무비이 예매 화면에는 대상이 나오지 않는다"
+    },
+    {
+     "name": "주말할인",
+     "adult": 10000,
+     "who": "키노라이츠 회원, 마포구민, 학생(대학생 포함), 군인/경찰/소방관",
+     "whoSource": "팀원이 알려 준 내용(2026-12-29). 무비이 예매 화면에는 대상이 나오지 않는다"
+    },
+    {
+     "name": "우대할인",
+     "adult": 7000
+    },
+    {
+     "name": "문화가 있는 날 할인권(12/30)",
+     "adult": 7000
+    },
+    {
+     "name": "굿즈패키지 상영(주말)",
+     "adult": 11000
+    },
+    {
+     "name": "러브액츄얼리 굿즈패키지 상영",
+     "adult": 20000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-30",
+     "time": "10:05",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "주중조조(7,000)"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10:05",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "주중조조(7,000)"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "11:20",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "주중일반(10,000)"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:15",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "주말조조(8,000)"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "14:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반(11,000)",
+     "tag": "GV"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "주말조조(8,000)",
+     "tag": "기획전"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12:15",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반(11,000)"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "14:20",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반(11,000)",
+     "tag": "GV"
+    }
+   ],
+   "tip": "학생(대학생 포함), 마포구민, 키노라이츠 회원, 군인/경찰/소방관은 일반 시간대에 1,000원 낮은 할인 표(평일 9,000원, 주말 10,000원)가 있어요."
+  },
+  {
+   "id": "indie-filmforum",
+   "source": "moviee.co.kr",
+   "theaterNo": "130",
+   "name": "필름포럼",
+   "siteName": "필름포럼",
+   "weekendMeans": "표 이름이 평일, 주말. 금요일이 어느 쪽인지 미확인(1/1은 공휴일)",
+   "memo": "표가 한 종류뿐이다. 청소년 표가 따로 없다. 기획전 상영도 같은 금액이었다",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "미확인",
+     "seen": "10:10~10:30 시작 상영"
+    },
+    {
+     "name": "일반",
+     "time": "미확인",
+     "seen": "12:10~20:00 시작 상영"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "일반": {
+       "adult": 10000
+      },
+      "조조": {
+       "adult": 7000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 11000
+      },
+      "조조": {
+       "adult": 8000
+      }
+     }
+    }
+   ],
+   "others": [
+    {
+     "name": "문화의날(12/30)",
+     "adult": 7000
+    },
+    {
+     "name": "작은추석데이(12/30 기획전)",
+     "adult": 7000
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-31",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "평일조조",
+     "tag": "기획전"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10:30",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "평일조조",
+     "tag": "기획전"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:10",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "평일일반"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:50",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "평일일반",
+     "tag": "기획전"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "14:50",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "평일일반"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "주말조조"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "10:20",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "주말조조"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "12:40",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "17:50",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반",
+     "tag": "기획전"
+    },
+    {
+     "date": "2027-01-01",
+     "time": "19:40",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반",
+     "tag": "기획전"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:30",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "주말조조"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "10:30",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "조조",
+     "adult": 8000,
+     "ticket": "주말조조"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "12:50",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "14:10",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "19:10",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반",
+     "tag": "기획전"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "14:00",
+     "screen": "1관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "14:00",
+     "screen": "2관",
+     "day": "weekend",
+     "band": "일반",
+     "adult": 11000,
+     "ticket": "주말일반"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "평일조조"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:30",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "조조",
+     "adult": 7000,
+     "ticket": "평일조조"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:10",
+     "screen": "1관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "평일일반"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "12:10",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "평일일반"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "20:00",
+     "screen": "2관",
+     "day": "weekday",
+     "band": "일반",
+     "adult": 10000,
+     "ticket": "평일일반",
+     "tag": "기획전"
+    }
+   ]
+  }
+ ]
+}
