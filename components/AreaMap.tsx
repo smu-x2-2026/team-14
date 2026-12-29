@@ -111,9 +111,6 @@ export default function AreaMap({ theaters, picked }: { theaters: MapTheater[]; 
             <h3 className="sec" aria-live="polite" aria-atomic="true">
               {zone || "서울 전체"} 영화관 {list.length}곳
             </h3>
-            <p className="more">
-              <Link href={`/brand${query({ area: zone })}`}>CGV, 롯데시네마처럼 브랜드로 고르기</Link>
-            </p>
             <ul className="branch">
               {list.map((t) => (
                 <li key={t.id}>

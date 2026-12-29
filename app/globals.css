@@ -87,9 +87,7 @@ h3{font-size:14px;margin:0}
 .zones .chip[aria-pressed=true]{background:var(--point)}
 .dot{width:12px;height:12px;border-radius:4px;margin-right:8px}
 .zones .chip[aria-pressed=true] .dot{outline:2px solid var(--bg)}
-.panel .sec{margin:8px 0 0}
-.panel .more{margin-bottom:16px}
-.panel .more a{display:inline-flex;align-items:center;min-height:48px;color:var(--point);text-decoration:underline;text-underline-offset:4px}
+.panel .sec{margin:8px 0 16px}
 .panel .branch{margin:0}
 .panel .branch .chip{background:var(--card)}
 .panel .branch small{color:var(--gray)}
