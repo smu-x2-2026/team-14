@@ -34,9 +34,17 @@ test("SCREENX관은 SCREENX 가격과 좌석 가격이 함께 나온다", () => 
 });
 
 test("맞는 가격을 찾지 못하면 null이다", () => {
-  assert.equal(at("cgv-0107", "CINEMA PREMIUM관 with SWEETBOX PREMIUM"), null);
-  assert.equal(at("cgv-0059", "SCREENX관 (리클라이너) with PRIVATE BOX"), null);
+  assert.equal(hallPrices(prices[0], { name: "1관", kind: { A1: "?" } }), null);
   assert.equal(hallPrices(undefined, { name: "1관", kind: { A1: "G" } }), null);
+});
+
+test("가격표에 없는 좌석은 예매 화면에서 확인한 가격이 나온다", () => {
+  const premium = at("cgv-0013", "17관[PREMIUM] (Laser)");
+  assert.deepEqual(names(premium), ["프리미엄석(2D)"]);
+  assert.deepEqual(premium!.kinds[0].weekday["일반"], { adult: 25000, teen: 20000 });
+  assert.equal(premium!.kinds[0].weekend["일반"], undefined); // 확인하지 못한 칸은 비워 둔다
+  assert.deepEqual(names(at("cgv-0107", "CINEMA PREMIUM관 with SWEETBOX PREMIUM")), ["SWEETBOX(2D)", "프리미엄석(2D)"]);
+  assert.deepEqual(names(at("cgv-0059", "SCREENX관 (리클라이너) with PRIVATE BOX")), ["SCREENX(2D, 리클라이너)", "PRIVATE BOX 2인 칸(한 칸 가격)", "PRIVATE BOX 4인 칸(한 칸 가격)"]);
 });
 
 test("모든 CGV 상영관: 가격이 있으면 3D가 없고 값이 0보다 크다", () => {
@@ -48,10 +56,11 @@ test("모든 CGV 상영관: 가격이 있으면 3D가 없고 값이 0보다 크�
       found++;
       assert.ok(p.kinds.length > 0 && p.kinds.every((k) => !k.name.includes("3D")));
       const m = mainPrice(p);
-      assert.ok(m.weekday > 0 && m.weekend > 0, `${t.id} ${hall.name}`);
+      // 예매 화면에서만 확인한 종류는 주말 값이 없을 수 있다.
+      assert.ok(m.weekday > 0 && (m.weekend > 0 || p.kinds[0].seen), `${t.id} ${hall.name}`);
     }
   }
-  assert.equal(found, 197);
+  assert.equal(found, 200);
 });
 
 test("금액은 쉼표와 원을 붙인다", () => {
