@@ -6,7 +6,7 @@ import TopNav from "@/components/TopNav";
 import { spotsFor } from "@/lib/bestSpotData";
 import { KINDS, exampleReviews, findHall } from "@/lib/layouts";
 import { priceFor } from "@/lib/priceData";
-import { THEATERS, knownZone } from "@/lib/theaters";
+import { THEATERS, knownGu, knownZone } from "@/lib/theaters";
 
 type Params = Pick<PageProps<"/seat">, "searchParams">;
 
@@ -52,7 +52,8 @@ async function Screen({ searchParams }: Params) {
   const { theater, hall } = found;
   const brand = THEATERS.find((t) => t.id === theater.id)?.brand || "";
   const zone = knownZone(q.area);
-  const areaHref = url("/area", { area: zone });
+  const gu = knownGu(q.gu, zone); // 지도에서 고른 구. 지역으로 돌아갈 때 쓴다
+  const areaHref = url("/area", { area: zone, gu });
   const brandHref = url("/brand", { area: zone, brand });
   return (
     <>
@@ -71,7 +72,7 @@ async function Screen({ searchParams }: Params) {
               <Link
                 className="chip"
                 key={h.id}
-                href={url("/seat", { hall: h.id, area: zone })}
+                href={url("/seat", { hall: h.id, area: zone, gu })}
                 aria-current={h.id === hall.id ? "true" : undefined}
                 scroll={false}
                 replace

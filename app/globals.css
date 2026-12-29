@@ -70,17 +70,26 @@ h3{font-size:14px;margin:0}
 .mapbox{background:var(--card);border-radius:8px;padding:16px}
 .map{display:block;width:100%;height:auto}
 .map path{vector-effect:non-scaling-stroke}
+/* 권역을 고르면 지도 전체를 키우고 옮긴다. 글자 크기도 같은 빠르기로 맞춘다 */
+.world{transition:transform .35s ease}
 .gu{stroke:var(--card);stroke-width:1px;cursor:pointer;transition:opacity .15s}
 .edge{fill:none;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .map.lit .gu{opacity:.25}
 .map.lit .gu.on{opacity:1}
+/* 구 하나를 골랐을 때: 그 구만 밝게 두고 테두리를 두른다 */
+.map.one .gu.on:not(.sel){opacity:.6}
+@media(hover:hover){.map.lit .gu.on:hover{opacity:.85}}
+.ring{fill:none;stroke:var(--ink);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .map text{pointer-events:none;text-anchor:middle;fill:var(--bg);font-weight:700}
-.zl{font-size:calc(15px*var(--u));transition:opacity .15s}
+.zl{font-size:calc(15px*var(--u));transition:opacity .15s,font-size .35s ease}
 .zl .n{font-size:calc(12px*var(--u));font-weight:400}
 .map.lit .zl{fill:var(--ink);opacity:.75}
-.map.lit .zl.on{opacity:0}
-.gl{font-size:calc(11px*var(--u));opacity:0;transition:opacity .15s}
+.map.lit .zl.on,.map .zl.cut{opacity:0}
+.gl{font-size:calc(11px*var(--u));opacity:0;transition:opacity .15s,font-size .35s ease}
 .gl.on{opacity:1}
+.near .gl{font-size:calc(14px*var(--u))}
+@media(hover:hover){.map.near .gu:not(.on):hover{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.world,.zl,.gl{transition:none}}
 .zones{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .zones .chip{display:inline-flex;align-items:center;background:var(--bg);cursor:pointer}
 .zones .chip:hover,.zones .chip.hov{border-color:var(--ink)}
@@ -88,6 +97,7 @@ h3{font-size:14px;margin:0}
 .dot{width:12px;height:12px;border-radius:4px;margin-right:8px}
 .zones .chip[aria-pressed=true] .dot{outline:2px solid var(--bg)}
 .panel .sec{margin:8px 0 16px}
+.gus{margin:0 0 24px}
 .panel .branch{margin:0}
 .panel .branch .chip{background:var(--card)}
 .panel .branch small{color:var(--gray)}
