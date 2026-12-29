@@ -52,6 +52,14 @@ export function dateLabel(iso?: string) {
   return `${d.getUTCFullYear()}.${two(d.getUTCMonth() + 1)}.${two(d.getUTCDate())}`;
 }
 
+// 다른 층에 본관과 이름이 같은 줄이 있으면 안에서는 다른 글자(예: Z)로 저장하고, 화면에는 진짜 이름을 보여 준다.
+// 그래야 본관 A1의 후기와 지하 2층 A1의 후기가 섞이지 않는다. 목록은 data/seat-floors.json에 있다.
+export type Floors = Record<string, Record<string, { floor: string; row: string }>>;
+export function seatLabel(floors: Floors, hall: string, seat: string) {
+  const f = floors[hall]?.[seat[0]];
+  return f ? `${f.floor} ${f.row}${seat.slice(1)}` : seat;
+}
+
 // 좌석별로 후기를 모은다.
 export function bySeat(reviews: Review[]) {
   const g: Record<string, Review[]> = {};
