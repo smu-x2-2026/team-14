@@ -1,0 +1,77 @@
+// 관람가격을 상영관에 맞춘다. 화면과 나눠 둔 계산 로직이다. 값은 data/cgv-prices.json에 있다.
+export type Price = { adult: number; teen: number };
+export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price>; weekend: Record<string, Price> };
+export type PriceBand = { name: string; time: string };
+export type PriceTheater = { id: string; bands: PriceBand[]; kinds: PriceKind[] };
+export type HallPrice = { bands: PriceBand[]; kinds: PriceKind[] };
+type PriceHall = { name: string; kind: Record<string, string> };
+
+// 상영관 이름에 이 낱말이 있으면 그 이름으로 시작하는 가격 종류를 고른다.
+// only가 true인 상영관은 그 가격만 쓰고, false인 상영관은 좌석 종류에 따른 가격도 함께 보여 준다.
+const BY_NAME: { hall: RegExp; kind: RegExp; only: boolean }[] = [
+  { hall: /템퍼/, kind: /^TEMPUR/, only: true },
+  { hall: /SCREENX LUX/, kind: /^SCREENX LUX/, only: true },
+  { hall: /SUITE CINEMA/, kind: /^SUITE CINEMA/, only: true },
+  { hall: /GOLD CLASS/, kind: /^GOLD CLASS/, only: true },
+  { hall: /COWAY BEREX/, kind: /^COWAY BEREX/, only: true },
+  { hall: /씨네앤포레/, kind: /^CINE&FORET/, only: true },
+  { hall: /CINE de CHEF/, kind: /^CINE de CHEF/, only: true },
+  { hall: /4DX/, kind: /^(ULTRA )?4DX/, only: true },
+  { hall: /IMAX/, kind: /^IMAX/, only: true },
+  { hall: /SCREENX LED/, kind: /^(SCREENX )?LED\(/, only: true },
+  { hall: /SCREENX/, kind: /^SCREENX\(/, only: false },
+  { hall: /DOLBY ATMOS/, kind: /^DOLBY ATMOS/, only: false },
+];
+
+// 좌석 종류 글자(data/seat-kinds.json)와 그 좌석의 가격 종류 이름 앞부분
+const BY_SEAT: Record<string, string> = {
+  G: "일반(",
+  X: "SWEETBOX(",
+  F: "컴포트석(",
+  R: "리클라이너(",
+  L: "릴렉스시트(",
+  Y: "MYBOX(",
+};
+
+// 이 상영관에 해당하는 2D 가격 종류. 맞는 것을 찾지 못하면 null(화면에는 미확인).
+export function hallPrices(theater: PriceTheater | undefined, hall: PriceHall): HallPrice | null {
+  if (!theater) return null;
+  const all = theater.kinds.filter((k) => !k.name.includes("3D"));
+  const letters = [...new Set(Object.values(hall.kind || {}))];
+  const picked = new Set<PriceKind>();
+  for (const rule of BY_NAME) {
+    if (!rule.hall.test(hall.name)) continue;
+    const hits = all.filter((k) => rule.kind.test(k.name));
+    if (rule.only) return hits.length ? { bands: theater.bands, kinds: hits } : null;
+    // 좌석이 모두 가격을 모르는 종류(예: 프라이빗 2인석)면 상영관 이름만으로 정하지 않는다.
+    if (!letters.some((l) => l in BY_SEAT)) return null;
+    hits.forEach((k) => picked.add(k));
+  }
+  for (const l of letters) {
+    const head = BY_SEAT[l];
+    if (head) all.filter((k) => k.name.startsWith(head)).forEach((k) => picked.add(k));
+  }
+  // 가격표에 적힌 순서대로 보여 준다.
+  const kinds = all.filter((k) => picked.has(k));
+  return kinds.length ? { bands: theater.bands, kinds } : null;
+}
+
+// 한 줄로 보여 줄 대표 가격: 첫 가격 종류의 "일반" 시간대 성인 가격. 그 시간대가 없으면 마지막 시간대.
+export function mainPrice(p: HallPrice) {
+  const k = p.kinds[0];
+  const band = "일반" in k.weekday ? "일반" : Object.keys(k.weekday).pop()!;
+  return { kind: k.name, band, weekday: k.weekday[band].adult, weekend: k.weekend[band].adult, more: p.kinds.length - 1 };
+}
+
+export const won = (n: number) => n.toLocaleString("ko-KR") + "원";
+
+// "13:01~30:00"처럼 24시를 넘는 시간을 "13:01~다음 날 06:00"으로 바꾼다.
+export function clock(time: string) {
+  return time
+    .split("~")
+    .map((t) => {
+      const [h, m] = t.split(":").map(Number);
+      return h >= 24 ? `다음 날 ${String(h - 24).padStart(2, "0")}:${String(m).padStart(2, "0")}` : t;
+    })
+    .join("~");
+}

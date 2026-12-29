@@ -11,6 +11,7 @@
 | `photo-rules.json` | 사진 장 수(3), 크기(5MB), 종류, 저장소 이름. `db/schema.sql`과 같아야 한다 | 2026-12-28에 정함 |
 | `report-reasons.json` | 신고 까닭 4가지. `db/schema.sql`의 reason 값과 같아야 한다 | 2026-12-28에 정함 |
 | `zones.json` | 권역 5개와 각 권역의 자치구 | 시안에서 2026-12-28에 꺼냄. 권역 구분의 출처는 미확인 |
+| `cgv-prices.json` | CGV 서울 28곳의 관람가격. 지점별 가격 종류 165개(일반 2D·3D, 특별관, 특별석)의 요일·시간대별 일반과 청소년 가격. 좌석 화면의 가격 칸이 읽는다. 가격 종류를 상영관에 맞추는 규칙은 `lib/prices.ts`에 있고, CGV 상영관 200개 중 197개에 가격이 나온다(3개는 미확인) | cgv.co.kr의 CGV 찾기 > 지점 > 관람가격, 2026-12-29. 사이트 값과 개수(938개), 합계가 같은지 확인함 |
 | `sources/cgv-seoul-seats.json` | CGV 28곳, 상영관 200개의 좌석 원본 자료 | cgv.co.kr, 2026-12-28 |
 | `sources/lottecinema_seoul_seats_full.json` | 롯데시네마 22곳, 상영관 169개의 좌석 원본 자료 | lottecinema.co.kr, 2026-12-28 |
 | `../prototype/megabox-seatmap/data.json` | 메가박스 15곳, 상영관 115개 | 메가박스 예매 화면, 2026-12-23과 2026-12-28 |
