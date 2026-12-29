@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bySeatOrder, groupSaved } from "./saved.ts";
+import { bySeatOrder, groupSaved, savedCards } from "./saved.ts";
 
 const HALLS = [
   { id: "h1", theater: "나 영화관", name: "1관" },
@@ -33,4 +33,17 @@ test("목록에 없는 상영관의 찜은 개수만 센다", () => {
   const r = groupSaved([{ hall: "없는관", seat: "A1" }, { hall: "h1", seat: "A1" }], HALLS);
   assert.equal(r.unknown, 1);
   assert.equal(r.groups.length, 1);
+});
+test("카드는 받은 순서 그대로, 같은 자리는 한 번만, 모르는 상영관은 개수만 센다", () => {
+  const { cards, theaters, unknown } = savedCards(
+    [{ hall: "h1", seat: "C3" }, { hall: "없는관", seat: "A1" }, { hall: "h2", seat: "B2" }, { hall: "h1", seat: "C3" }, { hall: "h10", seat: "A1" }],
+    HALLS,
+  );
+  assert.deepEqual(cards.map((c) => [c.theater, c.name, c.seat]), [
+    ["나 영화관", "1관", "C3"],
+    ["가 영화관", "2관", "B2"],
+    ["가 영화관", "10관", "A1"],
+  ]);
+  assert.deepEqual(theaters, ["나 영화관", "가 영화관"]);
+  assert.equal(unknown, 1);
 });

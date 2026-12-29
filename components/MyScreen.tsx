@@ -135,7 +135,7 @@ export default function MyScreen({ halls }: { halls: HallName[] }) {
 
       {/* 두 목록을 모두 불러 두어 위의 숫자가 바로 채워진다. 고르지 않은 쪽은 숨긴다. */}
       <section id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden={tab !== "saved"}>
-        <p className="small lead">찜한 자리는 나만 볼 수 있습니다. 상영관 이름을 누르면 좌석도로 갑니다.</p>
+        <p className="small lead">찜한 자리는 나만 볼 수 있습니다. 카드를 누르면 좌석도로 가고, 하트를 누르면 찜이 풀립니다.</p>
         <SavedList halls={halls} onCount={onSaved} />
       </section>
       <section id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden={tab !== "reviews"}>

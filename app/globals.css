@@ -190,12 +190,6 @@ legend{padding:0;margin-bottom:8px}
 .seat.saved::after{content:"♥";position:absolute;top:-7px;right:-6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--point);font-size:9px;line-height:12px;text-align:center;font-weight:400}
 .key b.heart{display:grid;place-items:center;border-radius:50%;color:var(--point);font-size:10px;line-height:1;font-weight:400}
 .more{display:inline-flex;align-items:center;min-height:48px;color:var(--point);text-decoration:underline}
-.savedlist{display:grid;gap:0;max-width:640px}
-.savedlist article{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px}
-.savedlist h3 a{text-decoration:underline}
-.savedlist ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.savedlist li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 16px;font-weight:700}
-.savedlist li button{min-height:48px;padding:0 12px;color:var(--point);text-decoration:underline;font-weight:400;cursor:pointer}
 /* 화면 다듬기 (2026-12-29): 휴대폰에서 좌석도를 먼저 보이게 하고, 고른 자리의 후기를 아래에서 올라오는 창으로 보여 준다 */
 .sheettop{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sheetclose{flex:none;min-height:48px;padding:0 8px;color:var(--gray);text-decoration:underline;cursor:pointer}
@@ -271,9 +265,26 @@ legend{padding:0;margin-bottom:8px}
 .tabs button{min-height:48px;border-radius:24px;color:var(--gray);font-weight:700;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs b{color:var(--point);margin-left:4px}
-.mypage .savedlist{max-width:none}
 .myrevs{list-style:none;margin:0;padding:0}
 .myrevs li{border-top:1px solid var(--line)}
 .myrevs a{display:grid;gap:4px;padding:12px 0}
 .myrevs a:hover .one{text-decoration:underline}
 .myrevs .one{display:block}
+/* 마이페이지의 찜한 자리: 고르는 버튼, 정렬 표시, 세 칸 카드 격자 (쇼핑 앱의 찜 화면 짜임을 참고했다) */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(max(4vw,16px)*-1);padding:0 max(4vw,16px) 4px}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;background:var(--card);color:var(--gray);font-size:14px;white-space:nowrap;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--point);color:var(--bg);font-weight:700}
+.savedmeta{display:flex;justify-content:space-between;margin:12px 0}
+.savedgrid{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:24px 8px}
+.savedgrid li{position:relative;min-width:0}
+.savedgrid a{display:grid;gap:2px;justify-items:start}
+.savedgrid a>strong,.savedgrid a>.small{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.savedgrid a>strong{font-size:14px;line-height:20px;margin-top:8px}
+/* 좌석도의 좌석과 같은 모양: 위는 둥글고 아래는 덜 둥글다 */
+.tile{display:grid;place-items:center;width:56px;height:56px;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 8px 8px}
+.savedgrid a:hover .tile{border-color:var(--ink)}
+.tile b{font-size:18px;line-height:24px}
+/* 하트는 좌석도의 찜 표시처럼 오른쪽 위 모서리에 둔다. 누르는 넓이는 ::after로 44px까지 넓힌다 */
+.savedgrid li>button{position:absolute;left:42px;top:-10px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--point);font-size:16px;line-height:26px;text-align:center;cursor:pointer}
+.savedgrid li>button::after{content:"";position:absolute;inset:-8px}
+.savedgrid li>button:hover{border-color:var(--ink)}

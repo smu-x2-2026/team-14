@@ -26,3 +26,23 @@ export function groupSaved(list: Saved[], halls: HallName[]) {
   out.sort((a, b) => a.theater.localeCompare(b.theater, "ko") || a.name.localeCompare(b.name, "ko", { numeric: true }));
   return { groups: out, unknown };
 }
+
+export type SavedCard = { hall: string; theater: string; name: string; seat: string };
+
+// 찜한 자리를 카드 한 장씩으로 편다. 받은 순서(최근에 찜한 것이 먼저)를 그대로 둔다.
+// theaters는 고르는 버튼에 쓸 영화관 이름으로, 카드에 처음 나온 순서다.
+export function savedCards(list: Saved[], halls: HallName[]) {
+  const names = new Map(halls.map((h) => [h.id, h]));
+  const seen = new Set<string>();
+  const cards: SavedCard[] = [];
+  let unknown = 0;
+  for (const s of list) {
+    const h = names.get(s.hall);
+    if (!h) { unknown++; continue; }
+    const key = `${s.hall}/${s.seat}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    cards.push({ hall: h.id, theater: h.theater, name: h.name, seat: s.seat });
+  }
+  return { cards, theaters: [...new Set(cards.map((c) => c.theater))], unknown };
+}
