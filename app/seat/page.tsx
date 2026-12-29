@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import SeatScreen from "@/components/SeatScreen";
 import TopNav from "@/components/TopNav";
 import { KINDS, exampleReviews, findHall } from "@/lib/layouts";
+import { priceFor } from "@/lib/priceData";
 import { THEATERS, knownZone } from "@/lib/theaters";
 
 type Params = Pick<PageProps<"/seat">, "searchParams">;
@@ -62,7 +63,7 @@ async function Screen({ searchParams }: Params) {
             {theater.addr}
           </p>
         </div>
-        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS}>
+        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS} priceInfo={priceFor(theater.id, hall)}>
           <div className="bar" role="group" aria-label="상영관">
             {theater.halls.map((h) => (
               <Link

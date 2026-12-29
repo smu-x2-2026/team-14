@@ -59,7 +59,7 @@ export default function MyReviews({ userId, halls, onCount }: { userId: string; 
               <span className="myrevline">
                 <span className="one">{r.text}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                {r.photos?.[0] ? <img className="mini" src={r.photos[0].url} alt={`${r.seat} 자리에서 찍은 사진`} loading="lazy" /> : null}
+                {r.photos?.[0] ? <img className="pic48" src={r.photos[0].url} alt={`${r.seat} 자리에서 찍은 사진`} loading="lazy" /> : null}
               </span>
             </Link>
           </li>
