@@ -1,5 +1,6 @@
 -- 권한 시험: 다른 계정으로 남의 후기를 고치거나 지울 수 없는지 확인한다.
 -- 상태: 2026-12-28에 Supabase 프로젝트(seoul-film-view)에서 실행해 11가지 모두 "통과"였다.
+-- 2026-12-29에 찜한 자리 시험 12~17번을 더했다. 이 6가지는 아직 실행하지 않았다(미확인).
 -- 실행할 때 "destructive operations", "table without RLS" 경고가 뜬다. 시험용 줄과 임시 결과 표 때문이며 "Run without RLS"로 실행한다.
 -- 준비: db/schema.sql을 먼저 실행한 뒤, SQL Editor에 이 파일 전체를 붙여 넣고 실행한다.
 -- 시험용 계정 두 개(A, B)는 이 파일이 잠깐 만들었다가 끝에서 지운다.
@@ -143,7 +144,73 @@ begin
   r_no := r_no || 11; r_test := r_test || 'A가 자기 후기 지우기'::text; r_exp := r_exp || '1건 지워짐'::text; r_act := r_act || got;
   reset role;
 
-  -- 뒷정리: 시험 후기가 남아 있으면 지운다(신고는 후기와 함께 지워진다).
+  -- 찜한 자리 (12~17번)
+  -- 12. A가 자리를 찜한다 → 된다
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  begin
+    insert into public.saved_seats (hall_id, seat) values ('rls-test', 'A1');
+    got := '찜 됨';
+  exception when others then
+    got := '막힘: ' || sqlerrm;
+  end;
+  r_no := r_no || 12; r_test := r_test || 'A가 자리 찜하기'::text; r_exp := r_exp || '찜 됨'::text; r_act := r_act || got;
+  reset role;
+
+  -- 13. B가 A의 찜을 읽는다 → 0건. 14. A 이름으로 찜한다 → 막힘. 15. A의 찜을 푼다 → 0건
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  begin
+    select count(*) into n from public.saved_seats where hall_id = 'rls-test';
+    got := n || '건 보임';
+  exception when others then
+    got := '막힘: ' || sqlerrm;
+  end;
+  r_no := r_no || 13; r_test := r_test || 'B가 A의 찜 읽기'::text; r_exp := r_exp || '0건 보임'::text; r_act := r_act || got;
+  begin
+    insert into public.saved_seats (user_id, hall_id, seat) values (a, 'rls-test', 'A2');
+    got := '찜 됨';
+  exception when others then
+    got := '막힘';
+  end;
+  r_no := r_no || 14; r_test := r_test || 'B가 A 이름으로 찜하기'::text; r_exp := r_exp || '막힘'::text; r_act := r_act || got;
+  begin
+    delete from public.saved_seats where hall_id = 'rls-test';
+    get diagnostics n = row_count;
+    got := n || '건 풀림';
+  exception when others then
+    got := '막힘: ' || sqlerrm;
+  end;
+  r_no := r_no || 15; r_test := r_test || 'B가 A의 찜 풀기'::text; r_exp := r_exp || '0건 풀림'::text; r_act := r_act || got;
+  reset role;
+
+  -- 16. 로그인하지 않고 찜을 읽는다 → 막힘
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+  begin
+    select count(*) into n from public.saved_seats;
+    got := n || '건 보임';
+  exception when others then
+    got := '막힘';
+  end;
+  r_no := r_no || 16; r_test := r_test || '로그인 없이 찜 읽기'::text; r_exp := r_exp || '막힘'::text; r_act := r_act || got;
+  reset role;
+
+  -- 17. A가 자기 찜을 푼다 → 1건
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  begin
+    delete from public.saved_seats where hall_id = 'rls-test' and seat = 'A1';
+    get diagnostics n = row_count;
+    got := n || '건 풀림';
+  exception when others then
+    got := '막힘: ' || sqlerrm;
+  end;
+  r_no := r_no || 17; r_test := r_test || 'A가 자기 찜 풀기'::text; r_exp := r_exp || '1건 풀림'::text; r_act := r_act || got;
+  reset role;
+
+  -- 뒷정리: 시험 후기와 찜이 남아 있으면 지운다(신고는 후기와 함께 지워진다).
+  delete from public.saved_seats where hall_id = 'rls-test';
   delete from public.reviews where hall_id = 'rls-test';
   delete from auth.users where id in (a, b);
 

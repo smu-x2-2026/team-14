@@ -179,3 +179,22 @@ legend{padding:0;margin-bottom:8px}
 .agree input{accent-color:var(--point);width:16px;height:16px;margin:4px 0 0;flex:none}
 .own a{min-height:48px;display:inline-flex;align-items:center;color:var(--point);text-decoration:underline}
 .own:has(fieldset){display:block}
+/* 찜한 자리 */
+.seathead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.seathead .seatno{margin:0}
+.savebtn{display:inline-flex;align-items:center;flex:none;background:none;cursor:pointer}
+.savebtn:hover{border-color:var(--ink)}
+.savebtn:disabled{opacity:.6;cursor:default}
+/* 좌석도의 표시: 평점 색과 섞이지 않게 좌석 밖 모서리에 하트를 붙인다 */
+.seat.saved::after{content:"♥";position:absolute;top:-7px;right:-6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--point);font-size:9px;line-height:12px;text-align:center;font-weight:400}
+.key b.heart{display:grid;place-items:center;border-radius:50%;color:var(--point);font-size:10px;line-height:1;font-weight:400}
+.more{display:inline-flex;align-items:center;min-height:48px;color:var(--point);text-decoration:underline}
+.savedlist{display:grid;gap:0;max-width:640px}
+.savedlist article{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px}
+.savedlist h3 a{text-decoration:underline}
+.savedlist ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.savedlist li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 16px;font-weight:700}
+.savedlist li button{min-height:48px;padding:0 12px;color:var(--point);text-decoration:underline;font-weight:400;cursor:pointer}
+.mypage{display:grid;gap:32px;margin-top:16px}
+.mypage section{display:grid;gap:8px;justify-items:start}
+.mypage .savedlist{width:100%}
