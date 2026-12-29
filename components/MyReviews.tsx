@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { listMyReviews } from "@/lib/reviewsApi";
 import type { HallName } from "@/lib/saved";
+import { seatName } from "@/lib/seatFloors";
 import { dateLabel, overall, type Review } from "@/lib/seatmap";
 import { supabase } from "@/lib/supabase";
 
@@ -46,7 +47,7 @@ export default function MyReviews({ userId, halls, onCount }: { userId: string; 
           <li key={r.id}>
             <Link href={`/seat?hall=${encodeURIComponent(r.hall)}`}>
               <span className="revmeta">
-                <b>{r.seat}</b>
+                <b>{seatName(r.hall, r.seat)}</b>
                 <span className="stars">
                   <span aria-hidden="true">★</span>
                   <span className="sr">종합 </span>
@@ -59,7 +60,7 @@ export default function MyReviews({ userId, halls, onCount }: { userId: string; 
               <span className="myrevline">
                 <span className="one">{r.text}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                {r.photos?.[0] ? <img className="pic48" src={r.photos[0].url} alt={`${r.seat} 자리에서 찍은 사진`} loading="lazy" /> : null}
+                {r.photos?.[0] ? <img className="pic48" src={r.photos[0].url} alt={`${seatName(r.hall, r.seat)} 자리에서 찍은 사진`} loading="lazy" /> : null}
               </span>
             </Link>
           </li>

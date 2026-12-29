@@ -13,6 +13,7 @@ import ReviewForm from "./ReviewForm";
 import { CRITERIA, UNIT, avg, bestSeats, bySeat, dateLabel, overall, planBox, seatKind, tone } from "@/lib/seatmap";
 import { placeSpots, type Spot } from "@/lib/bestSpots";
 import { RECENT_KEY, addRecent, parseRecent } from "@/lib/recent";
+import { rowName, seatName } from "@/lib/seatFloors";
 import type { HallLayout, Review } from "@/lib/seatmap";
 import { bySeatOrder } from "@/lib/saved";
 import { bandLabel, clock } from "@/lib/prices";
@@ -312,7 +313,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     setSaving(false);
     if (!ok) return setNote(was ? "찜을 풀지 못했습니다. 잠시 뒤에 다시 해 주세요." : "찜하지 못했습니다. 잠시 뒤에 다시 해 주세요.");
     setSaved((list) => (was ? list.filter((x) => x !== seat) : [...list, seat]));
-    setNote(was ? `${seat} 자리 찜을 풀었습니다.` : `${seat} 자리를 찜했습니다.`);
+    setNote(was ? `${seatName(hall.id, seat)} 자리 찜을 풀었습니다.` : `${seatName(hall.id, seat)} 자리를 찜했습니다.`);
   };
   const editing = open && open !== "new" ? picked.find((r) => r.id === open) : undefined;
 
@@ -429,7 +430,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                     {showSpots && placed.flatMap((p) => p.bands.map((b, i) => <div className={`band-spot t${p.tone}`} key={p.tone + "-" + i} style={b} />))}
                     {hall.map.map((r) => (
                       <div className="row" key={r.L + r.y} style={{ top: box.top + r.y * UNIT }}>
-                        <i>{r.L}</i>
+                        <i>{rowName(hall.id, r.L)}</i>
                         {r.seats.map(([n, x]) => {
                           const s = r.L + n;
                           const rs = groups[s];
@@ -447,14 +448,14 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                               className={`seat${rs ? " rated" : ""}${spot ? " spot" : ""}${hall.wc.includes(s) ? " wc" : ""}${saved.includes(s) ? " saved" : ""}`}
                               style={style}
                               aria-pressed={s === seat}
-                              aria-label={`${s}${kn ? " " + kn : ""}${rs ? `, ${a.toFixed(1)}점, 후기 ${rs.length}개` : ", 후기 없음"}${spot ? `, 명당자리(${spot.say})` : ""}${saved.includes(s) ? ", 찜함" : ""}`}
+                              aria-label={`${seatName(hall.id, s)}${kn ? " " + kn : ""}${rs ? `, ${a.toFixed(1)}점, 후기 ${rs.length}개` : ", 후기 없음"}${spot ? `, 명당자리(${spot.say})` : ""}${saved.includes(s) ? ", 찜함" : ""}`}
                               onClick={() => pick(s)}
                             >
                               {n}
                             </button>
                           );
                         })}
-                        <i>{r.L}</i>
+                        <i>{rowName(hall.id, r.L)}</i>
                       </div>
                     ))}
                     {hall.exits.map(([x, y, out], i) => (
@@ -517,7 +518,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
             <div className="bar" style={{ marginTop: 8 }}>
               {best.map((b) => (
                 <button className="chip" type="button" key={b.seat} onClick={() => pick(b.seat)}>
-                  {b.seat} · {b.score.toFixed(1)}점
+                  {seatName(hall.id, b.seat)} · {b.score.toFixed(1)}점
                 </button>
               ))}
             </div>
@@ -527,7 +528,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 <div className="bar" style={{ marginTop: 8 }}>
                   {[...saved].sort(bySeatOrder).map((s) => (
                     <button className="chip" type="button" key={s} onClick={() => pick(s)}>
-                      ♥ {s}
+                      ♥ {seatName(hall.id, s)}
                     </button>
                   ))}
                 </div>
@@ -549,7 +550,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 </button>
               </div>
               <div className="seathead">
-                <div className="seatno">{seat}</div>
+                <div className="seatno">{seatName(hall.id, seat)}</div>
                 {!configured || !ready ? null : userId ? (
                   <button className="chip savebtn" type="button" aria-pressed={saved.includes(seat)} disabled={saving} onClick={toggleSaved}>
                     {saved.includes(seat) ? "♥ 찜함" : "♡ 찜하기"}
@@ -592,12 +593,12 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 <p style={{ marginTop: 8 }}>아직 후기가 없습니다. 이 자리에 앉아 보셨다면 첫 후기를 남겨 주세요.</p>
               )}
               {shots.length > 0 && (
-                <ul className="shots" aria-label={`${seat} 자리에서 본 화면, 사진 ${shots.length}장`}>
+                <ul className="shots" aria-label={`${seatName(hall.id, seat)} 자리에서 본 화면, 사진 ${shots.length}장`}>
                   {(allShots ? shots : shots.slice(0, 6)).map((p, i) => (
                     <li key={p.id}>
                       <a href={p.url} target="_blank" rel="noreferrer">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                        <img src={p.url} alt={`${seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
+                        <img src={p.url} alt={`${seatName(hall.id, seat)} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
                       </a>
                       {!allShots && i === 5 && shots.length > 6 && (
                         <button type="button" onClick={() => setAllShots(true)}>
@@ -641,7 +642,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                               <li key={p.id}>
                                 <a href={p.url} target="_blank" rel="noreferrer">
                                   {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                                  <img src={p.url} alt={`${r.seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
+                                  <img src={p.url} alt={`${seatName(hall.id, r.seat)} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
                                 </a>
                                 {r.userId === userId && (
                                   <button type="button" onClick={() => dropPhoto(r.id, p.id)}>
