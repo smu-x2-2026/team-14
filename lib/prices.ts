@@ -2,7 +2,8 @@
 // 청소년 표가 따로 없는 곳(독립영화관의 조조 등)은 teen이 없다.
 export type Price = { adult: number; teen?: number };
 // 시간대 중에는 평일에만 있는 것도 있어서(예: 심야) 값이 없을 수 있다.
-export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price | undefined>; weekend: Record<string, Price | undefined> };
+// seen은 가격표에 없어 예매 화면에서 좌석을 골라 확인한 종류. 값이 없는 칸은 "없음"이 아니라 "미확인"이다.
+export type PriceKind = { name: string; fixed: boolean; seen?: boolean; weekday: Record<string, Price | undefined>; weekend: Record<string, Price | undefined> };
 export type PriceBand = { name: string; time: string };
 export type PriceTheater = { id: string; bands: PriceBand[]; kinds: PriceKind[] };
 // 롯데시네마 자료는 가격 종류마다 관 종류(hall)가 있고, 상영관의 주된 좌석(mainSeat)과 예매 화면에서 본 추가요금(over)이 있을 수 있다.
@@ -25,6 +26,7 @@ const BY_NAME: { hall: RegExp; kind: RegExp; only: boolean }[] = [
   { hall: /SCREENX LED/, kind: /^(SCREENX )?LED\(/, only: true },
   { hall: /SCREENX/, kind: /^SCREENX\(/, only: false },
   { hall: /DOLBY ATMOS/, kind: /^DOLBY ATMOS/, only: false },
+  { hall: /CINEMA PREMIUM.*SWEETBOX/, kind: /^SWEETBOX\(/, only: false },
 ];
 
 // 좌석 종류 글자(data/seat-kinds.json)와 그 좌석의 가격 종류 이름 앞부분
@@ -35,6 +37,8 @@ const BY_SEAT: Record<string, string> = {
   R: "리클라이너(",
   L: "릴렉스시트(",
   Y: "MYBOX(",
+  U: "프리미엄석(",
+  N: "PRIVATE BOX",
 };
 
 // 이 상영관에 해당하는 2D 가격 종류. 맞는 것을 찾지 못하면 null(화면에는 미확인).
@@ -47,7 +51,7 @@ export function hallPrices(theater: PriceTheater | undefined, hall: PriceHall): 
     if (!rule.hall.test(hall.name)) continue;
     const hits = all.filter((k) => rule.kind.test(k.name));
     if (rule.only) return hits.length ? { bands: theater.bands, kinds: hits } : null;
-    // 좌석이 모두 가격을 모르는 종류(예: 프라이빗 2인석)면 상영관 이름만으로 정하지 않는다.
+    // 좌석이 모두 가격을 모르는 종류면 상영관 이름만으로 정하지 않는다.
     if (!letters.some((l) => l in BY_SEAT)) return null;
     hits.forEach((k) => picked.add(k));
   }
