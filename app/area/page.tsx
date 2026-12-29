@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import RecentHalls from "@/components/RecentHalls";
 import TheaterSearch from "@/components/TheaterSearch";
 import TopNav from "@/components/TopNav";
 import { THEATERS, ZONES, inZone, knownZone } from "@/lib/theaters";
@@ -8,6 +9,7 @@ type Params = Pick<PageProps<"/area">, "searchParams">;
 type AreaItem = { zone: string; title: string; sub: string };
 
 // 지역 화면: 이름으로 찾거나 권역을 고른다. 시안의 지역 화면을 옮겼다.
+// 갈 곳을 아는 사람이 많다고 보고 검색을 맨 위에 크게 두었다(2026-12-29).
 export default function Area({ searchParams }: Params) {
   const areas = [
     { zone: "", title: "서울 전체", sub: "모든 지역의 영화관" },
@@ -20,14 +22,13 @@ export default function Area({ searchParams }: Params) {
       <TopNav step="area" back="/" />
       <main className="band">
         <div className="in">
-          <h2>어느 지역으로 가세요?</h2>
-          <p className="small lead">
-            지역을 누르면 그곳의 영화관을 보여 드려요. 갈 곳을 정했다면 이름으로 찾아도 됩니다.
-          </p>
+          <h2>어느 영화관으로 가세요?</h2>
+          <p className="small lead">갈 곳을 정했다면 이름으로 바로 찾아보세요. 아직 못 정했다면 아래에서 지역을 골라도 됩니다.</p>
           <div className="do">
             <TheaterSearch theaters={forSearch} />
           </div>
-          <h3 className="sec">지역</h3>
+          <RecentHalls />
+          <h3 className="sec">지역으로 고르기</h3>
           <Suspense fallback={<AreaList areas={areas} />}>
             <Picked areas={areas} searchParams={searchParams} />
           </Suspense>

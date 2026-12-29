@@ -8,7 +8,7 @@ import { configured, supabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
 
 // 내가 찜한 자리 목록(마이페이지 안). 상영관별로 묶어 보여 주고, 여기서 바로 찜을 풀 수 있다.
-export default function SavedList({ halls }: { halls: HallName[] }) {
+export default function SavedList({ halls, onCount }: { halls: HallName[]; onCount?: (n: number) => void }) {
   const { ready, userId } = useAuth();
   // list: null은 아직 못 읽음(불러오는 중). fail이면 읽기 실패.
   const [list, setList] = useState<Saved[] | null>(null);
@@ -26,6 +26,11 @@ export default function SavedList({ halls }: { halls: HallName[] }) {
     }).catch(() => { if (on) setFail(true); });
     return () => { on = false; setList(null); setFail(false); };
   }, [userId]);
+  // 개수가 바뀌면 마이페이지 위쪽 숫자에 알려 준다.
+  const count = list ? new Set(list.map((x) => `${x.hall}/${x.seat}`)).size : null;
+  useEffect(() => {
+    if (count !== null) onCount?.(count);
+  }, [count, onCount]);
 
   if (!configured) return <p className="small">아직 서버에 연결하지 않아 찜한 자리를 볼 수 없습니다.</p>;
   if (!ready) return <p className="small">확인하는 중입니다.</p>;

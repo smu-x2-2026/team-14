@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { avg, bestSeats, kindNames, overall, planBox, seatKind, tone } from "./seatmap.ts";
+import { avg, bestSeats, dateLabel, kindNames, overall, planBox, seatKind, tone } from "./seatmap.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 const layouts = read("built-in-layouts.json");
@@ -10,11 +10,11 @@ const reviews = read("built-in-example-reviews.json");
 const halls = layouts.flatMap((t: { halls: unknown[] }) => t.halls);
 
 test("점수 색은 4.5, 4, 3에서 단계가 바뀐다", () => {
-  assert.equal(tone(4.5).c, "#ffebbf");
-  assert.equal(tone(4.44).c, "#f8a93a");
-  assert.equal(tone(4.46).c, "#ffebbf"); // 화면에 4.5로 보이면 4.5 단계
-  assert.equal(tone(3).c, "#b8690f");
-  assert.equal(tone(2.94).c, "#5e2f10");
+  assert.equal(tone(4.5).c, "#ffcc97");
+  assert.equal(tone(4.44).c, "#ffa95e");
+  assert.equal(tone(4.46).c, "#ffcc97"); // 화면에 4.5로 보이면 4.5 단계
+  assert.equal(tone(3).c, "#fc6500");
+  assert.equal(tone(2.94).c, "#d64101"); // 3점 미만은 가장 짙은 주황
 });
 
 test("평균: 빈 목록은 0", () => {
@@ -60,4 +60,14 @@ test("예시 후기: 점수가 높은 자리 3곳을 높은 순서로 준다", (
   const best = bestSeats(r);
   assert.equal(best.length, 3);
   assert.ok(best[0].score >= best[1].score && best[1].score >= best[2].score);
+});
+
+test("후기 날짜는 한국 시간으로 보여 준다", () => {
+  assert.equal(dateLabel("2026-12-29T03:00:00Z"), "2026.12.29");
+  assert.equal(dateLabel("2026-12-28T16:30:00Z"), "2026.12.29"); // 한국은 9시간 빠르다
+  assert.equal(dateLabel("2026-01-05T00:00:00+09:00"), "2026.01.05");
+});
+test("날짜가 없거나 틀리면 빈 글자", () => {
+  assert.equal(dateLabel(undefined), "");
+  assert.equal(dateLabel("어제"), "");
 });

@@ -116,13 +116,14 @@ p{margin:0}
 .fix .row{position:absolute;left:0;right:0;justify-content:space-between;margin:0}
 .fix .seat{position:absolute}
 .door{position:absolute;width:32px;text-align:center;font-size:11px;line-height:28px;color:var(--gray)}
-/* 평점 색: 네 단계. 로고의 붉은 주황(--point)은 여기에 쓰지 않는다 */
+/* 평점 색: 네 단계. 로고의 붉은 주황(--point)은 여기에 쓰지 않는다.
+   3점 미만만 차가운 색이다. 검은 배경에서 후기 없는 자리와 헷갈리지 않게 한다 (lib/seatmap.ts의 tone과 같은 값) */
 .seat.rated{background:var(--c);border-color:var(--c);color:var(--t);font-weight:700}
-.s4{background:#ffebbf}.s3{background:#f8a93a}.s2{background:#b8690f}.s1{background:#5e2f10}
+.s4{background:#ffcc97}.s3{background:#ffa95e}.s2{background:#fc6500}.s1{background:#d64101}
 .wc{border:2px dashed var(--ink)}
 /* 고른 좌석: 색은 그대로 두고 테두리만 두껍게. 작게 축소해도 얇아지지 않게 배율(--z)만큼 보정한다 */
 .seat[aria-pressed=true]{--w:clamp(1.5px,calc(1.2px / var(--z,1)),3px);box-shadow:0 0 0 var(--w) var(--bg),0 0 0 calc(var(--w)*3) var(--ink);z-index:1}
-.key{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 16px 0;font-size:11px;line-height:16px;color:var(--gray)}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 16px 0;font-size:12px;line-height:16px;color:var(--gray)}
 .key span{display:flex;align-items:center;gap:8px}
 .key b{width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
 .key .wc{border:2px dashed var(--ink)}
@@ -195,7 +196,84 @@ legend{padding:0;margin-bottom:8px}
 .savedlist ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .savedlist li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 16px;font-weight:700}
 .savedlist li button{min-height:48px;padding:0 12px;color:var(--point);text-decoration:underline;font-weight:400;cursor:pointer}
-.mypage{display:grid;gap:32px;margin-top:16px}
-.mypage section{display:grid;gap:8px;justify-items:start}
-.mypage section>h3{font-size:20px;line-height:28px;font-weight:700;width:100%;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.mypage .savedlist{width:100%}
+/* 화면 다듬기 (2026-12-29): 휴대폰에서 좌석도를 먼저 보이게 하고, 고른 자리의 후기를 아래에서 올라오는 창으로 보여 준다 */
+.sheettop{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sheetclose{flex:none;min-height:48px;padding:0 8px;color:var(--gray);text-decoration:underline;cursor:pointer}
+.revmeta{display:flex;align-items:center;gap:8px}
+.first{display:grid;gap:8px;padding:16px;border:1px dashed var(--line);border-radius:8px}
+/* 찜 하트: 좌석도를 축소해도 보이게 배율(--z)만큼 키운다 */
+.seat.saved::after{--h:clamp(14px,calc(12px / var(--z,1)),30px);width:var(--h);height:var(--h);top:calc(var(--h)*-.5);right:calc(var(--h)*-.45);font-size:calc(var(--h)*.64);line-height:calc(var(--h) - 2px)}
+@media(max-width:959px){
+  .side.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58svh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding:8px max(4vw,16px) 24px;box-shadow:0 -8px 32px #000c}
+  .side.sheet .tag{background:var(--bg)}
+  .work:has(.side.sheet){padding-bottom:58svh}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  h3{font-size:16px}
+  .top .back{display:none}
+  .work .bar[aria-label="상영관"]{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(max(4vw,16px)*-1);padding-inline:max(4vw,16px);scrollbar-width:none}
+  .work .bar[aria-label="상영관"] .chip{flex:none;white-space:nowrap}
+  .roombox{display:flex;flex-direction:column}
+  .roombox .facts{order:1;margin:16px 0 0}
+  .roombox .warn,.roombox .info{order:2}
+  .zoom{margin-bottom:8px}
+}
+/* 검색을 앞세운다: 이름표를 보이게 하고 칸을 크게, 테두리를 밝게 */
+.findlabel{display:block;font-size:16px;line-height:24px;font-weight:700;margin-bottom:8px}
+.find .field{min-height:56px;font-size:16px;border-color:var(--gray)}
+.find .field:focus{border-color:var(--ink)}
+.recent{margin-top:4px}
+.recenthead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.recenthead h3{font-size:13px;color:var(--gray);font-weight:400}
+.recenthead button{min-height:32px;color:var(--gray);font-size:13px;text-decoration:underline;cursor:pointer}
+.recent ul{list-style:none;margin:0 calc(max(4vw,16px)*-1);padding:0 max(4vw,16px) 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.recent li{flex:none;display:flex;align-items:center;border:1px solid var(--line);border-radius:18px;font-size:13px;line-height:20px;white-space:nowrap}
+.recent li:hover{border-color:var(--ink)}
+.recent li a{display:flex;align-items:center;min-height:34px;padding:0 2px 0 12px}
+.recent li button{min-width:32px;min-height:34px;color:var(--gray);font-size:14px;line-height:1;cursor:pointer}
+/* 후기 개수: 정보가 있는 곳이 눈에 띄게 */
+.rc{color:var(--point);font-weight:700!important}
+[aria-current] .rc{color:var(--bg)}
+.hits .rc{margin-left:8px;font-size:12px}
+/* 고른 자리의 후기: 제목과 평점, 사진 격자, 한 줄 후기 목록 (쇼핑 앱의 후기 화면 짜임을 참고했다) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.revtitle{display:flex;align-items:center;gap:8px;font-size:20px;line-height:28px;margin:8px 0 12px}
+.stars{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.stars>span:first-child{color:#ffa95e}
+.shots{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:384px}
+.shots li{position:relative}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.shots button{position:absolute;inset:0;border-radius:4px;background:#000b;color:var(--ink);font-weight:700;line-height:20px;cursor:pointer}
+.revlist .rev{gap:4px;padding:12px 0}
+.revlist .rev:last-of-type{border-bottom:1px solid var(--line)}
+.revlist .btn.wide{margin-top:16px}
+.revmeta .date{margin-left:auto}
+.revline{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0;text-align:left;cursor:pointer}
+.revline>span{flex:1}
+.one{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini{flex:none;width:48px;height:48px;object-fit:cover;border-radius:4px}
+/* 마이페이지: 가운데 얼굴 그림과 이름, 숫자 띠, 탭 (프로필 화면 두 곳의 짜임을 참고했다) */
+.mypage{max-width:560px;margin:0 auto}
+.me{display:grid;justify-items:center;gap:4px;text-align:center;padding:8px 0 24px}
+.me h2{font-size:24px;line-height:32px;margin-top:12px;overflow-wrap:anywhere}
+.avatar{display:grid;place-items:end center;width:88px;height:88px;border-radius:32px;background:var(--card);border:1px solid var(--line);color:var(--gray);overflow:hidden}
+.meacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.pill{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+.pill:hover{border-color:var(--ink)}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill:disabled{opacity:.6;cursor:default}
+.nickform{display:grid;gap:8px;width:min(320px,100%);margin-top:12px;text-align:left}
+.nickform label{font-size:13px;color:var(--gray)}
+.nickform input{min-height:48px;padding:0 16px;background:var(--bg);color:var(--ink);border:1px solid var(--gray);border-radius:8px;font-size:16px}
+.nickform div{display:flex;gap:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:16px;background:var(--card);border-radius:28px}
+.tabs button{min-height:48px;border-radius:24px;color:var(--gray);font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs b{color:var(--point);margin-left:4px}
+.mypage .savedlist{max-width:none}
+.myrevs{list-style:none;margin:0;padding:0}
+.myrevs li{border-top:1px solid var(--line)}
+.myrevs a{display:grid;gap:4px;padding:12px 0}
+.myrevs a:hover .one{text-decoration:underline}
+.myrevs .one{display:block}

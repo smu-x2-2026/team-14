@@ -22,6 +22,7 @@ export type Review = {
   text: string;
   tags: string[];
   photos?: { id: string; url: string }[]; // 후기에 붙은 사진
+  date?: string; // 쓴 날(ISO). 예시 후기에는 없다
 };
 
 export const CRITERIA = { view: "시야", sound: "음향", comfort: "편안함" } as const;
@@ -32,12 +33,23 @@ export const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a
 export const overall = (r: Review) => avg([r.s.view, r.s.sound, r.s.comfort].map((n) => +n || 0));
 
 // 화면에 보이는 소수 첫째 자리 점수로 색 단계를 나눈다.
+// 네 단계 모두 주황 계열이고, 점수가 높을수록 밝다. 가장 낮은 단계도 검은 배경에서 후기 없는 자리와 헷갈리지 않을 만큼 밝다.
+// 색 구분이 어려운 사람을 위해 좌석 칸에 점수 숫자도 함께 읽어 준다(aria-label).
 export function tone(n: number) {
   n = +n.toFixed(1);
-  if (n >= 4.5) return { c: "#ffebbf", t: "#050303" };
-  if (n >= 4) return { c: "#f8a93a", t: "#050303" };
-  if (n >= 3) return { c: "#b8690f", t: "#050303" };
-  return { c: "#5e2f10", t: "#fff" };
+  if (n >= 4.5) return { c: "#ffcc97", t: "#050303" };
+  if (n >= 4) return { c: "#ffa95e", t: "#050303" };
+  if (n >= 3) return { c: "#fc6500", t: "#050303" };
+  return { c: "#d64101", t: "#050303" };
+}
+
+// 후기 쓴 날을 "2026.12.29" 꼴로 보여 준다. 한국 시간 기준. 날짜가 없거나 틀리면 빈 글자.
+export function dateLabel(iso?: string) {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t)) return "";
+  const d = new Date(t + 9 * 3600 * 1000);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}.${two(d.getUTCMonth() + 1)}.${two(d.getUTCDate())}`;
 }
 
 // 좌석별로 후기를 모은다.
