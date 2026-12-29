@@ -10,11 +10,13 @@ import type { ReviewInput } from "@/lib/reviewForm";
 import { configured, supabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
 import ReviewForm from "./ReviewForm";
-import { CRITERIA, UNIT, avg, bestSeats, bySeat, dateLabel, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
+import { CRITERIA, UNIT, avg, bestSeats, bySeat, dateLabel, overall, planBox, seatKind, tone } from "@/lib/seatmap";
+import { placeSpots, type Spot } from "@/lib/bestSpots";
 import { RECENT_KEY, addRecent, parseRecent } from "@/lib/recent";
+import { rowName, seatName } from "@/lib/seatFloors";
 import type { HallLayout, Review } from "@/lib/seatmap";
 import { bySeatOrder } from "@/lib/saved";
-import { bandLabel, clock, mainPrice, won } from "@/lib/prices";
+import { bandLabel, clock } from "@/lib/prices";
 import type { PriceInfo } from "@/lib/priceData";
 
 type Props = {
@@ -23,13 +25,15 @@ type Props = {
   examples: Review[]; // 실제 후기가 하나도 없을 때 보여 줄 예시
   kinds: Record<string, string>;
   priceInfo: PriceInfo | null; // 이 상영관의 관람가격과 출처. 없으면 미확인으로 보여 준다
+  spots: Spot[]; // 조사해 둔 명당자리. 없는 상영관은 비어 있고 버튼도 나오지 않는다
+  spotsOn: boolean; // 첫 화면의 명당자리 목록에서 왔으면 켠 채로 시작한다
   children: ReactNode; // 상영관 버튼 줄
 };
 
 const ZMAX = 2;
 
 // 상영관·좌석 화면의 움직이는 부분: 좌석도(확대, 축소)와 고른 좌석의 후기.
-export default function SeatScreen({ theaterName, hall, examples, kinds, priceInfo, children }: Props) {
+export default function SeatScreen({ theaterName, hall, examples, kinds, priceInfo, spots, spotsOn, children }: Props) {
   const [seat, setSeat] = useState<string | null>(null);
   const { ready, userId } = useAuth();
   const here = usePathname() + "?" + useSearchParams().toString();
@@ -43,6 +47,8 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
   const [allShots, setAllShots] = useState(false); // 사진을 6장 넘게 모두 보기
   const [allRevs, setAllRevs] = useState(false); // 후기를 3개 넘게 모두 보기
   const [wide, setWide] = useState<string | null>(null); // 펼쳐 본 후기 id
+  const [showSpots, setShowSpots] = useState(spotsOn); // 명당자리를 켰는지
+  const [openSpot, setOpenSpot] = useState<number | null>(null); // 이유를 펼친 명당자리의 색 번호
   const formBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,9 +107,9 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
 
   const groups = bySeat(reviews);
   const box = planBox(hall);
-  const names = kindNames(hall, kinds);
   const price = priceInfo?.price;
-  const main = price && mainPrice(price);
+  const placed = placeSpots(hall, spots);
+  const spotOf = new Map(showSpots ? placed.flatMap((p) => p.ids.map((s) => [s, p] as const)) : []);
 
   // 좌석도 크기: 처음에는 전체가 보이게 맞추고, 그 뒤로 확대, 축소한다. 시안의 동작을 그대로 옮겼다.
   useEffect(() => {
@@ -132,13 +138,13 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       setHint(
         coarse.matches
           ? small()
-            ? "보고 싶은 자리를 누르거나 두 손가락으로 벌리면 확대됩니다."
+            ? "보고 싶은 자리를 누르면 확대돼요."
             : Z.fit
-              ? "두 손가락으로 벌리면 확대됩니다. 좌석을 누르면 후기가 나옵니다."
-              : "밀어서 옮기고, 두 손가락으로 크기를 바꿀 수 있습니다."
+              ? "좌석을 누르면 후기가 나와요. 두 손가락으로 벌리면 확대돼요."
+              : "밀어서 옮기고, 두 손가락으로 크기를 바꿔요."
           : Z.fit
-            ? "좌석도 위에서 스크롤하면 확대됩니다. 좌석을 누르면 후기가 나옵니다."
-            : "스크롤로 확대, 축소하고 끌어서 옮길 수 있습니다.",
+            ? "좌석을 누르면 후기가 나와요. 스크롤하면 확대돼요."
+            : "스크롤로 확대, 축소하고 끌어서 옮겨요.",
       );
       labels();
     };
@@ -146,8 +152,9 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       if (!c.clientWidth) return false;
       Z.W = p.offsetWidth;
       Z.H = p.offsetHeight;
-      Z.min = Math.min(1, c.clientWidth / Z.W, Math.max(260, Math.min(innerHeight * 0.78, 740)) / Z.H);
-      c.style.height = coarse.matches ? "" : Math.min(Math.max(380, Math.ceil(Z.H * Z.min)), Math.min(innerHeight * 0.8, 760)) + "px";
+      // clientWidth는 반올림한 값이라 실제 폭보다 클 수 있다. 1만큼 빼서 가로 스크롤 막대가 생기지 않게 한다.
+      Z.min = Math.min(1, (c.clientWidth - 1) / Z.W, Math.max(260, Math.min(innerHeight * 0.78, 740)) / Z.H);
+      c.style.height = coarse.matches ? "" : Math.min(Math.max(300, Math.ceil(Z.H * Z.min) + 16), Math.min(innerHeight * 0.8, 760)) + "px";
       return true;
     };
     const center = () => {
@@ -163,7 +170,12 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     const o = { signal: off.signal };
     const active = { signal: off.signal, passive: false } as const;
     c.addEventListener("scroll", labels, o);
-    addEventListener("resize", () => { if (measure()) setZ(Z.fit ? Z.min : Z.s); }, o);
+    const refit = () => { if (measure()) setZ(Z.fit ? Z.min : Z.s); };
+    addEventListener("resize", refit, o);
+    // 목록이 펼쳐져 페이지 스크롤 막대가 생기면 창 크기는 그대로여도 폭이 줄어든다. 그때도 다시 맞춘다.
+    let wide0 = c.offsetWidth;
+    const watch = new ResizeObserver(() => { if (c.offsetWidth !== wide0) { wide0 = c.offsetWidth; refit(); } });
+    watch.observe(c);
     // 좌석이 너무 작게 보일 때 누르면, 고르는 대신 그 자리를 확대한다.
     c.addEventListener("click", (e) => {
       if (e.detail && small()) {
@@ -226,7 +238,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       }
     }, active);
     c.addEventListener("touchend", (e) => { if (e.touches.length < 2) d0 = 0; }, o);
-    return () => off.abort();
+    return () => { off.abort(); watch.disconnect(); };
   }, [hall.id]);
 
   const pick = (s: string) => {
@@ -236,6 +248,8 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     setAllShots(false);
     setAllRevs(false);
     setWide(null);
+    const spot = spotOf.get(s);
+    if (spot) setOpenSpot(spot.tone); // 명당자리를 고르면 그 이유도 펼쳐 둔다
     // 좁은 화면에서는 후기가 아래에서 올라오는 창으로 나온다. 좌석도가 창 위에 보이도록 올려 준다.
     if (innerWidth < 960)
       scroller.current?.closest(".room")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
@@ -299,7 +313,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     setSaving(false);
     if (!ok) return setNote(was ? "찜을 풀지 못했습니다. 잠시 뒤에 다시 해 주세요." : "찜하지 못했습니다. 잠시 뒤에 다시 해 주세요.");
     setSaved((list) => (was ? list.filter((x) => x !== seat) : [...list, seat]));
-    setNote(was ? `${seat} 자리 찜을 풀었습니다.` : `${seat} 자리를 찜했습니다.`);
+    setNote(was ? `${seatName(hall.id, seat)} 자리 찜을 풀었습니다.` : `${seatName(hall.id, seat)} 자리를 찜했습니다.`);
   };
   const editing = open && open !== "new" ? picked.find((r) => r.id === open) : undefined;
 
@@ -308,36 +322,20 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       <div>
         {children}
         <div className="roombox">
-          <dl className="facts">
-            <div>
-              <dt>좌석</dt>
-              <dd>
-                {hall.total}석{names.length > 0 && <span> · {names.join(", ")}</span>}
-              </dd>
-            </div>
-            <div>
-              <dt>가격</dt>
-              <dd>
-                {main ? (
-                  <>
-                    평일 {won(main.weekday)} · 주말 {won(main.weekend)}
-                    <span>
-                      {" "}
-                      · {main.kind}
-                      {main.more > 0 && ` 외 ${main.more}종`}, 성인 기준
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    미확인 <span>· 가격 자료를 아직 넣지 않았어요</span>
-                  </>
-                )}
-              </dd>
-            </div>
-          </dl>
+          {/* 가격은 "가격 보기"에서 보여 준다. 자료가 없을 때만 미확인이라고 적는다 */}
+          {!price && (
+            <dl className="facts">
+              <div>
+                <dt>가격</dt>
+                <dd>
+                  미확인 <span>· 가격 자료를 아직 넣지 않았어요</span>
+                </dd>
+              </div>
+            </dl>
+          )}
           {price && (
             <details className="prices">
-              <summary>시간대별 가격 보기</summary>
+              <summary>가격 보기</summary>
               <p className="small">
                 {priceInfo?.indie
                   ? "윗줄은 일반, 아랫줄은 청소년 가격(원)입니다. 아랫줄이 없으면 청소년 표가 따로 없는 곳이에요. 평일은 월~목, 주말은 토·일과 공휴일입니다."
@@ -355,7 +353,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                   </thead>
                   <tbody>
                     {price.bands
-                      .filter((b) => b.name in k.weekday || b.name in k.weekend)
+                      .filter((b) => k.seen || b.name in k.weekday || b.name in k.weekend)
                       .map((b) => (
                         <tr key={b.name}>
                           <th scope="row">
@@ -371,7 +369,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                                   {v.teen !== undefined && <span>{v.teen.toLocaleString("ko-KR")}</span>}
                                 </>
                               ) : (
-                                priceInfo?.indie ? "미확인" : "없음"
+                                priceInfo?.indie || k.seen ? "미확인" : "없음"
                               )}
                             </td>
                           ))}
@@ -395,20 +393,27 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                         ? "맨 앞줄은 1,000원 낮을 수 있어요. 광음 상영, ATMOS 상영이라고 적힌 가격은 예매 화면에서 본 추가요금을 더한 금액이고, 같은 상영관에서도 광음·ATMOS가 아닌 영화는 그만큼 낮아요. 할인과 3D는"
                         : "일부 좌석과 할인, 3D는"}{" "}
                     다를 수 있으니 예매할 때 꼭 확인해 주세요.
+                    {price.kinds.some((k) => k.seen) && " 프리미엄석과 PRIVATE BOX는 가격표에 없어 예매 화면에서 본 가격만 적었어요."}
                   </>
                 )}
               </p>
             </details>
           )}
-          <p className="where">위쪽이 스크린(앞)이고, 아래로 갈수록 뒷줄이에요.</p>
           <div className="room">
             <div className="zoom">
               <p className="small" role="status">
                 {hint}
               </p>
-              <button className="btn" type="button" hidden={fit} onClick={() => centerRef.current()}>
-                한눈에 보기
-              </button>
+              <div className="zoombtns">
+                <button className="btn" type="button" hidden={fit} onClick={() => centerRef.current()}>
+                  한눈에 보기
+                </button>
+                {placed.length > 0 && (
+                  <button className={showSpots ? "btn" : "btn main"} type="button" onClick={() => setShowSpots(!showSpots)}>
+                    {showSpots ? "명당자리 숨기기" : "명당자리 보기"}
+                  </button>
+                )}
+              </div>
             </div>
             <div
               className={fit ? "scroll" : "scroll zin"}
@@ -421,14 +426,17 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 <div className="plan" ref={plan}>
                   <div className="screen">스크린 (앞)</div>
                   <div className="fix" style={{ width: box.width, height: box.height }}>
+                    {/* 명당자리: 좌석 뒤에 색 띠를 깐다 */}
+                    {showSpots && placed.flatMap((p) => p.bands.map((b, i) => <div className={`band-spot t${p.tone}`} key={p.tone + "-" + i} style={b} />))}
                     {hall.map.map((r) => (
                       <div className="row" key={r.L + r.y} style={{ top: box.top + r.y * UNIT }}>
-                        <i>{r.L}</i>
+                        <i>{rowName(hall.id, r.L)}</i>
                         {r.seats.map(([n, x]) => {
                           const s = r.L + n;
                           const rs = groups[s];
                           const a = rs ? avg(rs.map(overall)) : 0;
                           const q = rs ? tone(a) : null;
+                          const spot = spotOf.get(s);
                           const kn = seatKind(hall, s, kinds);
                           const style: CSSProperties & Record<string, string | number> = { left: box.pad + x * UNIT };
                           if (hall.wide.includes(s)) style.width = 60;
@@ -437,17 +445,17 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                             <button
                               key={s}
                               type="button"
-                              className={`seat${rs ? " rated" : ""}${hall.wc.includes(s) ? " wc" : ""}${saved.includes(s) ? " saved" : ""}`}
+                              className={`seat${rs ? " rated" : ""}${spot ? " spot" : ""}${hall.wc.includes(s) ? " wc" : ""}${saved.includes(s) ? " saved" : ""}`}
                               style={style}
                               aria-pressed={s === seat}
-                              aria-label={`${s}${kn ? " " + kn : ""}${rs ? `, ${a.toFixed(1)}점, 후기 ${rs.length}개` : ", 후기 없음"}${saved.includes(s) ? ", 찜함" : ""}`}
+                              aria-label={`${seatName(hall.id, s)}${kn ? " " + kn : ""}${rs ? `, ${a.toFixed(1)}점, 후기 ${rs.length}개` : ", 후기 없음"}${spot ? `, 명당자리(${spot.say})` : ""}${saved.includes(s) ? ", 찜함" : ""}`}
                               onClick={() => pick(s)}
                             >
                               {n}
                             </button>
                           );
                         })}
-                        <i>{r.L}</i>
+                        <i>{rowName(hall.id, r.L)}</i>
                       </div>
                     ))}
                     {hall.exits.map(([x, y, out], i) => (
@@ -459,12 +467,29 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 </div>
               </div>
             </div>
+            {showSpots && (
+              <ul className="spots" aria-label="명당자리">
+                {placed.map((p) => (
+                  <li className={`t${p.tone}`} key={p.tone}>
+                    <button type="button" aria-expanded={openSpot === p.tone} onClick={() => setOpenSpot(openSpot === p.tone ? null : p.tone)}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                        <path d="M21 11v10H3V3h13M8 11l4 4L22 4" />
+                      </svg>
+                      <span>
+                        {p.say} <b>{p.title}</b>
+                      </span>
+                    </button>
+                    {openSpot === p.tone && <p>{p.why}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="key">
               <span><b className="s4" />4.5점 이상</span>
               <span><b className="s3" />4점대</span>
               <span><b className="s2" />3점대</span>
               <span><b className="s1" />3점 미만</span>
-              <span><b />후기 없음</span>
+              <span><b className="none" />후기 없음</span>
               <span><b className="wc" />휠체어석</span>
               {saved.length > 0 && <span><b className="heart">♥</b>내가 찜한 자리</span>}
             </div>
@@ -482,19 +507,18 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
         {!seat ? (
           <div>
             <h2>좌석을 골라 주세요</h2>
-            <p style={{ margin: "8px 0 16px" }}>좌석을 누르면 후기를 보고 직접 남길 수 있습니다.</p>
             {best.length ? (
-              <h3>종합 점수가 높은 자리</h3>
+              <>
+                <p style={{ margin: "8px 0 16px" }}>좌석을 누르면 후기를 보고 직접 남길 수 있습니다.</p>
+                <h3>종합 점수가 높은 자리</h3>
+              </>
             ) : (
-              <div className="first">
-                <h3>첫 후기를 기다리고 있어요</h3>
-                <p className="small">이 상영관에는 아직 후기가 없습니다. 앉아 본 자리를 좌석도에서 누르고 후기를 남겨 주세요. 다음 사람이 자리를 고를 때 도움이 됩니다.</p>
-              </div>
+              <p style={{ marginTop: 8 }}>아직 후기가 없어요. 첫 후기를 남겨 주세요.</p>
             )}
             <div className="bar" style={{ marginTop: 8 }}>
               {best.map((b) => (
                 <button className="chip" type="button" key={b.seat} onClick={() => pick(b.seat)}>
-                  {b.seat} · {b.score.toFixed(1)}점
+                  {seatName(hall.id, b.seat)} · {b.score.toFixed(1)}점
                 </button>
               ))}
             </div>
@@ -504,7 +528,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 <div className="bar" style={{ marginTop: 8 }}>
                   {[...saved].sort(bySeatOrder).map((s) => (
                     <button className="chip" type="button" key={s} onClick={() => pick(s)}>
-                      ♥ {s}
+                      ♥ {seatName(hall.id, s)}
                     </button>
                   ))}
                 </div>
@@ -526,7 +550,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 </button>
               </div>
               <div className="seathead">
-                <div className="seatno">{seat}</div>
+                <div className="seatno">{seatName(hall.id, seat)}</div>
                 {!configured || !ready ? null : userId ? (
                   <button className="chip savebtn" type="button" aria-pressed={saved.includes(seat)} disabled={saving} onClick={toggleSaved}>
                     {saved.includes(seat) ? "♥ 찜함" : "♡ 찜하기"}
@@ -569,12 +593,12 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 <p style={{ marginTop: 8 }}>아직 후기가 없습니다. 이 자리에 앉아 보셨다면 첫 후기를 남겨 주세요.</p>
               )}
               {shots.length > 0 && (
-                <ul className="shots" aria-label={`${seat} 자리에서 본 화면, 사진 ${shots.length}장`}>
+                <ul className="shots" aria-label={`${seatName(hall.id, seat)} 자리에서 본 화면, 사진 ${shots.length}장`}>
                   {(allShots ? shots : shots.slice(0, 6)).map((p, i) => (
                     <li key={p.id}>
                       <a href={p.url} target="_blank" rel="noreferrer">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                        <img src={p.url} alt={`${seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
+                        <img src={p.url} alt={`${seatName(hall.id, seat)} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
                       </a>
                       {!allShots && i === 5 && shots.length > 6 && (
                         <button type="button" onClick={() => setAllShots(true)}>
@@ -618,7 +642,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                               <li key={p.id}>
                                 <a href={p.url} target="_blank" rel="noreferrer">
                                   {/* eslint-disable-next-line @next/next/no-img-element -- 저장소 주소가 설정마다 달라 기본 img를 쓴다 */}
-                                  <img src={p.url} alt={`${r.seat} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
+                                  <img src={p.url} alt={`${seatName(hall.id, r.seat)} 자리에서 찍은 사진 ${i + 1}`} loading="lazy" />
                                 </a>
                                 {r.userId === userId && (
                                   <button type="button" onClick={() => dropPhoto(r.id, p.id)}>

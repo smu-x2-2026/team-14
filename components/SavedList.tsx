@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { savedCards, type HallName, type Saved } from "@/lib/saved";
 import { listSaved, unsaveSeat } from "@/lib/savedApi";
+import { floorName, rowName, seatName } from "@/lib/seatFloors";
 import { configured, supabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
 
@@ -59,7 +60,7 @@ export default function SavedList({ halls, onCount }: { halls: HallName[]; onCou
     const ok = await unsaveSeat(sb, hall, seat).catch(() => false);
     if (!ok) return setNote("찜을 풀지 못했습니다. 잠시 뒤에 다시 해 주세요.");
     setList((l) => (l ?? []).filter((x) => !(x.hall === hall && x.seat === seat)));
-    setNote(`${seat} 자리 찜을 풀었습니다.`);
+    setNote(`${seatName(hall, seat)} 자리 찜을 풀었습니다.`);
   };
 
   return (
@@ -97,12 +98,13 @@ export default function SavedList({ halls, onCount }: { halls: HallName[]; onCou
               <li key={`${c.hall}/${c.seat}`}>
                 <Link href={`/seat?hall=${encodeURIComponent(c.hall)}`}>
                   <span className="tile">
-                    <b>{c.seat}</b>
+                    {/* 칸이 작아서 줄과 번호만 적고, 층은 상영관 이름 옆에 적는다 */}
+                    <b>{rowName(c.hall, c.seat[0]) + c.seat.slice(1)}</b>
                   </span>
                   <strong>{c.theater}</strong>
-                  <span className="small">{c.name}</span>
+                  <span className="small">{[c.name, floorName(c.hall, c.seat)].filter(Boolean).join(" · ")}</span>
                 </Link>
-                <button type="button" aria-label={`${c.theater} ${c.name} ${c.seat} 찜 풀기`} onClick={() => drop(c.hall, c.seat)}>
+                <button type="button" aria-label={`${c.theater} ${c.name} ${seatName(c.hall, c.seat)} 찜 풀기`} onClick={() => drop(c.hall, c.seat)}>
                   ♥
                 </button>
               </li>
