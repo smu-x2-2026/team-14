@@ -1,14 +1,21 @@
-// 관람가격 자료. 서버에서만 읽고, 화면에는 고른 상영관의 가격만 보낸다. 지금은 CGV만 있다.
+// 관람가격 자료. 서버에서만 읽고, 화면에는 고른 상영관의 가격만 보낸다. 지금은 CGV와 메가박스가 있다.
 import cgv from "@/data/cgv-prices.json";
-import { hallPrices } from "./prices";
-import type { PriceTheater } from "./prices";
+import mega from "@/data/megabox-prices.json";
+import { hallPrices, megaHallPrices } from "./prices";
+import type { HallPrice, PriceTheater } from "./prices";
 import type { HallLayout } from "./seatmap";
 
-const THEATERS = cgv.theaters as unknown as PriceTheater[];
+const CGV = cgv.theaters as unknown as PriceTheater[];
+const MEGA = mega.theaters as unknown as PriceTheater[];
 
-// 가격을 확인한 날짜 (예: 2026-12-29)
-export const PRICE_DATE: string = cgv.checkedAt;
+// 화면에 보낼 가격과 출처. from은 가격을 읽은 곳, date는 확인한 날짜(예: 2026-12-29)
+export type PriceInfo = { price: HallPrice; from: "CGV" | "메가박스"; date: string };
 
 // 그 상영관의 가격. 자료가 없거나 맞는 가격을 찾지 못하면 null.
-export const priceFor = (theaterId: string, hall: HallLayout) =>
-  hallPrices(THEATERS.find((t) => t.id === theaterId), hall);
+export function priceFor(theaterId: string, hall: HallLayout): PriceInfo | null {
+  const c = hallPrices(CGV.find((t) => t.id === theaterId), hall);
+  if (c) return { price: c, from: "CGV", date: cgv.checkedAt };
+  const m = megaHallPrices(MEGA.find((t) => t.id === theaterId), hall);
+  if (m) return { price: m, from: "메가박스", date: mega.checkedAt };
+  return null;
+}
