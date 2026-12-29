@@ -4,6 +4,8 @@ export type Price = { adult: number; teen: number };
 export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price | undefined>; weekend: Record<string, Price | undefined> };
 export type PriceBand = { name: string; time: string };
 export type PriceTheater = { id: string; bands: PriceBand[]; kinds: PriceKind[] };
+// 롯데시네마 자료는 가격 종류마다 관 종류(hall)가 있고, 상영관의 주된 좌석(mainSeat)과 예매 화면에서 본 추가요금(over)이 있을 수 있다.
+export type LotteTheater = Omit<PriceTheater, "kinds"> & { kinds: (PriceKind & { hall: string })[]; mainSeat?: Record<string, string>; surcharge?: string; over?: Record<string, { add: number; label: string }> };
 export type HallPrice = { bands: PriceBand[]; kinds: PriceKind[] };
 type PriceHall = { name: string; kind: Record<string, string> };
 
@@ -112,6 +114,64 @@ export function megaHallPrices(theater: PriceTheater | undefined, hall: PriceHal
   if (!letters.has("G")) {
     const seat = (k: PriceKind) => Object.keys(MEGA_SEAT_WORDS).some((word) => k.name.includes(word));
     kinds = [...kinds.filter(seat), ...kinds.filter((k) => !seat(k))];
+    // LE RECLINER의 "리클라이너석 2D"는 "2D"와 금액이 모두 같으면 한 번만 보여 준다. 이름에 같은 말이 두 번 나오기 때문이다.
+    const money = (k: PriceKind) => JSON.stringify([k.weekday, k.weekend]);
+    kinds = kinds.filter(
+      (k) => !/RECLINER.*리클라이너석/.test(k.name) || !kinds.some((o) => o.name === k.name.replace("리클라이너석 ", "") && money(o) === money(k)),
+    );
   }
   return kinds.length ? { bands: theater.bands, kinds } : null;
+}
+
+// ── 롯데시네마 ──
+// 상영관 이름에 이 낱말이 있으면 가격표의 그 관 종류를 쓴다. 위에서부터 처음 맞는 것만 쓰고, 없으면 일반관이다.
+const LOTTE_BY_NAME: { hall: RegExp; group: string }[] = [
+  { hall: /샤롯데 프라이빗/, group: "샤롯데 프라이빗" },
+  { hall: /샤롯데/, group: "샤롯데" },
+  { hall: /수퍼LED/, group: "수퍼LED(일반)" },
+  { hall: /광음LED/, group: "광음LED" },
+  { hall: /광음시네마/, group: "광음시네마" },
+  { hall: /수퍼플렉스/, group: "수퍼플렉스" },
+  { hall: /수퍼MX4D/, group: "수퍼MX4D" },
+  { hall: /씨네살롱/, group: "씨네살롱" },
+  { hall: /씨네패밀리/, group: "씨네패밀리" },
+  { hall: /리클라이너/, group: "리클라이너" },
+];
+const LOTTE_PLAIN = "2D 일반석";
+
+// 롯데시네마 상영관의 2D 가격 종류. 맞는 것을 찾지 못하면 null(화면에는 미확인).
+export function lotteHallPrices(theater: LotteTheater | undefined, hall: PriceHall): HallPrice | null {
+  if (!theater) return null;
+  const group = LOTTE_BY_NAME.find((x) => x.hall.test(hall.name))?.group ?? "일반관";
+  const all = theater.kinds.filter((k) => k.hall === group && !k.name.includes("3D"));
+  const letters = new Set(Object.values(hall.kind || {}));
+  // 그 상영관의 주된 좌석: 자료에 적힌 것, 없으면 좌석 배치의 리클라이너석, 그것도 아니면 일반석
+  const no = hall.name.match(/^\d+관/)?.[0];
+  let seat = (no && theater.mainSeat?.[no]) || (letters.has("R") ? "리클라이너" : "일반석");
+  if (!all.some((k) => k.name.includes(seat))) seat = "일반석";
+  let kinds: typeof all;
+  if (seat === "일반석") {
+    // 일반석 상영관: 일반석 가격, 그리고 2인석이 있으면 커플석 가격
+    kinds = all.filter((k) => k.name === LOTTE_PLAIN || (letters.has("I") && k.name.includes("cineCouple")));
+    if (!kinds.length) kinds = all;
+  } else {
+    // 일반석이 없는 상영관: 주된 좌석의 가격을 먼저, 일반석 가격은 뺀다
+    const rest = all.filter((k) => k.name !== LOTTE_PLAIN);
+    kinds = [...rest.filter((k) => k.name.includes(seat)), ...rest.filter((k) => !k.name.includes(seat))];
+  }
+  if (!kinds.length) return null;
+  // 광음·ATMOS 상영관은 예매 화면에서 본 추가요금을 더해 예매 화면 금액으로 보여 준다.
+  const over = theater.over?.[group];
+  const plus = (m: Record<string, Price | undefined>) =>
+    Object.fromEntries(Object.entries(m).map(([b, v]) => [b, v && over ? { adult: v.adult + over.add, teen: v.teen + over.add } : v]));
+  // 일반관이 아니면 가격 종류 이름 앞에 관 종류를 붙여 보여 준다. 이름에 이미 같은 말이 있으면(2D 리클라이너) 붙이지 않는다.
+  return {
+    bands: theater.bands,
+    kinds: kinds.map(({ hall: h, ...k }) => ({
+      ...k,
+      name: (h === "일반관" || k.name.includes(h) ? k.name : `${h} ${k.name}`) + (over ? ` (${over.label})` : ""),
+      weekday: plus(k.weekday),
+      weekend: plus(k.weekend),
+    })),
+  };
 }
