@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import reasonList from "@/data/report-reasons.json";
+import { listSaved, saveSeat, unsaveSeat } from "@/lib/savedApi";
 import { addPhotos, addReview, editReview, listReviews, removePhoto, removePhotoFiles, removeReview, reportReview } from "@/lib/reviewsApi";
 import type { ReviewInput } from "@/lib/reviewForm";
 import { configured, supabase } from "@/lib/supabase";
@@ -11,6 +12,7 @@ import { useAuth } from "./AuthProvider";
 import ReviewForm from "./ReviewForm";
 import { CRITERIA, UNIT, avg, bestSeats, bySeat, kindNames, overall, planBox, seatKind, tone } from "@/lib/seatmap";
 import type { HallLayout, Review } from "@/lib/seatmap";
+import { bySeatOrder } from "@/lib/saved";
 import { bandLabel, clock, mainPrice, won } from "@/lib/prices";
 import type { PriceInfo } from "@/lib/priceData";
 
@@ -49,6 +51,17 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     }).catch(() => { if (on) setLoadFail(true); }); // KEY 모양이 틀리면 요청 자체가 실패한다
     return () => { on = false; };
   }, [hall.id]);
+
+  // 이 상영관에서 내가 찜한 자리. 로그인하지 않았거나 못 읽었으면 비어 있다.
+  const [saved, setSaved] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    const sb = supabase();
+    if (!sb || !userId) return;
+    let on = true;
+    listSaved(sb, hall.id).then((list) => { if (on && list) setSaved(list.map((x) => x.seat)); }).catch(() => {});
+    return () => { on = false; setSaved([]); };
+  }, [hall.id, userId]);
 
   const reviews = real && real.length ? real : examples;
   const [hint, setHint] = useState("");
@@ -244,6 +257,17 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
     setNote(res === "ok" ? "신고를 받았습니다. 조원이 확인하겠습니다." : res === "again" ? "이미 신고한 후기입니다." : "신고하지 못했습니다. 잠시 뒤에 다시 해 주세요.");
     if (res !== "fail") { setReporting(null); setReason(""); }
   };
+  const toggleSaved = async () => {
+    const sb = supabase();
+    if (!sb || !seat || saving) return;
+    const was = saved.includes(seat);
+    setSaving(true);
+    const ok = await (was ? unsaveSeat(sb, hall.id, seat) : saveSeat(sb, hall.id, seat)).catch(() => false);
+    setSaving(false);
+    if (!ok) return setNote(was ? "찜을 풀지 못했습니다. 잠시 뒤에 다시 해 주세요." : "찜하지 못했습니다. 잠시 뒤에 다시 해 주세요.");
+    setSaved((list) => (was ? list.filter((x) => x !== seat) : [...list, seat]));
+    setNote(was ? `${seat} 자리 찜을 풀었습니다.` : `${seat} 자리를 찜했습니다.`);
+  };
   const editing = open && open !== "new" ? picked.find((r) => r.id === open) : undefined;
 
   return (
@@ -380,10 +404,10 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                             <button
                               key={s}
                               type="button"
-                              className={`seat${rs ? " rated" : ""}${hall.wc.includes(s) ? " wc" : ""}`}
+                              className={`seat${rs ? " rated" : ""}${hall.wc.includes(s) ? " wc" : ""}${saved.includes(s) ? " saved" : ""}`}
                               style={style}
                               aria-pressed={s === seat}
-                              aria-label={`${s}${kn ? " " + kn : ""}${rs ? `, ${a.toFixed(1)}점, 후기 ${rs.length}개` : ", 후기 없음"}`}
+                              aria-label={`${s}${kn ? " " + kn : ""}${rs ? `, ${a.toFixed(1)}점, 후기 ${rs.length}개` : ", 후기 없음"}${saved.includes(s) ? ", 찜함" : ""}`}
                               onClick={() => pick(s)}
                             >
                               {n}
@@ -409,6 +433,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
               <span><b className="s1" />3점 미만</span>
               <span><b />후기 없음</span>
               <span><b className="wc" />휠체어석</span>
+              {saved.length > 0 && <span><b className="heart">♥</b>내가 찜한 자리</span>}
             </div>
           </div>
           <p className="warn">
@@ -437,6 +462,21 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 </button>
               ))}
             </div>
+            {saved.length > 0 && (
+              <>
+                <h3>이 상영관에서 찜한 자리</h3>
+                <div className="bar" style={{ marginTop: 8 }}>
+                  {[...saved].sort(bySeatOrder).map((s) => (
+                    <button className="chip" type="button" key={s} onClick={() => pick(s)}>
+                      ♥ {s}
+                    </button>
+                  ))}
+                </div>
+                <Link className="more" href="/my">
+                  마이페이지에서 모두 보기
+                </Link>
+              </>
+            )}
           </div>
         ) : (
           <>
@@ -444,7 +484,18 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
               <p>
                 {theaterName} {hall.name}
               </p>
-              <div className="seatno">{seat}</div>
+              <div className="seathead">
+                <div className="seatno">{seat}</div>
+                {!configured || !ready ? null : userId ? (
+                  <button className="chip savebtn" type="button" aria-pressed={saved.includes(seat)} disabled={saving} onClick={toggleSaved}>
+                    {saved.includes(seat) ? "♥ 찜함" : "♡ 찜하기"}
+                  </button>
+                ) : (
+                  <Link className="chip savebtn" href={`/login?next=${encodeURIComponent(here)}`}>
+                    ♡ 로그인하고 찜하기
+                  </Link>
+                )}
+              </div>
               {seatKind(hall, seat, kinds) && <p className="small">{seatKind(hall, seat, kinds)}</p>}
               {picked.length ? (
                 (Object.keys(CRITERIA) as (keyof typeof CRITERIA)[]).map((k) => {

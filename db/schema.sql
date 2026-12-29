@@ -159,3 +159,29 @@ create policy "seat-photos: 내 파일 목록 보기" on storage.objects
 create policy "seat-photos: 내 파일만 지우기" on storage.objects
   for delete to authenticated
   using (bucket_id = 'seat-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- ───────── 찜한 자리 (2026-12-29에 추가) ─────────
+-- 이미 위 내용을 실행한 프로젝트에서는 이 묶음만 SQL Editor에 붙여 넣고 실행한다.
+-- 상태: 2026-12-29에 Supabase 프로젝트(seoul-film-view)에서 실행해 오류 없이 끝났다. 표에 RLS가 켜졌고 규칙 3개가 있는 것을 확인했다.
+-- 권한 시험(db/rls-test.sql의 12~17번)도 같은 날 실행해 모두 통과했다.
+
+-- 내가 찜한 자리. 한 사람이 같은 자리를 한 번만 찜할 수 있다. 후기와 달리 남에게 보이지 않는다.
+create table public.saved_seats (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  hall_id text not null check (char_length(hall_id) between 1 and 64),
+  seat text not null check (seat ~ '^[A-Z][0-9]{1,2}$'),
+  created_at timestamptz not null default now(),
+  primary key (user_id, hall_id, seat)
+);
+
+alter table public.saved_seats enable row level security;
+revoke all on public.saved_seats from anon, authenticated;
+grant select, insert, delete on public.saved_seats to authenticated;
+
+-- 본인 것만 읽고, 넣고, 지운다. 고치는 규칙은 없다(풀었다가 다시 찜하면 된다).
+create policy "saved_seats: 본인 것만 읽기" on public.saved_seats
+  for select to authenticated using (user_id = (select auth.uid()));
+create policy "saved_seats: 본인 이름으로 찜하기" on public.saved_seats
+  for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "saved_seats: 본인 것만 풀기" on public.saved_seats
+  for delete to authenticated using (user_id = (select auth.uid()));
