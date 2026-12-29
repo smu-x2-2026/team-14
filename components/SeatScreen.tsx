@@ -91,7 +91,6 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
   }, [seat]);
 
   const reviews = real && real.length ? real : examples;
-  const [hint, setHint] = useState("");
   const [fit, setFit] = useState(true);
   const scroller = useRef<HTMLDivElement>(null);
   const sizer = useRef<HTMLDivElement>(null);
@@ -129,17 +128,6 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
       c.scrollTop += n.top + fy * n.height - y;
       Z.fit = Z.s <= Z.min + 0.001;
       setFit(Z.fit);
-      setHint(
-        coarse.matches
-          ? small()
-            ? "보고 싶은 자리를 누르거나 두 손가락으로 벌리면 확대됩니다."
-            : Z.fit
-              ? "두 손가락으로 벌리면 확대됩니다. 좌석을 누르면 후기가 나옵니다."
-              : "밀어서 옮기고, 두 손가락으로 크기를 바꿀 수 있습니다."
-          : Z.fit
-            ? "좌석도 위에서 스크롤하면 확대됩니다. 좌석을 누르면 후기가 나옵니다."
-            : "스크롤로 확대, 축소하고 끌어서 옮길 수 있습니다.",
-      );
       labels();
     };
     const measure = () => {
@@ -403,9 +391,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
           <p className="where">위쪽이 스크린(앞)이고, 아래로 갈수록 뒷줄이에요.</p>
           <div className="room">
             <div className="zoom">
-              <p className="small" role="status">
-                {hint}
-              </p>
+              <p className="small">궁금한 좌석을 눌러 후기를 확인하세요. 확대해서 볼 수도 있어요.</p>
               <button className="btn" type="button" hidden={fit} onClick={() => centerRef.current()}>
                 한눈에 보기
               </button>
