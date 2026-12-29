@@ -505,14 +505,13 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
         {!seat ? (
           <div>
             <h2>좌석을 골라 주세요</h2>
-            <p style={{ margin: "8px 0 16px" }}>좌석을 누르면 후기를 보고 직접 남길 수 있습니다.</p>
             {best.length ? (
-              <h3>종합 점수가 높은 자리</h3>
+              <>
+                <p style={{ margin: "8px 0 16px" }}>좌석을 누르면 후기를 보고 직접 남길 수 있습니다.</p>
+                <h3>종합 점수가 높은 자리</h3>
+              </>
             ) : (
-              <div className="first">
-                <h3>첫 후기를 기다리고 있어요</h3>
-                <p className="small">이 상영관에는 아직 후기가 없습니다. 앉아 본 자리를 좌석도에서 누르고 후기를 남겨 주세요. 다음 사람이 자리를 고를 때 도움이 됩니다.</p>
-              </div>
+              <p style={{ marginTop: 8 }}>아직 후기가 없어요. 첫 후기를 남겨 주세요.</p>
             )}
             <div className="bar" style={{ marginTop: 8 }}>
               {best.map((b) => (
