@@ -109,6 +109,9 @@ export default function Home() {
               <Link className="btn main begin" href="/area">
                 시작하기
               </Link>
+              <a className="more" href="#top">
+                뒤로 가기
+              </a>
             </p>
           </div>
         </section>

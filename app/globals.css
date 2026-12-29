@@ -257,7 +257,7 @@ legend{padding:0;margin-bottom:8px}
 .picks .chip:hover{border-color:var(--ink)}
 .card{padding:16px;border:1px solid var(--line);border-radius:8px}
 .card .rev:last-child{padding-bottom:0}
-.end{margin-top:32px;text-align:center}
+.end{margin-top:32px;display:flex;flex-direction:column;align-items:center}
 /* 화면 다듬기 (2026-12-29): 휴대폰에서 좌석도를 먼저 보이게 하고, 고른 자리의 후기를 아래에서 올라오는 창으로 보여 준다 */
 .sheettop{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sheetclose{flex:none;min-height:48px;padding:0 8px;color:var(--gray);text-decoration:underline;cursor:pointer}
