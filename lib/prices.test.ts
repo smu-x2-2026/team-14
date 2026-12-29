@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { bandLabel, clock, hallPrices, lotteHallPrices, megaHallPrices, mainPrice, won } from "./prices.ts";
+import { bandLabel, clock, hallPrices, indieHallPrices, lotteHallPrices, megaHallPrices, mainPrice, won } from "./prices.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 const prices = read("cgv-prices.json").theaters;
@@ -213,7 +213,7 @@ test("모든 롯데시네마 상영관에 가격이 나오고 3D가 없고 값�
       n++;
       for (const k of p.kinds) {
         assert.ok(!k.name.includes("3D"), k.name);
-        for (const v of [...Object.values(k.weekday), ...Object.values(k.weekend)]) assert.ok(v && v.adult > 0 && v.teen > 0);
+        for (const v of [...Object.values(k.weekday), ...Object.values(k.weekend)]) assert.ok(v && v.adult > 0 && (v.teen ?? 0) > 0);
       }
       assert.ok(mainPrice(p).weekday > 0);
     }
@@ -236,7 +236,7 @@ test("롯데시네마 가격이 예매 화면에서 본 금액과 같다", () =>
       // front는 맨 앞줄이라 1,000원 낮았던 좌석이다
       // plain은 광음관에서 본 광음이 아닌 상영이라 추가요금이 없었다
       const low = c.front ? 1000 : c.plain ? t.over![c.hall].add : 0;
-      assert.deepEqual([v.adult - low, v.teen - low], [c.adult, c.teen], `${t.id} ${c.screen} ${c.name}`);
+      assert.deepEqual([v.adult - low, (v.teen ?? 0) - low], [c.adult, c.teen], `${t.id} ${c.screen} ${c.name}`);
       // 빈백, 소파 베드, 커플석이 아닌 주된 좌석은 화면의 대표 가격이어야 한다
       if (!/빈백|소파 베드|cineCouple/.test(c.name)) assert.equal(p.kinds[0], k, `${t.id} ${c.screen} 대표 가격`);
       n++;
@@ -263,4 +263,48 @@ test("롯데시네마 가격 이름에 같은 말이 두 번 나오지 않는다
       }
     }
   }
+});
+
+// ── 독립영화관 ──
+type ICheck = { day: "weekday" | "weekend"; band: string; adult: number; teen?: number; date: string };
+type IT = { id: string; kinds: { weekday: Record<string, { adult: number; teen?: number }>; weekend: Record<string, { adult: number; teen?: number }> }[]; checks: ICheck[] };
+const indiePrices: IT[] = read("indie-prices.json").theaters;
+const indieHalls = layouts.filter((t: { id: string }) => t.id === "cube" || t.id.startsWith("indie-"));
+
+test("독립영화관은 상영관이 달라도 그 영화관의 가격이 나온다", () => {
+  const p = indieHallPrices(indiePrices.find((t) => t.id === "cube") as never)!;
+  assert.deepEqual(mainPrice(p), { kind: "2D", band: "일반", weekday: 11000, weekend: 12000, more: 0 });
+  assert.deepEqual(p.kinds[0].weekday["조조"], { adult: 8000 });
+  // 조조가 몇 시까지인지 모르므로 시간은 비어 있다
+  assert.deepEqual(p.bands, [{ name: "조조", time: "" }, { name: "일반", time: "" }]);
+  assert.equal(indieHallPrices(undefined), null);
+});
+
+test("모든 독립영화관에 가격이 나오고 대표 가격이 0보다 크다", () => {
+  let n = 0;
+  for (const t of indieHalls) {
+    const p = indieHallPrices(indiePrices.find((x) => x.id === t.id) as never);
+    assert.ok(p, t.name);
+    assert.ok(mainPrice(p).weekday > 0 && mainPrice(p).weekend > 0, t.name);
+    n += t.halls.length;
+  }
+  assert.equal(indieHalls.length, 11);
+  assert.equal(n, 21);
+});
+
+// 예매 화면에서 본 금액은 자료의 checks에 있다.
+test("독립영화관 가격이 예매 화면에서 본 금액과 같다", () => {
+  let n = 0;
+  for (const t of indiePrices) {
+    const k = indieHallPrices(t as never)!.kinds[0];
+    for (const c of t.checks) {
+      const v = k[c.day][c.band]!;
+      // 아트하우스 모모의 평일 조조는 12월에 6,000원, 1월 4일에 7,000원이었고 7,000원을 쓴다
+      if (t.id === "indie-momo" && c.day === "weekday" && c.band === "조조" && c.date < "2027") assert.equal(c.adult, 6000);
+      else assert.equal(v.adult, c.adult, t.id + " " + c.date + " " + c.band);
+      if (c.teen !== undefined) assert.equal(v.teen, c.teen, t.id + " " + c.date);
+      n++;
+    }
+  }
+  assert.equal(n, 188);
 });

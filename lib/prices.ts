@@ -1,5 +1,6 @@
 // 관람가격을 상영관에 맞춘다. 화면과 나눠 둔 계산 로직이다. 값은 data/cgv-prices.json에 있다.
-export type Price = { adult: number; teen: number };
+// 청소년 표가 따로 없는 곳(독립영화관의 조조 등)은 teen이 없다.
+export type Price = { adult: number; teen?: number };
 // 시간대 중에는 평일에만 있는 것도 있어서(예: 심야) 값이 없을 수 있다.
 export type PriceKind = { name: string; fixed: boolean; weekday: Record<string, Price | undefined>; weekend: Record<string, Price | undefined> };
 export type PriceBand = { name: string; time: string };
@@ -163,7 +164,7 @@ export function lotteHallPrices(theater: LotteTheater | undefined, hall: PriceHa
   // 광음·ATMOS 상영관은 예매 화면에서 본 추가요금을 더해 예매 화면 금액으로 보여 준다.
   const over = theater.over?.[group];
   const plus = (m: Record<string, Price | undefined>) =>
-    Object.fromEntries(Object.entries(m).map(([b, v]) => [b, v && over ? { adult: v.adult + over.add, teen: v.teen + over.add } : v]));
+    Object.fromEntries(Object.entries(m).map(([b, v]) => [b, v && over ? { adult: v.adult + over.add, ...(v.teen !== undefined && { teen: v.teen + over.add }) } : v]));
   // 일반관이 아니면 가격 종류 이름 앞에 관 종류를 붙여 보여 준다. 이름에 이미 같은 말이 있으면(2D 리클라이너) 붙이지 않는다.
   return {
     bands: theater.bands,
@@ -174,4 +175,12 @@ export function lotteHallPrices(theater: LotteTheater | undefined, hall: PriceHa
       weekend: plus(k.weekend),
     })),
   };
+}
+
+// ── 독립영화관 ──
+// 독립영화관은 상영관이 달라도 금액이 같아서 영화관의 가격을 그대로 쓴다.
+// 조조가 몇 시까지인지는 사이트에 없어서 시간은 비워 둔다.
+export function indieHallPrices(theater: PriceTheater | undefined): HallPrice | null {
+  if (!theater || !theater.kinds.length) return null;
+  return { bands: theater.bands.map((b) => ({ name: b.name, time: "" })), kinds: theater.kinds };
 }

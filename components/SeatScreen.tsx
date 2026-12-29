@@ -281,7 +281,11 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
           {price && (
             <details className="prices">
               <summary>시간대별 가격 보기</summary>
-              <p className="small">윗줄은 일반, 아랫줄은 청소년 가격(원)입니다. 평일은 월~목, 주말은 금~일과 공휴일입니다.</p>
+              <p className="small">
+                {priceInfo?.indie
+                  ? "윗줄은 일반, 아랫줄은 청소년 가격(원)입니다. 아랫줄이 없으면 청소년 표가 따로 없는 곳이에요. 평일은 월~목, 주말은 토·일과 공휴일입니다."
+                  : "윗줄은 일반, 아랫줄은 청소년 가격(원)입니다. 평일은 월~목, 주말은 금~일과 공휴일입니다."}
+              </p>
               {price.kinds.map((k, i) => (
                 <table key={i}>
                   <caption>{k.name}</caption>
@@ -299,7 +303,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                         <tr key={b.name}>
                           <th scope="row">
                             {/* 고정 가격인 종류는 사이트 표에도 시간이 없다 */}
-                            {bandLabel(b.name)} {!k.fixed && <span>{clock(b.time)}</span>}
+                            {bandLabel(b.name)} {!k.fixed && b.time && <span>{clock(b.time)}</span>}
                           </th>
                           {[k.weekday[b.name], k.weekend[b.name]].map((v, j) => (
                             <td key={j}>
@@ -307,10 +311,10 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                               {v ? (
                                 <>
                                   {v.adult.toLocaleString("ko-KR")}
-                                  <span>{v.teen.toLocaleString("ko-KR")}</span>
+                                  {v.teen !== undefined && <span>{v.teen.toLocaleString("ko-KR")}</span>}
                                 </>
                               ) : (
-                                "없음"
+                                priceInfo?.indie ? "미확인" : "없음"
                               )}
                             </td>
                           ))}
@@ -320,13 +324,22 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                 </table>
               ))}
               <p className="small">
-                {priceInfo?.from} 사이트에서 {priceInfo?.date}에 확인한 2D 기준 가격입니다. 영화와 좌석에 따라 위 가격 중 하나가 적용됩니다.{" "}
-                {priceInfo?.from === "CGV"
-                  ? "앞줄 Light존 같은 일부 좌석과 할인, 3D는"
-                  : priceInfo?.from === "롯데시네마"
-                    ? "맨 앞줄은 1,000원 낮을 수 있어요. 광음 상영, ATMOS 상영이라고 적힌 가격은 예매 화면에서 본 추가요금을 더한 금액이고, 같은 상영관에서도 광음·ATMOS가 아닌 영화는 그만큼 낮아요. 할인과 3D는"
-                    : "일부 좌석과 할인, 3D는"}{" "}
-                다를 수 있으니 예매할 때 꼭 확인해 주세요.
+                {priceInfo?.indie ? (
+                  <>
+                    {priceInfo.from} 예매 화면에서 {priceInfo.date}에 확인한 2D 기준 가격입니다. 조조가 몇 시 상영까지인지는 영화관마다 달라요. 기획전 같은 특별 상영과
+                    할인, 평소 금요일 요금은 다를 수 있으니 예매할 때 꼭 확인해 주세요.{priceInfo.tip && ` ${priceInfo.tip}`}
+                  </>
+                ) : (
+                  <>
+                    {priceInfo?.from} 사이트에서 {priceInfo?.date}에 확인한 2D 기준 가격입니다. 영화와 좌석에 따라 위 가격 중 하나가 적용됩니다.{" "}
+                    {priceInfo?.from === "CGV"
+                      ? "앞줄 Light존 같은 일부 좌석과 할인, 3D는"
+                      : priceInfo?.from === "롯데시네마"
+                        ? "맨 앞줄은 1,000원 낮을 수 있어요. 광음 상영, ATMOS 상영이라고 적힌 가격은 예매 화면에서 본 추가요금을 더한 금액이고, 같은 상영관에서도 광음·ATMOS가 아닌 영화는 그만큼 낮아요. 할인과 3D는"
+                        : "일부 좌석과 할인, 3D는"}{" "}
+                    다를 수 있으니 예매할 때 꼭 확인해 주세요.
+                  </>
+                )}
               </p>
             </details>
           )}
