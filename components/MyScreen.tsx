@@ -139,7 +139,7 @@ export default function MyScreen({ halls }: { halls: HallName[] }) {
         <SavedList halls={halls} onCount={onSaved} />
       </section>
       <section id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden={tab !== "reviews"}>
-        <p className="small lead">후기를 누르면 그 상영관으로 갑니다. 고치거나 지우는 것은 좌석 화면에서 할 수 있습니다.</p>
+        <p className="small lead">후기를 누르면 그 상영관으로 갑니다.</p>
         <MyReviews userId={userId} halls={halls} onCount={onRevs} />
       </section>
     </div>

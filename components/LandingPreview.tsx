@@ -14,7 +14,9 @@ export default function LandingPreview({ where, map, reviews }: Props) {
   const groups = bySeat(reviews);
   const picks = bestSeats(reviews, 99);
   const [seat, setSeat] = useState(picks[0]?.seat ?? "");
+  const [saved, setSaved] = useState<string[]>([]); // 눌러 보기용. 저장하지 않는다
   const list = groups[seat] ?? [];
+  const mine = saved.includes(seat);
 
   // 좌석 가로 칸이 0.5 단위라서 격자를 두 배로 잘게 나눈다.
   const cols = 2 * (1 + Math.max(...map.flatMap((r) => r.seats.map((s) => s[1]))));
@@ -39,17 +41,17 @@ export default function LandingPreview({ where, map, reviews }: Props) {
                 <button
                   key={id}
                   type="button"
-                  className="dot on"
+                  className={saved.includes(id) ? "dot on heart" : "dot on"}
                   style={{ ...at, background: c.c, borderColor: c.c }}
                   aria-pressed={seat === id}
-                  aria-label={`${id}, ${score.toFixed(1)}점`}
+                  aria-label={`${id}, ${score.toFixed(1)}점${saved.includes(id) ? ", 찜함" : ""}`}
                   onClick={() => setSeat(id)}
                 />
               );
             }),
           )}
         </div>
-        <p className="small note">색이 칠해진 자리에 후기가 있어요. 밝을수록 점수가 높습니다.</p>
+        <p className="small note">색이 칠해진 자리에 후기가 있어요. 밝을수록 점수가 높아요.</p>
         <div className="picks">
           {picks.map((p) => (
             <button key={p.seat} type="button" className="chip" aria-pressed={seat === p.seat} onClick={() => setSeat(p.seat)}>
@@ -61,7 +63,18 @@ export default function LandingPreview({ where, map, reviews }: Props) {
 
       <div className="card" aria-live="polite">
         <p className="small">{where}</p>
-        <p className="seatno">{seat}</p>
+        <div className="minihead">
+          <p className="seatno">{seat}</p>
+          <button
+            type="button"
+            className="btn savebtn"
+            aria-pressed={mine}
+            onClick={() => setSaved(mine ? saved.filter((s) => s !== seat) : [...saved, seat])}
+          >
+            {mine ? "♥ 찜함" : "♡ 찜하기"}
+          </button>
+        </div>
+        {mine && <p className="small">미리 보기라서 저장되지는 않아요.</p>}
         {(Object.keys(CRITERIA) as (keyof typeof CRITERIA)[]).map((k) => {
           const n = avg(list.map((r) => r.s[k]));
           return (

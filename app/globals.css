@@ -253,12 +253,18 @@ legend{padding:0;margin-bottom:8px}
 .feats li{display:grid;gap:8px;align-content:start;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .feats b{font-size:16px;line-height:24px}
 .feats span{color:var(--gray)}
-.best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 0;padding:0;list-style:none}
-@media(min-width:720px){.best{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.best a{display:grid;align-content:start;height:100%;min-height:48px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.best a:hover{border-color:var(--ink)}
-.best b{font-size:16px;line-height:24px}
-.best span{color:var(--gray)}
+/* 명당자리가 있는 특별관: 누르는 것이 아니라서 칸 테두리 없이 목록으로 보인다 */
+.best{margin:0;padding:0;list-style:none}
+.best li{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid #38201a}
+.best li:last-child{border-bottom:0}
+.best span{flex:none;width:80px;color:var(--gray)}
+.minihead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.minihead .btn{flex:none;padding:8px 16px}
+.minihead .btn:not(.main){background:none}
+.card .minihead{margin-bottom:0}
+.dot.best-dot{background:var(--c);border-color:var(--c)}
+.spotsay{margin:16px 0 0;padding:0;list-style:none}
+.spotsay li{color:var(--c)}
 .how{counter-reset:how}
 .how li{counter-increment:how}
 .how li::before{content:counter(how);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--point);color:var(--bg);font-weight:900}
@@ -267,8 +273,9 @@ legend{padding:0;margin-bottom:8px}
 .mini{padding:16px;background:var(--card);border-radius:8px}
 .mini .screen{margin:0 16px 16px;height:32px;line-height:32px;font-size:14px}
 .grid{display:grid;gap:2px;max-width:520px;margin:auto}
-.dot{display:block;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:3px 3px 2px 2px;background:var(--bg)}
-.dot.on{cursor:pointer}
+.dot{display:block;aspect-ratio:1;padding:0;border:1px solid var(--seat);border-radius:3px 3px 2px 2px;background:var(--seat)}
+.dot.on{cursor:pointer;position:relative}
+.dot.heart::after{content:"♥";position:absolute;top:-8px;right:-8px;width:14px;height:14px;border-radius:50%;background:var(--bg);color:var(--point);font-size:9px;line-height:14px;text-align:center}
 .dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink);position:relative;z-index:1}
 .note{margin-top:16px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
