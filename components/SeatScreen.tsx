@@ -455,10 +455,10 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
               {saved.length > 0 && <span><b className="heart">♥</b>내가 찜한 자리</span>}
             </div>
           </div>
-          <p className="warn">
-            <b>{hall.src} 예매 화면 기준 배치</b>입니다 ({hall.total}석, 2026년 12월 확인). 좌석 간격과 단차는 실제와 다를 수
-            있습니다.{demo ? " 지금 보이는 후기도 예시이며, 첫 후기를 등록하면 사라집니다." : ""}
-            {loadFail ? " 후기를 불러오지 못해 예시를 보여 줍니다." : ""}
+          <p className="small warn">
+            {hall.src} 예매 화면 기준이에요 (2026년&nbsp;12월). 실제와 조금 다를 수 있어요.
+            {demo ? " 지금 보이는 후기는 예시이고, 첫 후기를 등록하면 사라져요." : ""}
+            {loadFail ? " 후기를 불러오지 못해 예시를 보여 드려요." : ""}
           </p>
           {/* 안내 글은 우리가 만든 data/built-in-layouts.json에서 온다. 링크가 들어 있어 그대로 넣는다. */}
           <p className="small info" dangerouslySetInnerHTML={{ __html: hall.info }} />
