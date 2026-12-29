@@ -1,0 +1,2006 @@
+{
+ "source": "megabox.co.kr",
+ "sourcePath": "극장 > 지점 > 관람료 (https://www.megabox.co.kr/theater/price?brchNo=지점번호)",
+ "checkedAt": "2026-12-29",
+ "region": "서울",
+ "unit": "원",
+ "days": {
+  "weekday": "월~목",
+  "weekend": "금~일, 공휴일"
+ },
+ "notes": [
+  "메가박스 사이트의 지점별 관람료 표에서 일반과 청소년 가격만 옮겼다. 경로·우대 요금과 할인은 넣지 않았다.",
+  "시간대는 사이트에 시작 시각만 적혀 있다(예: 조조 06:00~, 일반 10:01~ 또는 11:01~). 끝나는 시각은 미확인.",
+  "fixed가 true인 종류는 사이트 표에 \"일반 (06:00~)\" 한 줄만 있어 하루 종일 같은 가격이다.",
+  "송파파크하비오는 평일에만 심야(22:01~) 가격이 있다.",
+  "사이트 안내: 관람가격과 시간대 운영은 극장마다 다를 수 있다.",
+  "예매 화면과 비교(2026-12-29, 결제 전 단계, 성인 1명과 청소년 1명): 서울 15개 지점 모두에서 상영 50여 회를 열어 보았고, 평일(12월 29~31일) 조조와 일반 시간대 금액이 표와 같았다. 일반석, 리클라이너석, 컴포트, 커플석(상봉, 목동), 스위트석(더 부티크 목동현대, 코엑스), 스페셜석(이수), 돌비, LED, MX4D, 코엑스 스크린A·B를 보았다. 같은 상영관 안에서는 앞줄과 뒷줄 금액이 같았다.",
+  "주말 가격은 2027-01-01(공휴일) 상영으로 강남(조조 14,000원, 일반 18,000원)과 코엑스(LED 16,000원, 스크린A 조조 11,000원)만 대조했고 표와 같았다. 다른 지점의 주말 가격은 예매 화면과 대조하지 않았다.",
+  "표와 달랐던 한 건: 더 부티크 목동현대백화점 컴포트 101호 2026-12-30(수) 18:00 상영이 11,000원(표는 15,000원)이었다. 12월 31일 같은 상영관은 15,000원이었다. 그날 저녁만의 할인으로 보이며 이유는 미확인.",
+  "\"2D DVA\", \"2D Dolby\", \"2D MX4D\" 표는 돌비·MX4D 방식으로 트는 상영의 가격이다. 예매 화면에서 구의이스트폴, 목동, 상암월드컵경기장의 돌비 상영, 코엑스의 돌비와 MX4D 상영이 이 표의 금액이었다. 같은 상영관의 이름만 \"2D\"인 표가 어떤 상영에 적용되는지는 미확인.",
+  "송파파크하비오의 심야 가격은 2027-01-02까지 22시 이후 상영이 없어 예매 화면과 대조하지 못했다. 강남, 코엑스, 화곡의 22시 이후 상영은 일반 시간대 가격이었다.",
+  "코엑스 부티크 스위트는 오전 10시 이전 상영도 조조 가격이 아니라 표의 한 가지 가격(40,000원)이었다.",
+  "가격 종류를 상영관에 맞추는 규칙은 lib/prices.ts에 있다. BOUTIQUE PRIVATE 가격이 어느 상영관인지는 미확인이고 화면에 쓰지 않는다."
+ ],
+ "theaters": [
+  {
+   "id": "mega-1372",
+   "brchNo": "1372",
+   "name": "메가박스 강남",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "LE RECLINER by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 20000,
+       "teen": 18000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 20000,
+       "teen": 18000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1341",
+   "brchNo": "1341",
+   "name": "메가박스 강동",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "11:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 9000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 13000,
+       "teen": 10000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 9000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-0090",
+   "brchNo": "0090",
+   "name": "메가박스 구의이스트폴",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "LE RECLINER by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "MEGA | LED 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "MEGA | LED 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    },
+    {
+     "name": "DOLBY VISION+ATMOS 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "DOLBY VISION+ATMOS 2D DVA",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 17000,
+       "teen": 15000
+      },
+      "일반": {
+       "adult": 20000,
+       "teen": 17000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1431",
+   "brchNo": "1431",
+   "name": "메가박스 군자",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "11:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 9000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 13000,
+       "teen": 10000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 9000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-0041",
+   "brchNo": "0041",
+   "name": "메가박스 더 부티크 목동현대백화점",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "COMFORT by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 12000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE SUITE by MEGA 2D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 20000,
+       "teen": 20000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 20000,
+       "teen": 20000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE SUITE by MEGA 3D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 22000,
+       "teen": 22000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 22000,
+       "teen": 22000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE SUITE by MEGA 스위트석 2D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 30000,
+       "teen": 20000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 35000,
+       "teen": 25000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE SUITE by MEGA 스위트석 3D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 32000,
+       "teen": 22000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 37000,
+       "teen": 27000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1572",
+   "brchNo": "1572",
+   "name": "메가박스 마곡",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1581",
+   "brchNo": "1581",
+   "name": "메가박스 목동",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 12000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 커플석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 커플석 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "DOLBY VISION+ATMOS 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "DOLBY VISION+ATMOS 2D DVA",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-0102",
+   "brchNo": "0102",
+   "name": "메가박스 상봉",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "11:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "커플석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 12000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     }
+    },
+    {
+     "name": "커플석 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 15000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1211",
+   "brchNo": "1211",
+   "name": "메가박스 상암월드컵경기장",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "COMFORT by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "DOLBY VISION+ATMOS 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "DOLBY VISION+ATMOS 2D DVA",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1371",
+   "brchNo": "1371",
+   "name": "메가박스 센트럴",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "BOUTIQUE by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1381",
+   "brchNo": "1381",
+   "name": "메가박스 송파파크하비오",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    },
+    {
+     "name": "심야",
+     "time": "22:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      },
+      "심야": {
+       "adult": 13000,
+       "teen": 10000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 11000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      },
+      "심야": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-0099",
+   "brchNo": "0099",
+   "name": "메가박스 이수",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 13000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 스페셜석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1351",
+   "brchNo": "1351",
+   "name": "메가박스 코엑스",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "10:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 13000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "DOLBY CINEMA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "DOLBY CINEMA 2D Dolby",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 17000,
+       "teen": 15000
+      },
+      "일반": {
+       "adult": 20000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "DOLBY CINEMA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 17000,
+       "teen": 15000
+      },
+      "일반": {
+       "adult": 21000,
+       "teen": 18000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 18000,
+       "teen": 16000
+      },
+      "일반": {
+       "adult": 22000,
+       "teen": 18000
+      }
+     }
+    },
+    {
+     "name": "DOLBY CINEMA 3D Dolby",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 19000,
+       "teen": 17000
+      },
+      "일반": {
+       "adult": 23000,
+       "teen": 20000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 20000,
+       "teen": 18000
+      },
+      "일반": {
+       "adult": 24000,
+       "teen": 20000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE SUITE by MEGA 스위트석 2D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 40000,
+       "teen": 40000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 40000,
+       "teen": 40000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE SUITE by MEGA 스위트석 3D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 42000,
+       "teen": 42000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 42000,
+       "teen": 42000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE PRIVATE by MEGA 2D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 62500,
+       "teen": 62500
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 75000,
+       "teen": 75000
+      }
+     }
+    },
+    {
+     "name": "BOUTIQUE PRIVATE II by MEGA 2D",
+     "fixed": true,
+     "weekday": {
+      "일반": {
+       "adult": 60000,
+       "teen": 60000
+      }
+     },
+     "weekend": {
+      "일반": {
+       "adult": 70000,
+       "teen": 70000
+      }
+     }
+    },
+    {
+     "name": "MEGA | MX4D 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 12000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 9000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 13000
+      }
+     }
+    },
+    {
+     "name": "MEGA | MX4D 2D MX4D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "MEGA | MX4D 3D MX4D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 20000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 21000,
+       "teen": 16000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    },
+    {
+     "name": "LE RECLINER by MEGA 리클라이너석 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 16000,
+       "teen": 14000
+      },
+      "일반": {
+       "adult": 19000,
+       "teen": 17000
+      }
+     }
+    },
+    {
+     "name": "MEGA | LED 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 14000
+      }
+     }
+    },
+    {
+     "name": "MEGA | LED 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 14000,
+       "teen": 12000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 15000,
+       "teen": 13000
+      },
+      "일반": {
+       "adult": 18000,
+       "teen": 16000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-1212",
+   "brchNo": "1212",
+   "name": "메가박스 홍대",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "11:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 13000
+      }
+     }
+    },
+    {
+     "name": "3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 15000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mega-0083",
+   "brchNo": "0083",
+   "name": "메가박스 화곡",
+   "bands": [
+    {
+     "name": "조조",
+     "time": "06:00~"
+    },
+    {
+     "name": "일반",
+     "time": "11:01~"
+    }
+   ],
+   "kinds": [
+    {
+     "name": "COMFORT by MEGA 2D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 10000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 14000,
+       "teen": 11000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 11000,
+       "teen": 8000
+      },
+      "일반": {
+       "adult": 15000,
+       "teen": 12000
+      }
+     }
+    },
+    {
+     "name": "COMFORT by MEGA 3D",
+     "fixed": false,
+     "weekday": {
+      "조조": {
+       "adult": 12000,
+       "teen": 10000
+      },
+      "일반": {
+       "adult": 16000,
+       "teen": 13000
+      }
+     },
+     "weekend": {
+      "조조": {
+       "adult": 13000,
+       "teen": 11000
+      },
+      "일반": {
+       "adult": 17000,
+       "teen": 14000
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
