@@ -552,7 +552,7 @@ export default function SeatScreen({ theaterName, hall, examples, kinds, priceIn
                   })}
                 </>
               ) : (
-                <p style={{ marginTop: 8 }}>아직 후기가 없습니다. 이 자리에 앉아 보셨다면 첫 후기를 남겨 주세요.</p>
+                <p style={{ marginTop: 8 }}>아직 후기가 없어요. 첫 후기를 남겨 주세요.</p>
               )}
               {shots.length > 0 && (
                 <ul className="shots" aria-label={`${seat} 자리에서 본 화면, 사진 ${shots.length}장`}>
