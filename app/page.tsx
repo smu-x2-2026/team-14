@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import LandingPreview from "@/components/LandingPreview";
+import { SPOT_HALLS } from "@/lib/bestSpotData";
 import { exampleReviews, findHall } from "@/lib/layouts";
 import Wordmark from "./Wordmark";
 
@@ -62,6 +63,23 @@ export default function Home() {
                 <b>내 후기 남기기</b>
                 <span>다녀온 자리의 후기와 그 좌석에서 본 시야 사진을 남겨, 다음 사람이 자리를 고를 때 도울 수 있어요.</span>
               </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="band" id="best">
+          <div className="in">
+            <h2>특별관 명당자리</h2>
+            <p className="small lead">상영관을 누르면 좌석도에 명당자리가 표시돼요.</p>
+            <ul className="best">
+              {SPOT_HALLS.map((h) => (
+                <li key={h.hallId}>
+                  <Link href={`/seat?hall=${h.hallId}&spots=1`}>
+                    <span>{h.kind}</span>
+                    <b>{h.theater}</b>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

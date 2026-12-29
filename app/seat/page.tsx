@@ -3,6 +3,7 @@ import ReviewCount from "@/components/ReviewCount";
 import { Suspense } from "react";
 import SeatScreen from "@/components/SeatScreen";
 import TopNav from "@/components/TopNav";
+import { spotsFor } from "@/lib/bestSpotData";
 import { KINDS, exampleReviews, findHall } from "@/lib/layouts";
 import { priceFor } from "@/lib/priceData";
 import { THEATERS, knownZone } from "@/lib/theaters";
@@ -60,10 +61,11 @@ async function Screen({ searchParams }: Params) {
         <div className="in">
           <h2>{theater.name}</h2>
           <p className="small" style={{ marginBottom: 16 }}>
-            {theater.addr}
+            {/* 자료의 끝에 붙은 전체 좌석 수는 보여 주지 않는다. 상영관 버튼에 좌석 수가 따로 있다 */}
+            {theater.addr.replace(/, 모두 [\d,]+석$/, "")}
           </p>
         </div>
-        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS} priceInfo={priceFor(theater.id, hall)}>
+        <SeatScreen key={hall.id} theaterName={theater.name} hall={hall} examples={exampleReviews(hall.id)} kinds={KINDS} priceInfo={priceFor(theater.id, hall)} spots={spotsFor(hall.id)} spotsOn={q.spots === "1"}>
           <div className="bar" role="group" aria-label="상영관">
             {theater.halls.map((h) => (
               <Link

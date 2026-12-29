@@ -20,9 +20,6 @@ export default function Area({ searchParams }: Params) {
       <main className="band">
         <div className="in">
           <h2>어느 영화관으로 가세요?</h2>
-          <p className="small lead">
-            갈 곳을 정했다면 이름으로 바로 찾아보세요. 아직 못 정했다면 아래 지도에서 지역을 누르면 그곳의 영화관이 나와요.
-          </p>
           <div className="do">
             <TheaterSearch theaters={forSearch} />
           </div>
