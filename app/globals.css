@@ -45,7 +45,7 @@ h3{font-size:14px;margin:0}
 @media(max-width:700px){.steps{width:100%;justify-content:space-between;gap:4px 8px}}
 
 /* 지역 화면 */
-.do{display:grid;gap:8px}
+.do{display:grid;gap:8px;margin-top:16px}
 .lead{margin:4px 0 16px}
 .sec{margin:32px 0 16px;font-size:16px;line-height:24px;font-weight:700}
 .chip{min-height:48px;padding:8px 16px;border-radius:8px;border:1px solid var(--line)}
